@@ -20,6 +20,9 @@ const CALL_EVERY = 8000;
 const CALL_FIRST = 1400;
 const LEAN_HOLD = 1300;
 const CALL_HOLD = 3600;
+/** On a phone the words sit over the text, so they come out only this many times. */
+const PHONE_CALLS = 2;
+const PHONE_WIDTH = 600;
 
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -116,18 +119,22 @@ export const SideHandle = () => {
 
     const still = prefersReducedMotion();
     const timers: number[] = [];
+    let calls = 0;
     const call = () => {
-      setCalling(true);
+      const width = document.documentElement.clientWidth;
 
-      if (still) {
-        return;
+      calls += 1;
+
+      if (width >= PHONE_WIDTH || calls <= PHONE_CALLS) {
+        setCalling(true);
+        timers.push(window.setTimeout(() => setCalling(false), CALL_HOLD));
       }
 
-      lean(Math.min(96, document.documentElement.clientWidth * 0.16));
-      timers.push(
-        window.setTimeout(() => lean(0), LEAN_HOLD),
-        window.setTimeout(() => setCalling(false), CALL_HOLD),
-      );
+      // With reduced motion the words come out once and the line stays put.
+      if (!still) {
+        lean(Math.min(96, width * 0.16));
+        timers.push(window.setTimeout(() => lean(0), LEAN_HOLD));
+      }
     };
     let loop: number | undefined;
 
