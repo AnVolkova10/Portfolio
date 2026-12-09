@@ -17,7 +17,7 @@
   &__eyebrow {
     @include label;
 
-    color: $red;
+    color: $red-on-night;
   }
 
   &__title {
@@ -40,7 +40,7 @@
     @include label;
 
     margin-top: 44px;
-    opacity: 0.6;
+    opacity: 0.72;
   }
 
   &__links {

@@ -9,6 +9,7 @@ html:has(.project-dialog[open]) {
   --fg: #{$night-text};
   --bg: #17171a;
   --rule: rgb(255 255 255 / 14%);
+  --accent: #{$red-on-night};
   --title-font: #{$sans};
   --title-style: normal;
   --title-weight: 700;
@@ -89,7 +90,7 @@ html:has(.project-dialog[open]) {
     font-size: 0.74rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    opacity: 0.62;
+    opacity: 0.72;
   }
 
   &__meta {
@@ -133,7 +134,7 @@ html:has(.project-dialog[open]) {
       font-weight: 400;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      opacity: 0.62;
+      opacity: 0.72;
     }
 
     dd {

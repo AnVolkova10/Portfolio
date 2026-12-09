@@ -10,7 +10,7 @@
   &__eyebrow {
     @include label;
 
-    color: $red;
+    color: var(--accent);
   }
 
   &__title {
@@ -46,7 +46,7 @@
 
       span {
         font-size: 0.7rem;
-        opacity: 0.6;
+        opacity: 0.75;
       }
 
       &:hover {

@@ -1,5 +1,8 @@
 // Shared by every component: colours, type and timing of the two sides.
 $red: #d7374d;
+// Same hue for small text: 5.9:1 on the night background, 5.4:1 on paper.
+$red-on-night: #f0596d;
+$red-on-paper: #b0213a;
 $yellow: #f6e759;
 $night: #0d0d0f;
 $night-text: #f4f1ec;

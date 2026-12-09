@@ -127,7 +127,7 @@ export const skillGroups: Record<Side, SkillGroup[]> = {
           'Reglas por repositorio',
           'Permisos y hooks',
           'Subagentes en paralelo',
-          'Servidores MCP',
+          'Conexión de servidores MCP',
         ],
         [
           'Claude Code',
@@ -136,7 +136,7 @@ export const skillGroups: Record<Side, SkillGroup[]> = {
           'Per-repository rules',
           'Permissions and hooks',
           'Parallel subagents',
-          'MCP servers',
+          'MCP server connections',
         ],
       ),
     },
@@ -147,15 +147,13 @@ export const skillGroups: Record<Side, SkillGroup[]> = {
       label: t('Fútbol', 'Football'),
       items: list(
         [
-          'Saladillo FC, fútbol 7',
-          'Cocucha FC, fútbol 5',
-          'Extrema derecha',
+          'Extrema derecha en Saladillo FC, fútbol 7',
+          'Ala derecha en Cocucha FC, fútbol 5',
           'Trabajo en equipo',
         ],
         [
-          'Saladillo FC, 7-a-side',
-          'Cocucha FC, 5-a-side',
-          'Right winger',
+          'Right winger at Saladillo FC, 7-a-side',
+          'Right winger at Cocucha FC, 5-a-side',
           'Teamwork',
         ],
       ),

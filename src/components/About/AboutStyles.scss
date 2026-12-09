@@ -40,7 +40,7 @@
     font-family: $mono;
     font-size: 0.78rem;
     letter-spacing: 0.14em;
-    color: $red;
+    color: var(--accent);
   }
 
   &__facts {
@@ -53,7 +53,7 @@
       @include label;
 
       font-weight: 400;
-      opacity: 0.6;
+      opacity: 0.72;
     }
 
     dd {
@@ -71,7 +71,7 @@
     @include content-width;
     @include label;
 
-    opacity: 0.6;
+    opacity: 0.72;
   }
 
   &__marquee {

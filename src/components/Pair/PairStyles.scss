@@ -37,6 +37,8 @@
   --fg: #{$night-text};
   --bg: #{$night};
   --rule: rgb(255 255 255 / 14%);
+  // The red, adjusted so small text passes contrast on this background.
+  --accent: #{$red-on-night};
   --title-font: #{$sans};
   --title-style: normal;
   --title-weight: 700;
@@ -55,6 +57,7 @@
     --fg: #{$ink};
     --bg: #{$paper};
     --rule: rgb(28 24 21 / 18%);
+    --accent: #{$red-on-paper};
     --title-font: #{$serif};
     --title-style: italic;
     --title-weight: 400;
@@ -81,7 +84,7 @@
 .section-eyebrow {
   @include label;
 
-  color: $red;
+  color: var(--accent);
 }
 
 .section-title {

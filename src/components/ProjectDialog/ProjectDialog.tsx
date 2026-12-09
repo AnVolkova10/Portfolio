@@ -43,7 +43,10 @@ export const ProjectDialog = ({ project, onClose }: ProjectDialogProps) => {
         { url: project.demoUrl, label: projectsCopy.links.demo },
         { url: project.caseStudyUrl, label: projectsCopy.links.caseStudy },
         { url: project.link, label: projectsCopy.links.repository },
-      ].filter((link) => link.url)
+      ].filter(
+        (link, index, all) =>
+          link.url && all.findIndex((other) => other.url === link.url) === index,
+      )
     : [];
 
   return (
