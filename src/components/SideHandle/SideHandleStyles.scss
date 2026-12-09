@@ -41,7 +41,9 @@
   &__readout {
     position: absolute;
     top: 50%;
-    margin-top: -62px;
+    margin-top: -66px;
+    // A backing of its own side, so it reads over whatever text is behind.
+    padding: 3px 7px;
     font-family: $mono;
     font-size: 0.7rem;
     letter-spacing: 0.08em;
@@ -52,13 +54,15 @@
 
     &--code {
       right: 50%;
-      margin-right: 12px;
+      margin-right: 10px;
+      background-color: $night;
       color: $night-text;
     }
 
     &--beyond {
       left: 50%;
-      margin-left: 12px;
+      margin-left: 10px;
+      background-color: $paper;
       color: $ink;
     }
   }
@@ -144,7 +148,7 @@
   }
 
   &.is-dragging &__readout {
-    opacity: 0.85;
+    opacity: 1;
   }
 
   &.is-dragging &__label {

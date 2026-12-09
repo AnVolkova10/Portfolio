@@ -66,9 +66,14 @@ export const ProjectDialog = ({ project, onClose }: ProjectDialogProps) => {
           >
             {projectsCopy.close[locale]} ✕
           </button>
-          <div className='project-dialog__cover'>
-            <img src={project.imgUrl} alt={project.imgAlt ?? ''} />
-          </div>
+          {/* The whole picture, in its own shape: covers are not all alike. */}
+          <img
+            className='project-dialog__cover'
+            src={project.imgUrl}
+            alt={project.imgAlt ?? ''}
+            width={project.imgWidth}
+            height={project.imgHeight}
+          />
           <div className='project-dialog__body'>
             <p className='project-dialog__meta'>
               <span>{projectsCopy.categories[project.category][locale]}</span>
@@ -93,6 +98,8 @@ export const ProjectDialog = ({ project, onClose }: ProjectDialogProps) => {
               )}
             </dl>
             <p className='project-dialog__summary'>{project.summary}</p>
+          </div>
+          <div className='project-dialog__extra'>
             <p className='project-dialog__label'>
               {project.category === 'audiovisual' ||
               project.category === 'beyond-code'
@@ -107,21 +114,21 @@ export const ProjectDialog = ({ project, onClose }: ProjectDialogProps) => {
             {project.aiUsage && (
               <p className='project-dialog__ai'>{project.aiUsage}</p>
             )}
-            {links.length > 0 && (
-              <div className='project-dialog__links'>
-                {links.map((link) => (
-                  <a
-                    key={link.url}
-                    href={link.url}
-                    target='_blank'
-                    rel='noreferrer'
-                  >
-                    {link.label[locale]} ↗
-                  </a>
-                ))}
-              </div>
-            )}
           </div>
+          {links.length > 0 && (
+            <div className='project-dialog__links'>
+              {links.map((link) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target='_blank'
+                  rel='noreferrer'
+                >
+                  {link.label[locale]} ↗
+                </a>
+              ))}
+            </div>
+          )}
         </article>
       )}
     </dialog>
