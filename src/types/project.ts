@@ -104,6 +104,9 @@ export interface ProjectCardViewModel {
   summary: string;
   role: string;
   client?: string;
+  /** The whole stack, without versions. */
   stackList: string[];
+  /** The part of the stack the project stands on; every name is in `stackList`. */
+  coreStack: string[];
   category: ProjectCategory;
 }

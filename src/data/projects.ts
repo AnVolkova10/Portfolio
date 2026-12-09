@@ -6,6 +6,7 @@ import type {
   ProjectCardViewModel,
 } from '../types/project';
 import { resolvePublicAsset } from '../utils/resolvePublicAsset';
+import { withoutVersion } from '../utils/stackNames';
 import { validateProjects } from '../utils/validateProjects';
 import { translateStackItem } from '../i18n/messages';
 
@@ -69,6 +70,13 @@ const formatAiUsage = (
   return `${label}: ${project.aiUsage.tool} · ${project.aiUsage.model}`;
 };
 
+/** Stack names as the page shows them: translated and without versions. */
+const stackNames = (stack: string[], locale: Locale): string[] => [
+  ...new Set(
+    stack.map((item) => translateStackItem(withoutVersion(item), locale)),
+  ),
+];
+
 const toProjectCard = (
   project: Project,
   locale: Locale,
@@ -108,7 +116,8 @@ const toProjectCard = (
     summary: project.summary[locale],
     role: project.role[locale],
     client: project.client,
-    stackList: project.stack.map((item) => translateStackItem(item, locale)),
+    stackList: stackNames(project.stack, locale),
+    coreStack: stackNames(project.card.stack, locale),
     category: project.category,
   };
 };

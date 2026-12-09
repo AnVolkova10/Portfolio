@@ -45,8 +45,9 @@
       font-size: 0.8rem;
       letter-spacing: 0.06em;
       transition:
-        background-color 0.2s,
-        color 0.2s;
+        background-color $ease,
+        border-color $ease,
+        color $ease;
 
       span {
         font-size: 0.7rem;
@@ -77,6 +78,13 @@
     margin-top: 40px;
     padding: 0;
     list-style: none;
+
+    // Cards come in one after another when the filter changes or the list
+    // opens. On the card, not the item: the item eases in with the scroll.
+    .project-card {
+      animation: projects-card-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--order, 0) * 55ms);
+    }
   }
 
   button.projects__more {
@@ -86,12 +94,33 @@
     border: 1.5px solid currentColor;
     color: inherit;
     font-weight: 700;
+    transition:
+      background-color $ease,
+      color $ease;
 
     &:hover,
     &:focus-visible {
       background-color: var(--fg);
       color: var(--bg);
     }
+  }
+}
+
+@keyframes projects-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects__grid .project-card {
+    animation: none;
+  }
+
+  .projects__filters button,
+  button.projects__more {
+    transition: none;
   }
 }
 

@@ -1,5 +1,6 @@
 import './ProjectsStyles.scss';
 import { useMemo, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { projectsCopy } from '../../data/copy';
 import { getProjectsByCategory } from '../../data/projects';
 import { useLanguage } from '../../i18n/useLanguage';
@@ -71,8 +72,12 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
           ))}
         </div>
         <ul className='projects__grid'>
-          {shown.map((project) => (
-            <li key={project.id}>
+          {shown.map((project, index) => (
+            <li
+              key={project.id}
+              // Its turn to come in, within its own row of six.
+              style={{ '--order': index % FIRST_CARDS } as CSSProperties}
+            >
               <ProjectCard project={project} onOpen={onOpen} />
             </li>
           ))}

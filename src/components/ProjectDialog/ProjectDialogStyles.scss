@@ -1,5 +1,9 @@
 @use '../../styles/theme' as *;
 
+// The detail view comes in slowly and leaves fast.
+$in: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+$out: 0.26s ease-in;
+
 // The page behind a detail view stays where it is.
 html:has(.project-dialog[open]) {
   overflow: hidden;
@@ -23,22 +27,81 @@ html:has(.project-dialog[open]) {
   background-color: var(--bg);
   color: var(--fg);
   overflow: auto;
+  // Closed, and where it eases back to when it closes. `display` and
+  // `overlay` wait for the rest, so the way out is seen too.
+  opacity: 0;
+  transform: translateY(26px) scale(0.965);
+  transition:
+    opacity $out,
+    transform $out,
+    overlay $out allow-discrete,
+    display $out allow-discrete;
 
   &--beyond {
     --fg: #{$ink};
     --bg: #{$paper};
     --rule: rgb(28 24 21 / 18%);
+    --accent: #{$red-on-paper};
     --title-font: #{$serif};
     --title-style: italic;
     --title-weight: 400;
   }
 
   &::backdrop {
-    background-color: rgb(0 0 0 / 72%);
+    background-color: rgb(0 0 0 / 0%);
+    backdrop-filter: blur(0);
+    transition:
+      background-color $out,
+      backdrop-filter $out,
+      overlay $out allow-discrete,
+      display $out allow-discrete;
   }
 
   &[open] {
-    animation: project-dialog-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.4s ease-out,
+      transform $in,
+      overlay $in allow-discrete,
+      display $in allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(26px) scale(0.965);
+    }
+  }
+
+  &[open]::backdrop {
+    background-color: rgb(0 0 0 / 66%);
+    backdrop-filter: blur(7px);
+    transition:
+      background-color 0.4s ease-out,
+      backdrop-filter 0.4s ease-out,
+      overlay $in allow-discrete,
+      display $in allow-discrete;
+
+    @starting-style {
+      background-color: rgb(0 0 0 / 0%);
+      backdrop-filter: blur(0);
+    }
+  }
+
+  // Picture, story, tools and links follow the sheet in, one after another.
+  &[open] &__sheet > :not(button) {
+    animation: project-dialog-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    &:nth-child(3) {
+      animation-delay: 0.07s;
+    }
+
+    &:nth-child(4) {
+      animation-delay: 0.14s;
+    }
+
+    &:nth-child(5) {
+      animation-delay: 0.21s;
+    }
   }
 
   // Picture and tools on the left, the story and its links on the right.
@@ -62,17 +125,77 @@ html:has(.project-dialog[open]) {
     top: 0;
     right: 0;
     z-index: 1;
-    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    min-width: 46px;
+    height: 46px;
+    padding: 0 13px;
     background-color: var(--bg);
     color: inherit;
     font-family: $mono;
     font-size: 0.74rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+    transition: color 0.3s;
+
+    svg {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--accent);
+
+      svg {
+        transform: rotate(90deg);
+      }
+    }
 
     &:focus-visible {
       outline: 2px solid $red;
       outline-offset: -4px;
+    }
+  }
+
+  // The word is folded away next to the cross and opens out of it.
+  &__close-word {
+    display: grid;
+    grid-template-columns: 0fr;
+    transition: grid-template-columns 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+
+    span {
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(14px);
+      transition:
+        opacity 0.3s,
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+
+      // Its room before the cross, inside the fold so it closes to nothing.
+      &::after {
+        display: inline-block;
+        width: 10px;
+        content: '';
+      }
+    }
+  }
+
+  &__close:hover &__close-word,
+  &__close:focus-visible &__close-word {
+    grid-template-columns: 1fr;
+
+    span {
+      opacity: 1;
+      transform: none;
     }
   }
 
@@ -100,6 +223,10 @@ html:has(.project-dialog[open]) {
     font-size: 0.74rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+  }
+
+  &__label,
+  &__ai {
     opacity: 0.72;
   }
 
@@ -107,9 +234,16 @@ html:has(.project-dialog[open]) {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 14px;
+    color: color-mix(in srgb, var(--fg) 72%, transparent);
+
+    // The kind of project, in the second colour of the sheet.
+    span:first-child {
+      color: var(--accent);
+    }
 
     span + span::before {
       margin-right: 14px;
+      color: color-mix(in srgb, var(--fg) 72%, transparent);
       content: '/';
     }
   }
@@ -176,6 +310,13 @@ html:has(.project-dialog[open]) {
       font-family: $mono;
       font-size: 0.76rem;
     }
+
+    // What the project stands on.
+    li.is-core {
+      border-color: var(--accent);
+      background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
   }
 
   &__ai {
@@ -194,6 +335,9 @@ html:has(.project-dialog[open]) {
       border: 1.5px solid currentColor;
       font-weight: 700;
       text-decoration: none;
+      transition:
+        background-color $ease,
+        color $ease;
 
       &:hover,
       &:focus-visible {
@@ -204,10 +348,10 @@ html:has(.project-dialog[open]) {
   }
 }
 
-@keyframes project-dialog-in {
+@keyframes project-dialog-rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(18px);
   }
 }
 
@@ -230,7 +374,18 @@ html:has(.project-dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-dialog[open] {
+  .project-dialog,
+  .project-dialog::backdrop,
+  .project-dialog[open],
+  .project-dialog[open]::backdrop,
+  .project-dialog__close svg,
+  .project-dialog__close-word,
+  .project-dialog__close-word span,
+  .project-dialog__links a {
+    transition: none;
+  }
+
+  .project-dialog[open] .project-dialog__sheet > :not(button) {
     animation: none;
   }
 }

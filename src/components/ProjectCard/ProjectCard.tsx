@@ -8,7 +8,7 @@ interface ProjectCardProps {
   onOpen: (project: ProjectCardViewModel) => void;
 }
 
-/** How many stack items fit under the title before the card gets noisy. */
+/** How many of the core stack items fit under the title before the card gets noisy. */
 const STACK_PREVIEW = 3;
 
 export const ProjectCard = ({ project, onOpen }: ProjectCardProps) => {
@@ -44,7 +44,7 @@ export const ProjectCard = ({ project, onOpen }: ProjectCardProps) => {
       <span className='project-card__description'>{project.description}</span>
       {project.category !== 'audiovisual' && (
         <span className='project-card__stack'>
-          {project.stackList.slice(0, STACK_PREVIEW).join(' · ')}
+          {project.coreStack.slice(0, STACK_PREVIEW).join(' · ')}
         </span>
       )}
     </button>

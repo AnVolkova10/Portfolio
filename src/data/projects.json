@@ -516,7 +516,7 @@
         "es": "Desarrollo Full Stack y arquitectura de contenidos",
         "en": "Full Stack Development & Content Architecture"
       },
-      "stack": ["React", "TypeScript", "Zustand", "Google Sheets", "Apps Script"]
+      "stack": ["React", "TypeScript", "Zustand", "Google Sheets", "Google Apps Script"]
     },
     "media": {
       "image": {
@@ -591,7 +591,7 @@
         "es": "Frontend integral e integración AR para campaña mobile",
         "en": "End-to-end Frontend & AR Integration for a Mobile Campaign"
       },
-      "stack": ["React", "TypeScript", "Model Viewer", "Three.js", "Sass"]
+      "stack": ["React", "TypeScript", "Google Model Viewer", "Three.js", "Sass"]
     },
     "media": {
       "image": {
@@ -955,7 +955,7 @@
         "es": "Maquetación frontend responsive para contratistas",
         "en": "Responsive Frontend Markup for Contractors"
       },
-      "stack": ["Handlebars", "JavaScript", "Sass", "Webpack 5", "Chart.js"]
+      "stack": ["Handlebars", "JavaScript", "Sass", "Webpack", "Chart.js"]
     },
     "media": {
       "image": {
@@ -1473,7 +1473,7 @@
         "es": "Activación Full Stack de networking con IA",
         "en": "AI-Powered Full Stack Networking Activation"
       },
-      "stack": ["Python", "Flask", "JavaScript", "Socket.IO", "Gemini"]
+      "stack": ["Python", "Flask", "JavaScript", "Flask-SocketIO", "Gemini 2.5 Flash Image Preview"]
     },
     "media": {
       "image": {
@@ -1557,7 +1557,7 @@
         "es": "Frontend, backoffice e integración en tiempo real",
         "en": "Frontend, Backoffice & Real-Time Integration"
       },
-      "stack": ["React", "TypeScript", "Tailwind", "Zustand", "WebSockets"]
+      "stack": ["React", "TypeScript", "Tailwind CSS", "Zustand", "WebSockets"]
     },
     "media": {
       "image": {
@@ -1754,7 +1754,7 @@
         "es": "Frontend móvil, Computer Vision e integración con IA",
         "en": "Mobile Frontend, Computer Vision & AI Integration"
       },
-      "stack": ["React", "TypeScript", "TensorFlow.js", "Zustand", "MediaPipe"]
+      "stack": ["React", "TypeScript", "TensorFlow.js", "Zustand", "MediaPipe Tasks Vision"]
     },
     "media": {
       "image": {
@@ -1932,7 +1932,7 @@
         "es": "Creadora, diseño de producto y desarrollo full stack",
         "en": "Creator, Product Designer & Full Stack Developer"
       },
-      "stack": ["React", "TypeScript", "Zustand", "Apps Script", "Google Sheets"]
+      "stack": ["React", "TypeScript", "Zustand", "Google Apps Script", "Google Sheets"]
     },
     "media": {
       "image": {
@@ -1997,7 +1997,7 @@
         "es": "Creadora, diseño de producto y desarrollo full stack",
         "en": "Creator, Product Designer & Full Stack Developer"
       },
-      "stack": ["React", "TypeScript", "Zustand", "Apps Script", "Google Sheets"]
+      "stack": ["React", "TypeScript", "Zustand", "Google Apps Script", "Google Sheets"]
     },
     "media": {
       "image": {
@@ -2102,7 +2102,7 @@
         "es": "Desarrollo frontend e interacción de producto",
         "en": "Frontend & Product Interaction Development"
       },
-      "stack": ["React", "JavaScript", "CSS", "Semantic UI", "Moment.js"]
+      "stack": ["React", "JavaScript", "CSS", "Semantic UI React", "Moment.js"]
     },
     "media": {
       "image": {
@@ -2467,7 +2467,7 @@
         "es": "Fútbol 7 — Volante central",
         "en": "7-a-Side Football — Holding Midfielder"
       },
-      "stack": ["Fútbol 7", "Trabajo en equipo", "Entrenamiento"]
+      "stack": ["Fútbol 7", "Volante central", "Trabajo en equipo"]
     },
     "media": {
       "image": {
@@ -2515,7 +2515,7 @@
         "es": "Fútbol 5 — Ala derecha",
         "en": "5-a-Side Football — Right Winger"
       },
-      "stack": ["Fútbol 5", "Trabajo en equipo", "Entrenamiento"]
+      "stack": ["Fútbol 5", "Ala derecha", "Trabajo en equipo"]
     },
     "media": {
       "image": {
@@ -2608,7 +2608,7 @@
         "es": "Dungeon Master",
         "en": "Dungeon Master"
       },
-      "stack": ["Narrativa", "Worldbuilding", "Improvisación", "Facilitación"]
+      "stack": ["Narrativa", "Worldbuilding", "Dungeons & Dragons", "Facilitación"]
     },
     "media": {
       "image": {
@@ -2653,7 +2653,7 @@
         "es": "Editora de video",
         "en": "Video Editor"
       },
-      "stack": ["Edición de video", "Contenido educativo", "Postproducción"]
+      "stack": ["Edición de video", "Contenido educativo", "Postproducción audiovisual"]
     },
     "media": {
       "image": {
@@ -2701,7 +2701,7 @@
         "es": "Editora de video",
         "en": "Video Editor"
       },
-      "stack": ["Edición de video", "Documental", "Postproducción"]
+      "stack": ["Edición de video", "Documental", "Postproducción audiovisual"]
     },
     "media": {
       "image": {
@@ -2749,7 +2749,7 @@
         "es": "Editora de video",
         "en": "Video Editor"
       },
-      "stack": ["Edición de video", "Contenido educativo", "Postproducción"]
+      "stack": ["Edición de video", "Contenido educativo", "Postproducción audiovisual"]
     },
     "media": {
       "image": {
@@ -2797,7 +2797,7 @@
         "es": "Montajista",
         "en": "Film Editor"
       },
-      "stack": ["Montaje cinematográfico", "Documental", "Postproducción"]
+      "stack": ["Montaje cinematográfico", "Documental", "Postproducción audiovisual"]
     },
     "media": {
       "image": {
@@ -2845,7 +2845,7 @@
         "es": "Editora de video",
         "en": "Video Editor"
       },
-      "stack": ["Edición de video", "Redes sociales", "Postproducción"]
+      "stack": ["Edición de video", "Contenido para redes sociales", "Postproducción audiovisual"]
     },
     "media": {
       "image": {
@@ -2893,7 +2893,7 @@
         "es": "Dirección, producción, montaje, fotografía y guion",
         "en": "Director, Producer, Film Editor, Cinematographer & Writer"
       },
-      "stack": ["Dirección", "Producción", "Montaje", "Fotografía", "Guion"]
+      "stack": ["Dirección", "Producción", "Montaje", "Dirección de fotografía", "Guion"]
     },
     "media": {
       "image": {
@@ -3229,7 +3229,7 @@
         "es": "Dirección, guion, montaje y fotografía",
         "en": "Director, Writer, Film Editor & Cinematographer"
       },
-      "stack": ["Dirección", "Guion", "Montaje", "Fotografía"]
+      "stack": ["Dirección", "Guion", "Montaje", "Dirección de fotografía"]
     },
     "media": {
       "image": {

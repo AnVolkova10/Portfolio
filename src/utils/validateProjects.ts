@@ -10,6 +10,7 @@ import type {
   ProjectStatus,
   ProjectVideo,
 } from '../types/project';
+import { withoutVersion } from './stackNames';
 
 const projectStatuses: ProjectStatus[] = ['draft', 'published', 'archived'];
 const projectCategories: ProjectCategory[] = [
@@ -239,6 +240,20 @@ const requireProject = (value: unknown, path: string): Project => {
     );
   }
 
+  const stack = requireStringArray(project.stack, `${path}.stack`);
+  const coreStack = requireStringArray(card.stack, `${path}.card.stack`);
+  const stackNames = new Set(stack.map(withoutVersion));
+  // The card lists the core of the stack: the detail view marks those same
+  // names, so each one has to be in the full list.
+  const stray = coreStack.find((item) => !stackNames.has(withoutVersion(item)));
+
+  if (stray) {
+    return validationError(
+      `${path}.card.stack`,
+      `incluye "${stray}", que no está en stack.`,
+    );
+  }
+
   return {
     id: requireString(project.id, `${path}.id`),
     slug: requireString(project.slug, `${path}.slug`),
@@ -260,14 +275,14 @@ const requireProject = (value: unknown, path: string): Project => {
     title: requireLocalizedText(project.title, `${path}.title`),
     summary: requireLocalizedText(project.summary, `${path}.summary`),
     role: requireLocalizedText(project.role, `${path}.role`),
-    stack: requireStringArray(project.stack, `${path}.stack`),
+    stack,
     card: {
       title: requireLocalizedText(card.title, `${path}.card.title`),
       description: requireLocalizedText(
         card.description,
         `${path}.card.description`,
       ),
-      stack: requireStringArray(card.stack, `${path}.card.stack`),
+      stack: coreStack,
     },
     media,
     links,

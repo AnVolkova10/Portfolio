@@ -1,5 +1,5 @@
 import './ProjectDialogStyles.scss';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { projectsCopy } from '../../data/copy';
 import { useLanguage } from '../../i18n/useLanguage';
@@ -11,10 +11,16 @@ interface ProjectDialogProps {
   onClose: () => void;
 }
 
-export const ProjectDialog = ({ project, onClose }: ProjectDialogProps) => {
+export const ProjectDialog = ({ project: open, onClose }: ProjectDialogProps) => {
   const { locale } = useLanguage();
   const { side } = useSide();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  // The sheet keeps its last project while the dialog eases out.
+  const [project, setProject] = useState(open);
+
+  if (open && open !== project) {
+    setProject(open);
+  }
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -23,12 +29,12 @@ export const ProjectDialog = ({ project, onClose }: ProjectDialogProps) => {
       return;
     }
 
-    if (project && !dialog.open) {
+    if (open && !dialog.open) {
       dialog.showModal();
-    } else if (!project && dialog.open) {
+    } else if (!open && dialog.open) {
       dialog.close();
     }
-  }, [project]);
+  }, [open]);
 
   // A click on the backdrop lands on the dialog element itself.
   const onDialogClick = (event: MouseEvent<HTMLDialogElement>) => {
@@ -48,6 +54,14 @@ export const ProjectDialog = ({ project, onClose }: ProjectDialogProps) => {
           link.url && all.findIndex((other) => other.url === link.url) === index,
       )
     : [];
+  const core = new Set(project?.coreStack);
+  // The core of the stack first, in its own order.
+  const stack = project
+    ? [
+        ...project.coreStack,
+        ...project.stackList.filter((item) => !core.has(item)),
+      ]
+    : [];
 
   return (
     <dialog
@@ -62,9 +76,16 @@ export const ProjectDialog = ({ project, onClose }: ProjectDialogProps) => {
           <button
             className='project-dialog__close'
             type='button'
+            aria-label={projectsCopy.close[locale]}
             onClick={onClose}
           >
-            {projectsCopy.close[locale]} ✕
+            {/* The word comes out of the cross when the pointer is on it. */}
+            <span className='project-dialog__close-word' aria-hidden='true'>
+              <span>{projectsCopy.close[locale]}</span>
+            </span>
+            <svg viewBox='0 0 24 24' aria-hidden='true'>
+              <path d='M6 6l12 12M18 6L6 18' />
+            </svg>
           </button>
           {/* The whole picture, in its own shape: covers are not all alike. */}
           <img
@@ -107,8 +128,10 @@ export const ProjectDialog = ({ project, onClose }: ProjectDialogProps) => {
                 : projectsCopy.stack[locale]}
             </p>
             <ul className='project-dialog__stack'>
-              {project.stackList.map((item) => (
-                <li key={item}>{item}</li>
+              {stack.map((item) => (
+                <li key={item} className={core.has(item) ? 'is-core' : undefined}>
+                  {item}
+                </li>
               ))}
             </ul>
             {project.aiUsage && (
