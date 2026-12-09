@@ -1,35 +1,45 @@
-import { Container, Row, Col } from 'react-bootstrap';
-import '../Skills/SkillsStyles.scss';
-import 'react-multi-carousel/lib/styles.css';
-import colorSharp from '../../assets/img/color-sharp.png';
-
-import { SkillsCarousel } from '../SkillsCarousel/SkillsCarousel';
+import './SkillsStyles.scss';
+import { skillsCopy } from '../../data/about';
+import { skillGroups } from '../../data/skills';
 import { useLanguage } from '../../i18n/useLanguage';
+import type { Side } from '../../side/sideContext';
+import { Pair } from '../Pair/Pair';
 
-export const Skills = () => {
-  const { messages } = useLanguage();
+const SkillsPanel = ({ side }: { side: Side }) => {
+  const { locale } = useLanguage();
 
   return (
-    <section className='skill' id='skills'>
-      <Container>
-        <Row>
-          <Col>
-            <div className='skill-bx'>
-              {' '}
-              <h2>{messages.skills.title}</h2>
-              <p className='skill-bx__description'>
-                {messages.skills.description}
-              </p>
-              <SkillsCarousel />
+    <div className='skills'>
+      <div className='skills__inner'>
+        <p className='section-eyebrow'>{skillsCopy.eyebrow[locale]}</p>
+        <h2 className='section-title'>
+          {side === 'code'
+            ? skillsCopy.codeTitle[locale]
+            : skillsCopy.beyondTitle[locale]}
+        </h2>
+        <dl className='skills__list'>
+          {skillGroups[side].map((group) => (
+            <div className='skills__row' key={group.id}>
+              <dt>{group.label[locale]}</dt>
+              <dd>
+                <ul>
+                  {group.items[locale].map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </dd>
             </div>
-          </Col>
-        </Row>
-      </Container>
-      <img
-        className='background-image-left'
-        alt={messages.skills.backgroundAlt}
-        src={colorSharp}
-      ></img>
-    </section>
+          ))}
+        </dl>
+      </div>
+    </div>
   );
 };
+
+export const Skills = () => (
+  <Pair
+    id='skills'
+    code={<SkillsPanel side='code' />}
+    beyond={<SkillsPanel side='beyond' />}
+  />
+);

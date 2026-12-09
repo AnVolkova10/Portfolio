@@ -1,53 +1,62 @@
-@use '../../index';
+@use '../../styles/theme' as *;
 
-.skill {
-  padding: 0 0 50px 0;
-  position: relative;
-  scroll-margin-top: 32px;
+.skills {
+  padding: clamp(80px, 10vw, 140px) 0;
+  border-top: 1px solid var(--rule);
 
-  .skill-bx {
-    background: #151515;
-    border-radius: 64px;
-    text-align: center;
-    padding: 60px 30px;
-    margin-top: -60px;
-
-    h2 {
-      font-size: 45px;
-      font-weight: 700;
-    }
-
-    .skill-bx__description {
-      color: #b8b8b8;
-      font-size: 18px;
-      letter-spacing: 0.8px;
-      line-height: 1.5em;
-      margin: 14px 0 75px 0;
-      padding-left: 60px;
-      padding-right: 60px;
-    }
-
+  &__inner {
+    @include content-width;
   }
-  .background-image-left {
-    position: absolute;
-    top: 0;
-    z-index: -4;
-    opacity: 0.6;
+
+  &__list {
+    margin: 48px 0 0;
+  }
+
+  // One group a row: its name on the left, what it holds on the right.
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.34fr) minmax(0, 1fr);
+    gap: 12px clamp(20px, 4vw, 60px);
+    padding: 22px 0;
+    border-top: 1px solid var(--rule);
+
+    &:last-child {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    dt {
+      @include label;
+
+      padding-top: 0.5em;
+      font-weight: 400;
+      opacity: 0.66;
+    }
+
+    dd {
+      margin: 0;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: clamp(1.05rem, 1.7vw, 1.45rem);
+      line-height: 1.35;
+    }
+
+    li:not(:last-child)::after {
+      margin: 0 0.6em;
+      color: $red;
+      content: '/';
+    }
   }
 }
 
-@media (max-width: 992px) {
-  .skill {
-    background-image: url('../../assets/img/color-sharp2.png');
-    .skill-bx {
-      h2 {
-        font-size: 25px;
-      }
-      .skill-bx__description {
-        font-size: 15px;
-        padding: 0;
-        margin-bottom: 48px;
-      }
-    }
+@media (max-width: $tablet) {
+  .skills__row {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -1,0 +1,168 @@
+@use '../../styles/theme' as *;
+
+.about {
+  padding: clamp(80px, 10vw, 140px) 0;
+  border-top: 1px solid var(--rule);
+
+  &__inner {
+    @include content-width;
+  }
+
+  &__points {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 44px);
+    margin: 52px 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding-top: 18px;
+      border-top: 1px solid var(--fg);
+    }
+
+    h3 {
+      margin-top: 14px;
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    p {
+      margin-top: 10px;
+      font-size: 0.97rem;
+      line-height: 1.6;
+      opacity: 0.82;
+    }
+  }
+
+  &__number {
+    font-family: $mono;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    color: $red;
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 44px);
+    margin: 56px 0 0;
+
+    dt {
+      @include label;
+
+      font-weight: 400;
+      opacity: 0.6;
+    }
+
+    dd {
+      margin: 8px 0 0;
+      font-size: 1.05rem;
+    }
+  }
+
+  &__clients {
+    margin-top: 72px;
+    overflow: hidden;
+  }
+
+  &__clients-label {
+    @include content-width;
+    @include label;
+
+    opacity: 0.6;
+  }
+
+  &__marquee {
+    display: flex;
+    width: max-content;
+    margin-top: 18px;
+    animation: about-marquee 38s linear infinite;
+
+    &:hover {
+      animation-play-state: paused;
+    }
+
+    ul {
+      display: flex;
+      flex: none;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      padding-right: 0.9em;
+      font-size: clamp(2rem, 5.4vw, 4.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+
+      &::after {
+        margin-left: 0.9em;
+        color: $red;
+        content: '/';
+      }
+    }
+  }
+
+  &__bio {
+    max-width: 30em;
+    margin-top: 44px;
+    font-family: $serif;
+    font-size: clamp(1.3rem, 2.3vw, 1.95rem);
+    font-style: italic;
+    line-height: 1.5;
+
+    b {
+      font-weight: 700;
+    }
+
+    em {
+      background-image: linear-gradient($red, $red);
+      background-repeat: no-repeat;
+      background-position: 0 92%;
+      background-size: 100% 2px;
+      font-style: inherit;
+    }
+  }
+}
+
+@keyframes about-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 1020px) {
+  .about__points,
+  .about__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: $phone) {
+  .about__points,
+  .about__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__marquee {
+    flex-wrap: wrap;
+    width: auto;
+    padding: 0 40px;
+    animation: none;
+
+    ul[aria-hidden='true'] {
+      display: none;
+    }
+
+    ul {
+      flex-wrap: wrap;
+    }
+  }
+}

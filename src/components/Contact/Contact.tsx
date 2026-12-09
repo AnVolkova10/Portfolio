@@ -1,142 +1,126 @@
-import '../Contact/ContactStyles.scss'
-import { useState, useRef, type FormEvent } from 'react'
-import { Container, Row, Col } from 'react-bootstrap'
-import contactImg from '../../assets/img/contact-img.png'
-import emailjs from 'emailjs-com'
-import { useLanguage } from '../../i18n/useLanguage'
+import './ContactStyles.scss';
+import { useRef, useState, type FormEvent } from 'react';
+import emailjs from 'emailjs-com';
+import { contactCopy } from '../../data/about';
+import { email, socialLinks } from '../../data/site';
+import { useLanguage } from '../../i18n/useLanguage';
 
-type SubmissionState = 'idle' | 'sending' | 'sent'
-type ContactStatus = 'success' | 'error' | null
+type SubmissionState = 'idle' | 'sending' | 'sent';
+type ContactStatus = 'success' | 'error' | null;
 
+/**
+ * One contact section for both sides: the form exists once, so it is the same
+ * whichever side is showing. `data-pair` only marks it as a place the reader
+ * can be when the side changes.
+ */
 export const Contact = () => {
-  const { messages } = useLanguage()
+  const { locale, messages } = useLanguage();
   const [submissionState, setSubmissionState] =
-    useState<SubmissionState>('idle')
-  const [status, setStatus] = useState<ContactStatus>(null)
-  const form = useRef<HTMLFormElement>(null)
+    useState<SubmissionState>('idle');
+  const [status, setStatus] = useState<ContactStatus>(null);
+  const form = useRef<HTMLFormElement>(null);
   const buttonText =
     submissionState === 'sending'
       ? messages.contact.sending
       : submissionState === 'sent'
         ? messages.contact.sent
-        : messages.contact.send
-  const statusMessage = status ? messages.contact[status] : undefined
+        : messages.contact.send;
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setSubmissionState('sending')
-    setStatus(null)
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSubmissionState('sending');
+    setStatus(null);
 
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID ?? import.meta.env.REACT_APP_EMAILJS_SERVICE_ID
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID ?? import.meta.env.REACT_APP_EMAILJS_TEMPLATE_ID
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY ?? import.meta.env.REACT_APP_EMAILJS_PUBLIC_KEY
+    const serviceId =
+      import.meta.env.VITE_EMAILJS_SERVICE_ID ??
+      import.meta.env.REACT_APP_EMAILJS_SERVICE_ID;
+    const templateId =
+      import.meta.env.VITE_EMAILJS_TEMPLATE_ID ??
+      import.meta.env.REACT_APP_EMAILJS_TEMPLATE_ID;
+    const publicKey =
+      import.meta.env.VITE_EMAILJS_PUBLIC_KEY ??
+      import.meta.env.REACT_APP_EMAILJS_PUBLIC_KEY;
 
     if (!form.current || !serviceId || !templateId || !publicKey) {
-      setSubmissionState('idle')
-      setStatus('error')
-      return
+      setSubmissionState('idle');
+      setStatus('error');
+
+      return;
     }
 
     emailjs
-      .sendForm(
-        serviceId,
-        templateId,
-        form.current,
-        publicKey
-      )
-      .then((response) => {
-        console.log('Email sent successfully', response)
-        setSubmissionState('sent')
-        setTimeout(() => setSubmissionState('idle'), 3000)
-        setStatus('success')
-        form.current?.reset()
+      .sendForm(serviceId, templateId, form.current, publicKey)
+      .then(() => {
+        setSubmissionState('sent');
+        setTimeout(() => setSubmissionState('idle'), 3000);
+        setStatus('success');
+        form.current?.reset();
       })
-      .catch((error) => {
-        console.error('Error sending email', error)
-        setSubmissionState('idle')
-        setStatus('error')
-      })
-  }
+      .catch(() => {
+        setSubmissionState('idle');
+        setStatus('error');
+      });
+  };
 
   return (
-    <section className='contact' id='connect'>
-      <Container>
-        <Row className='align-items-center'>
-          <Col size={12} md={6}>
-            <img src={contactImg} alt={messages.contact.imageAlt} />
-          </Col>
-          <Col size={12} md={6}>
-            <div>
-              <h2>{messages.contact.title}</h2>
-              <form ref={form} onSubmit={handleSubmit}>
-                <Row>
-                  <Col size='xs' className='px-1'>
-                    <input
-                      type='text'
-                      name='firstName'
-                      aria-label={messages.contact.firstName}
-                      placeholder={messages.contact.firstName}
-                    />
-                  </Col>
-                  <Col xs={12} sm={6} className='px-1'>
-                    <input
-                      type='text'
-                      name='lastName'
-                      aria-label={messages.contact.lastName}
-                      placeholder={messages.contact.lastName}
-                    />
-                  </Col>
-                  <Col xs={12} sm={6} className='px-1'>
-                    <input
-                      type='email'
-                      name='email'
-                      aria-label={messages.contact.email}
-                      placeholder={messages.contact.email}
-                    />
-                  </Col>
-                  <Col xs={12} sm={6} className='px-1'>
-                    <input
-                      type='tel'
-                      name='phone'
-                      aria-label={messages.contact.phone}
-                      placeholder={messages.contact.phone}
-                    />
-                  </Col>
-                  <Col xs={12} className='px-1'>
-                    <textarea
-                      name='message'
-                      aria-label={messages.contact.message}
-                      placeholder={messages.contact.message}
-                      rows={6}
-                    />
-                  </Col>
-                </Row>
-                {statusMessage && (
-                  <Row>
-                    <Col>
-                      <p
-                        aria-live='polite'
-                        className={status === 'error' ? 'danger' : 'success'}
-                        role='status'
-                      >
-                        {statusMessage}
-                      </p>
-                    </Col>
-                  </Row>
-                )}
-                <Col size={12} className='px-1'>
-                  <button
-                    disabled={submissionState === 'sending'}
-                    type='submit'
-                  >
-                    <span>{buttonText}</span>
-                  </button>
-                </Col>
-              </form>
-            </div>
-          </Col>
-        </Row>
-      </Container>
+    <section className='contact' id='connect' data-pair>
+      <div className='contact__inner'>
+        <div className='contact__intro'>
+          <p className='contact__eyebrow'>{contactCopy.eyebrow[locale]}</p>
+          <h2 className='contact__title'>{contactCopy.title[locale]}</h2>
+          <p className='contact__lead'>{contactCopy.lead[locale]}</p>
+          <p className='contact__label'>{contactCopy.directLabel[locale]}</p>
+          <ul className='contact__links'>
+            <li>
+              <a href={`mailto:${email}`}>{email}</a>
+            </li>
+            {socialLinks.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} target='_blank' rel='noreferrer'>
+                  {link.label} ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <form className='contact__form' ref={form} onSubmit={handleSubmit}>
+          <label>
+            <span>{messages.contact.firstName}</span>
+            <input type='text' name='firstName' autoComplete='given-name' required />
+          </label>
+          <label>
+            <span>{messages.contact.lastName}</span>
+            <input type='text' name='lastName' autoComplete='family-name' />
+          </label>
+          <label>
+            <span>{messages.contact.email}</span>
+            <input type='email' name='email' autoComplete='email' required />
+          </label>
+          <label>
+            <span>
+              {messages.contact.phone}{' '}
+              <small>({contactCopy.optional[locale]})</small>
+            </span>
+            <input type='tel' name='phone' autoComplete='tel' />
+          </label>
+          <label className='contact__message'>
+            <span>{messages.contact.message}</span>
+            <textarea name='message' rows={5} required />
+          </label>
+          <div className='contact__submit'>
+            <button disabled={submissionState === 'sending'} type='submit'>
+              {buttonText}
+            </button>
+            <p
+              className={status === 'error' ? 'is-error' : undefined}
+              role='status'
+              aria-live='polite'
+            >
+              {status ? messages.contact[status] : ''}
+            </p>
+          </div>
+        </form>
+      </div>
     </section>
-  )
-}
+  );
+};
