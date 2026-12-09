@@ -16,6 +16,11 @@ html {
   // Keeps the page the same width when a detail view hides the scrollbar.
   scrollbar-gutter: stable;
   scroll-behavior: smooth;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+
   scroll-padding-top: $nav-height;
   background-color: $night;
   -webkit-text-size-adjust: 100%;

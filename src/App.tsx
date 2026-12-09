@@ -1,4 +1,5 @@
 import { About } from './components/About/About'
+import { BackToTop } from './components/BackToTop/BackToTop'
 import { Contact } from './components/Contact/Contact'
 import { Footer } from './components/Footer/Footer'
 import { Hero } from './components/Hero/Hero'
@@ -27,6 +28,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
       <SideHandle />
     </SideProvider>
   )

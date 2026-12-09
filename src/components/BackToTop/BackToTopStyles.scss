@@ -1,0 +1,109 @@
+@use '../../styles/theme' as *;
+
+// The length of the ring: 2π × its radius of 24.
+$ring: 150.8px;
+
+button.back-to-top {
+  --disc: #{$night};
+  --arrow: #{$night-text};
+  --track: rgb(255 255 255 / 22%);
+  --ring: #{$red-on-night};
+
+  position: fixed;
+  // Clear of the strip of the other side, which rests on this edge on Code.
+  right: 52px;
+  bottom: 24px;
+  z-index: 700;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  // A disc of the colour of the side, so the arrow reads over anything: the
+  // page, the other side mid-wipe, or the contact section.
+  background-color: var(--disc);
+  color: var(--arrow);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.3s,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s 0.3s,
+    background-color $settle,
+    color $settle;
+
+  &.is-shown {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  path {
+    stroke: currentColor;
+    stroke-width: 2;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover path,
+  &:focus-visible path {
+    transform: translateY(-3px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $red;
+    outline-offset: 4px;
+  }
+}
+
+.back-to-top {
+  &__track,
+  &__progress {
+    stroke-width: 2.5;
+  }
+
+  &__track {
+    stroke: var(--track);
+  }
+
+  &__progress {
+    stroke: var(--ring);
+    stroke-dasharray: $ring;
+    stroke-dashoffset: calc(#{$ring} * (1 - var(--progress, 0)));
+    // The ring starts at the top, like a clock.
+    transform: rotate(-90deg);
+    transform-origin: center;
+  }
+}
+
+html[data-side='beyond'] button.back-to-top {
+  --disc: #{$paper};
+  --arrow: #{$ink};
+  --track: rgb(28 24 21 / 20%);
+  --ring: #{$red-on-paper};
+}
+
+@media (max-width: $phone) {
+  button.back-to-top {
+    right: 30px;
+    bottom: 18px;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.back-to-top,
+  button.back-to-top path {
+    transition: none;
+  }
+}
