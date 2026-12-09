@@ -13,6 +13,31 @@ import { SideContext, type Side } from './sideContext';
 const SETTLE_MS = 550;
 /** How far below the top of the window we look to decide which section is being read. */
 const READING_LINE = 140;
+/** The sway of the line: how high each bounce goes, as a share of the first. */
+const BOUNCES = [1, 0.68, 0.42];
+const SWAY_MS = 1350;
+
+// A ball thrown against the edge: it comes back in arcs, each one lower and
+// shorter than the one before. `time` runs from 0 to 1.
+const bounceAt = (time: number) => {
+  const spans = BOUNCES.map(Math.sqrt);
+  const total = spans.reduce((sum, span) => sum + span, 0);
+  let from = 0;
+
+  for (const [index, span] of spans.entries()) {
+    const length = span / total;
+
+    if (time < from + length) {
+      const point = (time - from) / length;
+
+      return BOUNCES[index] * 4 * point * (1 - point);
+    }
+
+    from += length;
+  }
+
+  return 0;
+};
 
 /** Width of the strip of the other side that stays visible at the edge. */
 const edgeFor = (width: number) => (width < 600 ? 18 : 30);
@@ -48,6 +73,7 @@ export const SideProvider = ({ children }: { children: ReactNode }) => {
   const draggingRef = useRef(false);
   const swapTimer = useRef<number | undefined>(undefined);
   const anchorRef = useRef<ReadingAnchor | null>(null);
+  const swayFrame = useRef(0);
 
   const place = useCallback((x: number) => {
     document.documentElement.style.setProperty('--split-x', `${x}px`);
@@ -101,12 +127,19 @@ export const SideProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [layoutSide]);
 
+  const cancelSway = useCallback(() => {
+    cancelAnimationFrame(swayFrame.current);
+    swayFrame.current = 0;
+    delete document.documentElement.dataset.swaying;
+  }, []);
+
   const startDrag = useCallback(() => {
+    cancelSway();
     // A wipe still settling is finished at once, so nothing moves under the finger.
     swapLayout(sideRef.current);
     draggingRef.current = true;
     setDragging(true);
-  }, [swapLayout]);
+  }, [cancelSway, swapLayout]);
 
   const dragTo = useCallback(
     (clientX: number) => {
@@ -120,6 +153,7 @@ export const SideProvider = ({ children }: { children: ReactNode }) => {
 
   const settle = useCallback(
     (target: Side) => {
+      cancelSway();
       draggingRef.current = false;
       setDragging(false);
       sideRef.current = target;
@@ -150,21 +184,49 @@ export const SideProvider = ({ children }: { children: ReactNode }) => {
         );
       }
     },
-    [place, swapLayout],
+    [place, cancelSway, swapLayout],
   );
 
-  const lean = useCallback(
+  const sway = useCallback(
     (amount: number) => {
-      if (draggingRef.current) {
+      if (draggingRef.current || swayFrame.current) {
         return;
       }
 
-      const rest = restPosition(sideRef.current);
+      const start = performance.now();
+      const step = (now: number) => {
+        const time = (now - start) / SWAY_MS;
+        const rest = restPosition(sideRef.current);
+        const reach = time < 1 ? amount * bounceAt(time) : 0;
 
-      place(sideRef.current === 'code' ? rest - amount : rest + amount);
+        place(sideRef.current === 'code' ? rest - reach : rest + reach);
+
+        if (time < 1) {
+          swayFrame.current = requestAnimationFrame(step);
+        } else {
+          cancelSway();
+        }
+      };
+
+      // Every frame is placed by hand, so the settle transition stays out of it.
+      document.documentElement.dataset.swaying = 'true';
+      swayFrame.current = requestAnimationFrame(step);
     },
-    [place],
+    [place, cancelSway],
   );
+
+  // Cut short from outside, the line eases back to its edge.
+  const stopSway = useCallback(() => {
+    if (!swayFrame.current) {
+      return;
+    }
+
+    cancelSway();
+
+    if (!draggingRef.current) {
+      place(restPosition(sideRef.current));
+    }
+  }, [place, cancelSway]);
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -181,8 +243,9 @@ export const SideProvider = ({ children }: { children: ReactNode }) => {
     return () => {
       observer.disconnect();
       window.clearTimeout(swapTimer.current);
+      cancelSway();
     };
-  }, [place]);
+  }, [place, cancelSway]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -192,8 +255,17 @@ export const SideProvider = ({ children }: { children: ReactNode }) => {
   }, [side, dragging]);
 
   const value = useMemo(
-    () => ({ side, layoutSide, dragging, dragTo, startDrag, settle, lean }),
-    [side, layoutSide, dragging, dragTo, startDrag, settle, lean],
+    () => ({
+      side,
+      layoutSide,
+      dragging,
+      dragTo,
+      startDrag,
+      settle,
+      sway,
+      stopSway,
+    }),
+    [side, layoutSide, dragging, dragTo, startDrag, settle, sway, stopSway],
   );
 
   return <SideContext.Provider value={value}>{children}</SideContext.Provider>;

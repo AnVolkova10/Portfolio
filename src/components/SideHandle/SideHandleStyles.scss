@@ -1,12 +1,11 @@
 @use '../../styles/theme' as *;
 
 .side-handle {
-  // Where the grip sits: the middle of the window, or just above the contact
-  // section once that comes up from below (`--cut` is how far it has come).
-  --grip-y: min(
-    calc((100% + var(--cut, 0px)) / 2),
-    calc(100% - 34px)
-  );
+  // Where the grip sits: the middle of the window, or right on the top edge of
+  // the contact section once that comes up from below (`--cut` is how far it
+  // has come). There the grip marks the point where both sides and the
+  // contact section meet.
+  --grip-y: min(calc((100% + var(--cut, 0px)) / 2), 100%);
 
   position: fixed;
   top: 0;
@@ -20,11 +19,19 @@
   // Vertical swipes still scroll the page; horizontal ones move the line.
   touch-action: pan-y;
   user-select: none;
-  // Cut at its own bottom edge, free to the sides for the labels.
-  clip-path: inset(0 -100vw);
+  // Cut just below its own bottom edge: room for the half of the grip that
+  // hangs over it, and free to the sides for the labels.
+  clip-path: inset(0 -100vw -30px);
+  transition:
+    opacity 0.25s,
+    visibility 0s;
 
   &[data-ended='true'] {
     visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.25s,
+      visibility 0s 0.25s;
   }
 
   &__line {
@@ -93,6 +100,13 @@
     white-space: nowrap;
     writing-mode: vertical-rl;
     color: $ink;
+    transition: opacity 0.25s;
+  }
+
+  // The name of the other side hangs below the grip: it goes before it would
+  // be written over the contact section.
+  &[data-cut='true'] &__label {
+    opacity: 0;
   }
 
   &__grip {
@@ -125,38 +139,86 @@
     }
   }
 
-  // The invitation: a flag that comes out of the grip while the line leans in.
+  // The invitation: the colour of this side in the hand of the other one,
+  // written out above the grip while the line sways, with an arrow down to it.
   &__call {
     position: absolute;
     top: var(--grip-y);
     right: 50%;
-    margin-right: 34px;
-    padding: 9px 13px;
-    background-color: $red;
-    color: #fff;
-    font-family: $mono;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    display: grid;
+    justify-items: end;
+    margin-right: 46px;
+    color: $red;
+    font-family: $serif;
+    font-size: clamp(1.45rem, 2.1vw, 1.9rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.08;
+    text-align: right;
+    // Not a box: only enough of the page's own colour to stay readable over a picture.
+    text-shadow:
+      0 0 3px $night,
+      0 0 16px $night;
     white-space: nowrap;
-    transform: translate(14px, -50%);
+    transform: translateY(calc(-100% - 40px));
     opacity: 0;
-    transition:
-      opacity 0.35s,
-      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.4s;
     pointer-events: none;
 
-    span {
-      display: inline-block;
-      margin-right: 0.4em;
-      animation: side-call-arrow 1.1s ease-in-out infinite;
+    // Each line is uncovered from the left, like a pen crossing the page. The
+    // slack around it keeps the slant of the letters from being cut.
+    > span {
+      clip-path: inset(-20% 105% -20% -5%);
+      // Covered again only once the words have faded.
+      transition: clip-path 0s 0.4s;
+    }
+
+    svg {
+      position: absolute;
+      top: 100%;
+      right: -34px;
+      width: 46px;
+      height: 40px;
+      margin-top: 4px;
+      overflow: visible;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 3px $night);
+    }
+
+    path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 0s 0.4s;
     }
   }
 
   &.is-calling &__call {
-    transform: translate(0, -50%);
     opacity: 1;
+    transition: opacity 0.2s;
+
+    > span {
+      clip-path: inset(-20% -5%);
+      transition: clip-path 0.75s cubic-bezier(0.45, 0, 0.55, 1);
+
+      &:nth-child(2) {
+        transition-duration: 0.5s;
+        transition-delay: 0.7s;
+      }
+    }
+
+    path {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.35s ease-out 1.2s;
+
+      &:nth-child(2) {
+        transition-duration: 0.2s;
+        transition-delay: 1.5s;
+      }
+    }
   }
 
   // On Code the line is a text cursor: it blinks, softly, like one.
@@ -186,12 +248,20 @@
     opacity: 0;
   }
 
-  @media (max-width: $phone) {
+  // On a narrow page the words go next to the picture, at the top, where
+  // there is no text under them. Must match SMALL_WIDTH in `SideHandle.tsx`.
+  @media (max-width: $tablet) {
     &__call {
-      margin-right: 30px;
-      padding: 8px 10px;
-      font-size: 0.62rem;
-      letter-spacing: 0.08em;
+      top: 138px;
+      margin-right: 40px;
+      font-size: 1.4rem;
+      transform: none;
+
+      svg {
+        right: -28px;
+        width: 38px;
+        height: 34px;
+      }
     }
   }
 }
@@ -208,17 +278,23 @@
   }
 }
 
-@keyframes side-call-arrow {
-  50% {
-    transform: translateX(-4px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .side-handle {
-    &--code:not(.is-dragging) &__line,
-    &__call span {
+    &--code:not(.is-dragging) &__line {
       animation: none;
+    }
+
+    // Nothing is written out: the words are just there, and then not.
+    &__call > span,
+    &.is-calling &__call > span {
+      clip-path: none;
+      transition: none;
+    }
+
+    &__call path,
+    &.is-calling &__call path {
+      stroke-dashoffset: 0;
+      transition: none;
     }
   }
 }

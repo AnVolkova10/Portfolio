@@ -1,7 +1,7 @@
 import './SideHandleStyles.scss';
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
-import { sideCopy, sideUi } from '../../data/sides';
+import { handleCall, sideCopy, sideUi } from '../../data/sides';
 import { useLanguage } from '../../i18n/useLanguage';
 import { otherSide, useSide, type Side } from '../../side/sideContext';
 
@@ -15,14 +15,14 @@ const COLUMNS = 120;
 const FRAMES = 240;
 /** Below this much room above the contact section, the line is gone. */
 const END_ROOM = 150;
-/** The invitation: how often the line leans in, for how long, and how long its words stay. */
+/** The invitation: how often the line sways, and how long its words stay. */
 const CALL_EVERY = 8000;
 const CALL_FIRST = 1400;
-const LEAN_HOLD = 1300;
-const CALL_HOLD = 3600;
-/** On a phone the words sit over the text, so they come out only this many times. */
-const PHONE_CALLS = 2;
-const PHONE_WIDTH = 600;
+const CALL_HOLD = 4200;
+/** Up to this width the words sit next to the picture, at the top of the page. */
+const SMALL_WIDTH = 860;
+/** There they are clear of the text only until the page moves this much. */
+const SMALL_TOP = 40;
 
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -47,7 +47,8 @@ const timecode = (frames: number) =>
  */
 export const SideHandle = () => {
   const { locale } = useLanguage();
-  const { side, dragging, startDrag, dragTo, settle, lean } = useSide();
+  const { side, dragging, startDrag, dragTo, settle, sway, stopSway } =
+    useSide();
   const rootRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
   const columnRef = useRef<HTMLSpanElement>(null);
@@ -86,8 +87,14 @@ export const SideHandle = () => {
         : 0;
 
       handle.style.setProperty('--cut', `${cut}px`);
+      handle.dataset.cut = String(cut > 0);
       handle.dataset.ended = String(height - cut < END_ROOM);
-      setAtTop(window.scrollY < height * 0.5);
+      setAtTop(
+        window.scrollY <
+          (document.documentElement.clientWidth <= SMALL_WIDTH
+            ? SMALL_TOP
+            : height * 0.5),
+      );
     };
     const schedule = () => {
       if (!frame) {
@@ -110,8 +117,8 @@ export const SideHandle = () => {
     };
   }, []);
 
-  // On the first screen of Code, until the line is used, it leans in now and
-  // then to show there is another side, and says so.
+  // On the first screen of Code, until the line is used, it sways now and
+  // then to show there is another side, and the invitation is written next to it.
   useEffect(() => {
     if (!inviting) {
       return;
@@ -119,21 +126,13 @@ export const SideHandle = () => {
 
     const still = prefersReducedMotion();
     const timers: number[] = [];
-    let calls = 0;
     const call = () => {
-      const width = document.documentElement.clientWidth;
-
-      calls += 1;
-
-      if (width >= PHONE_WIDTH || calls <= PHONE_CALLS) {
-        setCalling(true);
-        timers.push(window.setTimeout(() => setCalling(false), CALL_HOLD));
-      }
+      setCalling(true);
+      timers.push(window.setTimeout(() => setCalling(false), CALL_HOLD));
 
       // With reduced motion the words come out once and the line stays put.
       if (!still) {
-        lean(Math.min(96, width * 0.16));
-        timers.push(window.setTimeout(() => lean(0), LEAN_HOLD));
+        sway(Math.min(110, document.documentElement.clientWidth * 0.2));
       }
     };
     let loop: number | undefined;
@@ -151,10 +150,10 @@ export const SideHandle = () => {
     return () => {
       timers.forEach((timer) => window.clearTimeout(timer));
       window.clearInterval(loop);
-      lean(0);
+      stopSway();
       setCalling(false);
     };
-  }, [inviting, lean]);
+  }, [inviting, sway, stopSway]);
 
   // Updated straight on the elements: a drag must not re-render the page.
   const showPosition = (clientX: number) => {
@@ -306,7 +305,14 @@ export const SideHandle = () => {
         {sideCopy[otherSide(side)].name}
       </span>
       <span className='side-handle__call' aria-hidden='true'>
-        <span>←</span> {sideUi.handleCall[locale]}
+        {handleCall[locale].map((line) => (
+          <span key={line}>{line}</span>
+        ))}
+        {/* A drawn arrow from the words to the grip. */}
+        <svg viewBox='0 0 46 40'>
+          <path pathLength='1' d='M5 3C4 21 17 33 39 30' />
+          <path pathLength='1' d='M30 22l10 8-12 6' />
+        </svg>
       </span>
       <div
         className='side-handle__grip'

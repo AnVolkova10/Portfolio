@@ -1,4 +1,4 @@
-import type { LocalizedText } from '../types/project';
+import type { Locale, LocalizedText } from '../types/project';
 import type { Side } from '../side/sideContext';
 import { projects } from './projects';
 
@@ -63,11 +63,6 @@ export const sideUi = {
     es: 'Cambiar de lado del portfolio',
     en: 'Switch portfolio side',
   },
-  /** The invitation next to the line, on Code, until someone has crossed over. */
-  handleCall: {
-    es: 'Conoceme más allá del código',
-    en: 'Meet me beyond the code',
-  },
   catAlt: {
     es: 'Ilustración de una gata negra',
     en: 'Illustration of a black cat',
@@ -77,6 +72,15 @@ export const sideUi = {
     en: 'Cocucha FC, the board game collection and the animated short Game Over',
   },
 } satisfies Record<string, LocalizedText>;
+
+/**
+ * The invitation written next to the line, on Code, until someone has crossed
+ * over. Two short lines: it is written out one after the other.
+ */
+export const handleCall: Record<Locale, [string, string]> = {
+  es: ['Conoceme más allá', 'del código'],
+  en: ['Meet me beyond', 'the code'],
+};
 
 /** The three pictures of Beyond code: the covers of these entries, in this order. */
 export const beyondStills = [
