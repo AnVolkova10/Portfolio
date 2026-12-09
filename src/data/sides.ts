@@ -63,9 +63,10 @@ export const sideUi = {
     es: 'Cambiar de lado del portfolio',
     en: 'Switch portfolio side',
   },
-  handleHint: {
-    es: 'Arrastrá',
-    en: 'Drag',
+  /** The invitation next to the line, on Code, until someone has crossed over. */
+  handleCall: {
+    es: 'Conoceme más allá del código',
+    en: 'Meet me beyond the code',
   },
   catAlt: {
     es: 'Ilustración de una gata negra',

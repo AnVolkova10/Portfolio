@@ -1,5 +1,5 @@
 import './SideHandleStyles.scss';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { sideCopy, sideUi } from '../../data/sides';
 import { useLanguage } from '../../i18n/useLanguage';
@@ -13,6 +13,16 @@ const FLICK_SPEED = 0.6;
 const COLUMNS = 120;
 /** The timeline on the Beyond side lasts this many frames, at 24 a second. */
 const FRAMES = 240;
+/** Below this much room above the contact section, the line is gone. */
+const END_ROOM = 150;
+/** The invitation: how often the line leans in, for how long, and how long its words stay. */
+const CALL_EVERY = 8000;
+const CALL_FIRST = 1400;
+const LEAN_HOLD = 1300;
+const CALL_HOLD = 3600;
+
+const prefersReducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 interface DragState {
   startX: number;
@@ -34,11 +44,110 @@ const timecode = (frames: number) =>
  */
 export const SideHandle = () => {
   const { locale } = useLanguage();
-  const { side, dragging, startDrag, dragTo, settle } = useSide();
+  const { side, dragging, startDrag, dragTo, settle, lean } = useSide();
+  const rootRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
   const columnRef = useRef<HTMLSpanElement>(null);
   const timeRef = useRef<HTMLSpanElement>(null);
   const [used, setUsed] = useState(false);
+  const [atTop, setAtTop] = useState(true);
+  const [calling, setCalling] = useState(false);
+
+  // Whoever has been to the other side, by any road, needs no invitation.
+  if (side === 'beyond' && !used) {
+    setUsed(true);
+  }
+
+  const inviting = !used && side === 'code' && !dragging && atTop;
+
+  // The contact section is the same on both sides, so the line ends where it
+  // begins: the handle is cut at its top edge and rides it out of the window.
+  useEffect(() => {
+    const handle = rootRef.current;
+    const contact = document.getElementById('connect');
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+
+      if (!handle) {
+        return;
+      }
+
+      const height = window.innerHeight;
+      const cut = contact
+        ? Math.min(
+            Math.max(height - contact.getBoundingClientRect().top, 0),
+            height,
+          )
+        : 0;
+
+      handle.style.setProperty('--cut', `${cut}px`);
+      handle.dataset.ended = String(height - cut < END_ROOM);
+      setAtTop(window.scrollY < height * 0.5);
+    };
+    const schedule = () => {
+      if (!frame) {
+        frame = requestAnimationFrame(update);
+      }
+    };
+    // The page changes height when the side does, without a scroll.
+    const observer = new ResizeObserver(schedule);
+
+    schedule();
+    observer.observe(document.body);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
+
+  // On the first screen of Code, until the line is used, it leans in now and
+  // then to show there is another side, and says so.
+  useEffect(() => {
+    if (!inviting) {
+      return;
+    }
+
+    const still = prefersReducedMotion();
+    const timers: number[] = [];
+    const call = () => {
+      setCalling(true);
+
+      if (still) {
+        return;
+      }
+
+      lean(Math.min(96, document.documentElement.clientWidth * 0.16));
+      timers.push(
+        window.setTimeout(() => lean(0), LEAN_HOLD),
+        window.setTimeout(() => setCalling(false), CALL_HOLD),
+      );
+    };
+    let loop: number | undefined;
+
+    timers.push(
+      window.setTimeout(() => {
+        call();
+
+        if (!still) {
+          loop = window.setInterval(call, CALL_EVERY);
+        }
+      }, CALL_FIRST),
+    );
+
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      window.clearInterval(loop);
+      lean(0);
+      setCalling(false);
+    };
+  }, [inviting, lean]);
 
   // Updated straight on the elements: a drag must not re-render the page.
   const showPosition = (clientX: number) => {
@@ -171,7 +280,8 @@ export const SideHandle = () => {
 
   return (
     <div
-      className={`side-handle side-handle--${side}${dragging ? ' is-dragging' : ''}${used ? '' : ' is-untouched'}`}
+      className={`side-handle side-handle--${side}${dragging ? ' is-dragging' : ''}${calling ? ' is-calling' : ''}`}
+      ref={rootRef}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
@@ -188,6 +298,9 @@ export const SideHandle = () => {
       <span className='side-handle__label' aria-hidden='true'>
         {sideCopy[otherSide(side)].name}
       </span>
+      <span className='side-handle__call' aria-hidden='true'>
+        <span>←</span> {sideUi.handleCall[locale]}
+      </span>
       <div
         className='side-handle__grip'
         role='slider'
@@ -203,7 +316,6 @@ export const SideHandle = () => {
         <svg viewBox='0 0 24 24' aria-hidden='true'>
           <path d='M9 6l-5 6 5 6M15 6l5 6-5 6' />
         </svg>
-        <span className='side-handle__hint'>{sideUi.handleHint[locale]}</span>
       </div>
     </div>
   );

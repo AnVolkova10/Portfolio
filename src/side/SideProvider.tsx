@@ -153,6 +153,19 @@ export const SideProvider = ({ children }: { children: ReactNode }) => {
     [place, swapLayout],
   );
 
+  const lean = useCallback(
+    (amount: number) => {
+      if (draggingRef.current) {
+        return;
+      }
+
+      const rest = restPosition(sideRef.current);
+
+      place(sideRef.current === 'code' ? rest - amount : rest + amount);
+    },
+    [place],
+  );
+
   useLayoutEffect(() => {
     const root = document.documentElement;
     const rest = () => {
@@ -179,8 +192,8 @@ export const SideProvider = ({ children }: { children: ReactNode }) => {
   }, [side, dragging]);
 
   const value = useMemo(
-    () => ({ side, layoutSide, dragging, dragTo, startDrag, settle }),
-    [side, layoutSide, dragging, dragTo, startDrag, settle],
+    () => ({ side, layoutSide, dragging, dragTo, startDrag, settle, lean }),
+    [side, layoutSide, dragging, dragTo, startDrag, settle, lean],
   );
 
   return <SideContext.Provider value={value}>{children}</SideContext.Provider>;

@@ -13,6 +13,11 @@ export interface SideContextValue {
   startDrag: () => void;
   /** Ends a drag or a switch: the page comes to rest on `target`. */
   settle: (target: Side) => void;
+  /**
+   * Leans the resting line into the page by `amount` pixels, to show a sliver
+   * of the other side; 0 puts it back. It changes nothing but where the line is.
+   */
+  lean: (amount: number) => void;
 }
 
 export const SideContext = createContext<SideContextValue | undefined>(

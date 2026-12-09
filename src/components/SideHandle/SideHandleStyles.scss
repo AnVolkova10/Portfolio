@@ -1,9 +1,16 @@
 @use '../../styles/theme' as *;
 
 .side-handle {
+  // Where the grip sits: the middle of the window, or just above the contact
+  // section once that comes up from below (`--cut` is how far it has come).
+  --grip-y: min(
+    calc((100% + var(--cut, 0px)) / 2),
+    calc(100% - 34px)
+  );
+
   position: fixed;
   top: 0;
-  bottom: 0;
+  bottom: var(--cut, 0px);
   left: var(--split-x);
   // Above the nav, so the line runs the whole height of the window.
   z-index: 900;
@@ -13,6 +20,12 @@
   // Vertical swipes still scroll the page; horizontal ones move the line.
   touch-action: pan-y;
   user-select: none;
+  // Cut at its own bottom edge, free to the sides for the labels.
+  clip-path: inset(0 -100vw);
+
+  &[data-ended='true'] {
+    visibility: hidden;
+  }
 
   &__line {
     position: absolute;
@@ -40,7 +53,7 @@
 
   &__readout {
     position: absolute;
-    top: 50%;
+    top: var(--grip-y);
     margin-top: -66px;
     // A backing of its own side, so it reads over whatever text is behind.
     padding: 3px 7px;
@@ -69,7 +82,7 @@
 
   &__label {
     position: absolute;
-    top: 50%;
+    top: var(--grip-y);
     left: 50%;
     margin-top: 44px;
     padding-left: 5px;
@@ -84,7 +97,7 @@
 
   &__grip {
     position: absolute;
-    top: 50%;
+    top: var(--grip-y);
     left: 50%;
     display: grid;
     place-items: center;
@@ -112,20 +125,38 @@
     }
   }
 
-  &__hint {
+  // The invitation: a flag that comes out of the grip while the line leans in.
+  &__call {
     position: absolute;
-    top: 50%;
-    right: 100%;
-    margin-right: 12px;
+    top: var(--grip-y);
+    right: 50%;
+    margin-right: 34px;
+    padding: 9px 13px;
+    background-color: $red;
+    color: #fff;
     font-family: $mono;
     font-size: 0.72rem;
-    letter-spacing: 0.14em;
+    font-weight: 600;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     white-space: nowrap;
-    color: $night-text;
-    transform: translateY(-50%);
+    transform: translate(14px, -50%);
     opacity: 0;
+    transition:
+      opacity 0.35s,
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
+
+    span {
+      display: inline-block;
+      margin-right: 0.4em;
+      animation: side-call-arrow 1.1s ease-in-out infinite;
+    }
+  }
+
+  &.is-calling &__call {
+    transform: translate(0, -50%);
+    opacity: 1;
   }
 
   // On Code the line is a text cursor: it blinks, softly, like one.
@@ -155,18 +186,12 @@
     opacity: 0;
   }
 
-  // Until someone uses the handle, it nudges once in a while and says what to do.
-  &.is-untouched &__grip {
-    animation: side-nudge 4.5s ease-in-out 1.2s infinite;
-  }
-
-  &.is-untouched &__hint {
-    opacity: 0.8;
-  }
-
-  @media (max-width: $tablet) {
-    &__hint {
-      display: none;
+  @media (max-width: $phone) {
+    &__call {
+      margin-right: 30px;
+      padding: 8px 10px;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
     }
   }
 }
@@ -183,30 +208,16 @@
   }
 }
 
-@keyframes side-nudge {
-  0%,
-  78%,
-  100% {
-    transform: translateX(0);
-  }
-
-  84% {
-    transform: translateX(-16px);
-  }
-
-  90% {
-    transform: translateX(0);
-  }
-
-  95% {
-    transform: translateX(-8px);
+@keyframes side-call-arrow {
+  50% {
+    transform: translateX(-4px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .side-handle {
     &--code:not(.is-dragging) &__line,
-    &.is-untouched &__grip {
+    &__call span {
       animation: none;
     }
   }
