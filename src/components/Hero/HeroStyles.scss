@@ -103,8 +103,8 @@
     letter-spacing: 0.02em;
     text-decoration: none;
     transition:
-      background-color 0.2s,
-      color 0.2s;
+      background-color $ease,
+      color $ease;
 
     &:hover,
     &:focus-visible {
@@ -120,6 +120,15 @@
     font-family: $mono;
     font-size: 0.85rem;
     letter-spacing: 0.06em;
+    transition:
+      color $ease,
+      letter-spacing $ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
   }
 
   a:focus-visible,

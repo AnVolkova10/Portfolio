@@ -62,8 +62,9 @@ export const BackToTop = () => {
       onClick={() => window.scrollTo({ top: 0 })}
     >
       <svg viewBox='0 0 54 54' aria-hidden='true'>
-        <circle className='back-to-top__track' cx='27' cy='27' r='24' />
-        <circle className='back-to-top__progress' cx='27' cy='27' r='24' />
+        {/* The ring is the edge of the button: nothing of the disc outside it. */}
+        <circle className='back-to-top__track' cx='27' cy='27' r='25.75' />
+        <circle className='back-to-top__progress' cx='27' cy='27' r='25.75' />
         <path d='M27 35V20M20.5 26.5L27 20l6.5 6.5' />
       </svg>
     </button>

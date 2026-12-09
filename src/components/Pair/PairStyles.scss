@@ -18,7 +18,8 @@
     --split-x: calc(100vw - 18px);
   }
 
-  &[data-dragging='true'] {
+  &[data-dragging='true'],
+  &[data-swaying='true'] {
     transition: none;
   }
 
@@ -49,6 +50,9 @@
   color: var(--fg);
 
   &--code {
+    // Each side exists only on its own side of the line: nothing dark lies
+    // under the paper, so nothing can show through where two sections meet.
+    clip-path: inset(-1px calc(100% - var(--split-x)) -1px 0);
     background-image:
       linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px),
       linear-gradient(90deg, rgb(255 255 255 / 4%) 1px, transparent 1px);
@@ -63,10 +67,17 @@
     --title-font: #{$serif};
     --title-style: italic;
     --title-weight: 400;
-    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cpath d='M0 10Q10 -4 20 10T40 10' fill='none' stroke='%23b0213a' stroke-width='2'/%3E%3C/svg%3E");
+    // Drawn past both ends of the tile, so one period joins the next cleanly.
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cpath d='M-20 10Q-10 24 0 10T20 10T40 10T60 10' fill='none' stroke='%23b0213a' stroke-width='2'/%3E%3C/svg%3E");
 
+    // The grain of a thick sheet of paper: specks of the ink colour, faint
+    // enough to be felt more than seen.
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.11  0 0 0 0 0.094  0 0 0 0 0.082  0 0 0 0.5 -0.17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
     z-index: 1;
-    clip-path: inset(0 0 0 var(--split-x));
+    // Cut only at the line. Above and below, the cut is kept clear of the
+    // panel: on its edge it would be smoothed where two sections meet on half
+    // a pixel, and whatever is underneath would show as a hairline.
+    clip-path: inset(-1px 0 -1px var(--split-x));
   }
 }
 

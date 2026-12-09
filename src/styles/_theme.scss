@@ -16,6 +16,9 @@ $serif: 'Newsreader Variable', 'Palatino Linotype', Palatino, Georgia, serif;
 // Must match SETTLE_MS in `side/SideProvider.tsx`.
 $settle: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 
+// Hover and focus changes on buttons and links: never a jump.
+$ease: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
 $nav-height: 72px;
 
 $phone: 599px;

@@ -1,7 +1,7 @@
 @use '../../styles/theme' as *;
 
-// The length of the ring: 2π × its radius of 24.
-$ring: 150.8px;
+// The length of the ring: 2π × its radius of 25.75.
+$ring: 161.8px;
 
 button.back-to-top {
   --disc: #{$night};

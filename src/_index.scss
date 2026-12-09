@@ -32,7 +32,15 @@ html {
 
 body {
   overflow-x: clip;
-  background-color: $night;
+  // Split at the line like the page on top of it, so a hairline between two
+  // sections shows the colour of its own side and not a line across it.
+  background: linear-gradient(
+    90deg,
+    $night 0,
+    $night var(--split-x),
+    $paper var(--split-x),
+    $paper 100%
+  );
   color: $night-text;
   font-family: $sans;
   font-size: 1rem;
