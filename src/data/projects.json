@@ -2534,6 +2534,51 @@
     }
   },
   {
+    "id": "board-game-collection",
+    "slug": "board-game-collection-player-and-host",
+    "status": "published",
+    "category": "beyond-code",
+    "featured": true,
+    "order": 2,
+    "date": "2026-09",
+    "aiAssisted": false,
+    "title": {
+      "es": "Colección de juegos de mesa",
+      "en": "Board Game Collection"
+    },
+    "summary": {
+      "es": "Una colección personal en constante crecimiento nacida de mi amor por los juegos de mesa. Disfruto descubrir mecánicas, aprender y explicar reglas, pensar estrategias y, sobre todo, juntar gente alrededor de una mesa para compartir partidas. Reúne juegos de estrategia, cooperación, narrativa, deducción y fiesta.",
+      "en": "An ever-growing personal collection born from my love of board games. I enjoy discovering mechanics, learning and teaching rules, thinking through strategies and, above all, bringing people together around a table. It spans strategy, cooperative, narrative, deduction, and party games."
+    },
+    "role": {
+      "es": "Coleccionista, jugadora y anfitriona de partidas",
+      "en": "Collector, Player & Game-Night Host"
+    },
+    "stack": ["Juegos de mesa", "Estrategia", "Narrativa", "Juego social"],
+    "card": {
+      "title": {
+        "es": "Colección de juegos de mesa",
+        "en": "Board Game Collection"
+      },
+      "description": {
+        "es": "Coleccionista, jugadora y anfitriona de partidas",
+        "en": "Collector, Player & Game-Night Host"
+      },
+      "stack": ["Juegos de mesa", "Estrategia", "Narrativa", "Juego social"]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/board-game-collection.jpeg",
+        "width": 1000,
+        "height": 720,
+        "alt": {
+          "es": "Colección personal de juegos de mesa organizada en estantes",
+          "en": "Personal board game collection arranged on shelves"
+        }
+      }
+    }
+  },
+  {
     "id": "dungeons-and-dragons-monthly-group",
     "slug": "dungeons-and-dragons-monthly-group-dungeon-master",
     "status": "published",
