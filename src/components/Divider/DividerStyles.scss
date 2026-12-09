@@ -1,0 +1,31 @@
+// One period of the wave is this wide, on both sides, so the two meet in step
+// at the line.
+$period: 40px;
+
+.divider {
+  height: 20px;
+  overflow: hidden;
+
+  // Wider than the page by one period and slid by exactly that much: the
+  // drift loops without a jump and costs no repaint.
+  &::before {
+    display: block;
+    width: calc(100% + #{$period});
+    height: 100%;
+    background: var(--wave) repeat-x 0 50%;
+    content: '';
+    animation: divider-drift 3.2s linear infinite;
+  }
+}
+
+@keyframes divider-drift {
+  from {
+    transform: translateX(-$period);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .divider::before {
+    animation: none;
+  }
+}

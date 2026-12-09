@@ -42,6 +42,8 @@
   --title-font: #{$sans};
   --title-style: normal;
   --title-weight: 700;
+  // The section divider: a wave in steps here, a curve on the other side.
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cpath d='M0 10h3v-4h4v-3h6v3h4v4h3h3v4h4v3h6v-3h4v-4h3' fill='none' stroke='%23f0596d' stroke-width='2'/%3E%3C/svg%3E");
 
   background-color: var(--bg);
   color: var(--fg);
@@ -61,6 +63,7 @@
     --title-font: #{$serif};
     --title-style: italic;
     --title-weight: 400;
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cpath d='M0 10Q10 -4 20 10T40 10' fill='none' stroke='%23b0213a' stroke-width='2'/%3E%3C/svg%3E");
 
     z-index: 1;
     clip-path: inset(0 0 0 var(--split-x));

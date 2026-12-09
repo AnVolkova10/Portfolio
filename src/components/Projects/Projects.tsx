@@ -8,6 +8,7 @@ import type {
   ProjectCardViewModel,
   ProjectCategory,
 } from '../../types/project';
+import { Divider } from '../Divider/Divider';
 import { Pair } from '../Pair/Pair';
 import { ProjectCard } from '../ProjectCard/ProjectCard';
 import { ProjectDialog } from '../ProjectDialog/ProjectDialog';
@@ -43,6 +44,7 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
 
   return (
     <div className='projects'>
+      <Divider />
       <div className='projects__inner'>
         <p className='projects__eyebrow'>{projectsCopy.eyebrow[locale]}</p>
         <h2 className='projects__title'>

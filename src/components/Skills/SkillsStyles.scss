@@ -1,8 +1,11 @@
 @use '../../styles/theme' as *;
 
 .skills {
-  padding: clamp(80px, 10vw, 140px) 0;
-  border-top: 1px solid var(--rule);
+  padding: 0 0 clamp(80px, 10vw, 140px);
+
+  .divider {
+    margin-bottom: clamp(64px, 8vw, 116px);
+  }
 
   &__inner {
     @include content-width;

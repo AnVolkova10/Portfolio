@@ -1,7 +1,11 @@
 @use '../../styles/theme' as *;
 
 .projects {
-  padding: clamp(80px, 10vw, 140px) 0;
+  padding: 0 0 clamp(80px, 10vw, 140px);
+
+  .divider {
+    margin-bottom: clamp(64px, 8vw, 116px);
+  }
 
   &__inner {
     @include content-width;

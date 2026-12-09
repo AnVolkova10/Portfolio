@@ -3,6 +3,7 @@ import { skillsCopy } from '../../data/about';
 import { skillGroups } from '../../data/skills';
 import { useLanguage } from '../../i18n/useLanguage';
 import type { Side } from '../../side/sideContext';
+import { Divider } from '../Divider/Divider';
 import { Pair } from '../Pair/Pair';
 
 const SkillsPanel = ({ side }: { side: Side }) => {
@@ -10,6 +11,7 @@ const SkillsPanel = ({ side }: { side: Side }) => {
 
   return (
     <div className='skills'>
+      <Divider />
       <div className='skills__inner'>
         <p className='section-eyebrow'>{skillsCopy.eyebrow[locale]}</p>
         <h2 className='section-title'>

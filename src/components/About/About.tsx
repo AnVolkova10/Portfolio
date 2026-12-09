@@ -7,6 +7,7 @@ import {
   workPoints,
 } from '../../data/about';
 import { useLanguage } from '../../i18n/useLanguage';
+import { Divider } from '../Divider/Divider';
 import { Pair } from '../Pair/Pair';
 
 const AboutCode = () => {
@@ -14,6 +15,7 @@ const AboutCode = () => {
 
   return (
     <div className='about'>
+      <Divider />
       <div className='about__inner'>
         <p className='section-eyebrow'>{aboutCopy.eyebrow[locale]}</p>
         <h2 className='section-title'>{aboutCopy.codeTitle[locale]}</h2>
@@ -59,6 +61,7 @@ const AboutBeyond = () => {
 
   return (
     <div className='about'>
+      <Divider />
       <div className='about__inner'>
         <p className='section-eyebrow'>{aboutCopy.eyebrow[locale]}</p>
         <h2 className='section-title'>{aboutCopy.beyondTitle[locale]}</h2>
