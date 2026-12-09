@@ -1,5 +1,11 @@
 import './AboutStyles.scss';
-import { aboutCopy, clients, workFacts, workPoints } from '../../data/about';
+import {
+  aboutCopy,
+  bio,
+  clients,
+  workFacts,
+  workPoints,
+} from '../../data/about';
 import { useLanguage } from '../../i18n/useLanguage';
 import { Pair } from '../Pair/Pair';
 
@@ -48,10 +54,8 @@ const AboutCode = () => {
   );
 };
 
-/** The presentation text of the first portfolio, kept as it was written. */
 const AboutBeyond = () => {
-  const { locale, messages } = useLanguage();
-  const { bio } = messages.banner;
+  const { locale } = useLanguage();
 
   return (
     <div className='about'>
@@ -59,17 +63,15 @@ const AboutBeyond = () => {
         <p className='section-eyebrow'>{aboutCopy.eyebrow[locale]}</p>
         <h2 className='section-title'>{aboutCopy.beyondTitle[locale]}</h2>
         <p className='about__bio'>
-          {bio.namePrefix}
-          <b>Ángela Curzi</b>
-          {bio.knownAsPrefix}
-          <b>Volkova</b>
-          {bio.journey}
-          <em>{bio.belief}</em>
-          {bio.learning}
-          <em>{bio.coding}</em>
-          {bio.life}
-          {bio.ravennaPrefix}
-          <b>Ravenna</b>.
+          {bio[locale].map((part, index) =>
+            typeof part === 'string' ? (
+              part
+            ) : 'name' in part ? (
+              <b key={index}>{part.name}</b>
+            ) : (
+              <em key={index}>{part.said}</em>
+            ),
+          )}
         </p>
       </div>
     </div>

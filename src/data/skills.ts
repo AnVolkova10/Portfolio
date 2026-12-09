@@ -147,13 +147,13 @@ export const skillGroups: Record<Side, SkillGroup[]> = {
       label: t('Fútbol', 'Football'),
       items: list(
         [
-          'Extrema derecha en Saladillo FC, fútbol 7',
           'Ala derecha en Cocucha FC, fútbol 5',
+          'Volante central (de 5) en Saladillo FC, fútbol 7',
           'Trabajo en equipo',
         ],
         [
-          'Right winger at Saladillo FC, 7-a-side',
           'Right winger at Cocucha FC, 5-a-side',
+          'Holding midfielder (number 5) at Saladillo FC, 7-a-side',
           'Teamwork',
         ],
       ),

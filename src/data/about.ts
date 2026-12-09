@@ -1,4 +1,4 @@
-import type { LocalizedText } from '../types/project';
+import type { Locale, LocalizedText } from '../types/project';
 
 const t = (es: string, en: string): LocalizedText => ({ es, en });
 
@@ -22,8 +22,8 @@ export const workPoints: AboutPoint[] = [
     id: 'on-site',
     title: t('En el lugar', 'On site'),
     text: t(
-      'Acompaño las pruebas y los lanzamientos en persona, en museos, stands y eventos en vivo de Argentina y Paraguay.',
-      'I support testing and launches in person, at museums, booths and live events in Argentina and Paraguay.',
+      'Acompaño las pruebas y los lanzamientos en persona, en museos, stands y eventos en vivo, en Argentina y en el exterior.',
+      'I support testing and launches in person, at museums, booths and live events, in Argentina and abroad.',
     ),
   },
   {
@@ -76,6 +76,42 @@ export const clients = [
   'Newsan',
   'Progressive',
 ];
+
+/** A stretch of the presentation text: plain, a name in bold, or a phrase in italics. */
+export type BioPart = string | { name: string } | { said: string };
+
+/**
+ * The presentation text of Beyond code. Each language is written on its own,
+ * not translated from the other, so they can be edited separately.
+ */
+export const bio: Record<Locale, BioPart[]> = {
+  es: [
+    'Soy ',
+    { name: 'Ángela Curzi' },
+    ', programadora y Licenciada en Artes Audiovisuales. Capaz me conocés como ',
+    { name: 'Volkova' },
+    '. Soy de Mar del Plata, vivo en La Plata y hay una idea que me acompaña desde siempre: ',
+    { said: 'el conocimiento nos hace libres' },
+    '. Por eso no paro de aprender: quiero saber todo lo que pueda mientras tenga tiempo. Y al fin encontré un trabajo que amo: ',
+    { said: '¡PROGRAMAR!' },
+    ' Soy feliz frente a la compu, me devoro los libros y juego videojuegos cada vez que puedo. También juego al fútbol con amigxs, porque el equipo y la alegría valen lo mismo adentro y afuera de la pantalla. La carrera me cambió la forma de mirar: pienso las historias, las imágenes y las interfaces con el mismo ojo. Mi alma gemela es una gata que se llama ',
+    { name: 'Ravenna' },
+    '.',
+  ],
+  en: [
+    'I’m ',
+    { name: 'Ángela Curzi' },
+    ', a programmer and Audiovisual Arts graduate—you might know me as ',
+    { name: 'Volkova' },
+    '. From Mar del Plata to La Plata, my path has been guided by a simple belief: ',
+    { said: 'knowledge sets us free' },
+    ". As a lifelong learner, I'm on a mission to soak up as much knowledge as possible before my time is up. I finally found a job I love: ",
+    { said: 'CODING!' },
+    ' I enjoy spending time with my computer, I eat books for dinner, and I play video games whenever I can. I also play football with friends, because teamwork and joy matter as much off the screen as they do on it. Studying Audiovisual Arts sharpened how I think about story, image, and interface. My soulmate is a cat named ',
+    { name: 'Ravenna' },
+    '.',
+  ],
+};
 
 export const aboutCopy = {
   eyebrow: t('Sobre mí', 'About'),

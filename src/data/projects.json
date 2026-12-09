@@ -521,8 +521,8 @@
     "media": {
       "image": {
         "file": "images/projects/mutantxs-workplace-protocol.png",
-        "width": 1573,
-        "height": 907,
+        "width": 602,
+        "height": 339,
         "alt": {
           "es": "Página principal de Mutantxs con el mensaje por un espacio de trabajo libre de violencias",
           "en": "Mutantxs homepage displaying the message for a violence-free workplace"
@@ -2438,7 +2438,7 @@
   },
   {
     "id": "saladillo-fc",
-    "slug": "saladillo-fc-football-7-right-winger",
+    "slug": "saladillo-fc-football-7-holding-midfielder",
     "status": "published",
     "category": "beyond-code",
     "featured": false,
@@ -2450,22 +2450,22 @@
       "en": "Saladillo FC — 7-a-Side Football"
     },
     "summary": {
-      "es": "Participación en Saladillo FC desde febrero de 2026, jugando fútbol 7 como extrema derecha dentro de un espacio de entrenamiento, competencia y trabajo colectivo.",
-      "en": "Playing for Saladillo FC since February 2026 in seven-a-side football as a right winger, within a team environment focused on training, competition, and collective play."
+      "es": "Saladillo FC es mi lado de querer crecer: un fútbol más competitivo, donde busco mejorar como jugadora y como persona. Juego ahí desde febrero de 2026, fútbol 7, de 5 (volante central).",
+      "en": "Saladillo FC is where I go to grow: more competitive football, where I work on getting better as a player and as a person. I have played seven-a-side there since February 2026, as a holding midfielder (the number 5)."
     },
     "role": {
-      "es": "Extrema derecha",
-      "en": "Right Winger"
+      "es": "Volante central (de 5)",
+      "en": "Holding Midfielder (Number 5)"
     },
-    "stack": ["Fútbol 7", "Extrema derecha", "Trabajo en equipo"],
+    "stack": ["Fútbol 7", "Volante central", "Trabajo en equipo"],
     "card": {
       "title": {
         "es": "Saladillo FC",
         "en": "Saladillo FC"
       },
       "description": {
-        "es": "Fútbol 7 — Extrema derecha",
-        "en": "7-a-Side Football — Right Winger"
+        "es": "Fútbol 7 — Volante central",
+        "en": "7-a-Side Football — Holding Midfielder"
       },
       "stack": ["Fútbol 7", "Trabajo en equipo", "Entrenamiento"]
     },
@@ -2498,8 +2498,8 @@
       "en": "Cocucha FC — 5-a-Side Football"
     },
     "summary": {
-      "es": "Participación en Cocucha FC desde mayo de 2025, jugando fútbol 5 como ala derecha y sosteniendo una experiencia de competencia, constancia y trabajo en equipo.",
-      "en": "Playing for Cocucha FC since May 2025 in five-a-side football as a right winger, sustaining an experience built around competition, consistency, and teamwork."
+      "es": "Cocucha FC es el equipo que más quiero: mi familia y mi razón de vivir. Juego ahí desde mayo de 2025, fútbol 5, de ala derecha.",
+      "en": "Cocucha FC is the team I love most: my family and my reason to live. I have played five-a-side there since May 2025, as a right winger."
     },
     "role": {
       "es": "Ala derecha",

@@ -23,16 +23,6 @@ export interface SiteMessages {
     tagline: string
     headingPrefix: string
     roles: string[]
-    bio: {
-      namePrefix: string
-      knownAsPrefix: string
-      journey: string
-      belief: string
-      learning: string
-      coding: string
-      life: string
-      ravennaPrefix: string
-    }
     catAlt: string
     babyAlt: string
     connect: string
@@ -110,18 +100,6 @@ export const messages: Record<Locale, SiteMessages> = {
         '¡Futbolista!',
         '¡Gamer!',
       ],
-      bio: {
-        namePrefix: 'Soy ',
-        knownAsPrefix: '—quizás me conozcas como ',
-        journey:
-          '. De Mar del Plata a La Plata, mi camino estuvo guiado por una idea simple: ',
-        belief: 'el conocimiento nos hace libres',
-        learning:
-          '. Como aprendiz de por vida, quiero absorber todo el conocimiento posible antes de que se acabe el tiempo. Al fin encontré un trabajo que amo: ',
-        coding: '¡PROGRAMAR!',
-        life: ' Disfruto pasar tiempo con mi computadora, devoro libros y juego videojuegos siempre que puedo. También juego al fútbol con amigxs, porque el trabajo en equipo y la alegría importan tanto fuera de la pantalla como dentro de ella. Hace poco me recibí de Licenciada en Artes Audiovisuales, y eso afinó mi forma de pensar las historias, la imagen y las interfaces.',
-        ravennaPrefix: ' Mi alma gemela es una gata llamada ',
-      },
       catAlt: 'Ilustración de una gata programando',
       babyAlt: 'Texto: Mi bebé',
       connect: 'Conectemos',
@@ -199,18 +177,6 @@ export const messages: Record<Locale, SiteMessages> = {
         'Football Player!',
         'Gamer!',
       ],
-      bio: {
-        namePrefix: 'I’m ',
-        knownAsPrefix: '—you might know me as ',
-        journey:
-          '. From Mar del Plata to La Plata, my path has been guided by a simple belief: ',
-        belief: 'knowledge sets us free',
-        learning:
-          ". As a lifelong learner, I'm on a mission to soak up as much knowledge as possible before my time is up. I finally found a job I love: ",
-        coding: 'CODING!',
-        life: ' I enjoy spending time with my computer, I eat books for dinner, and I play video games whenever I can. I also play football with friends, because teamwork and joy matter as much off the screen as they do on it. I recently earned my degree in Audiovisual Arts, which sharpened how I think about story, image, and interface.',
-        ravennaPrefix: ' My soulmate is a cat named ',
-      },
       catAlt: 'Illustration of a cat coding',
       babyAlt: 'Text: My baby',
       connect: "Let's connect",
@@ -282,7 +248,7 @@ const stackLabels: Record<string, LocalizedText> = {
   'Fútbol 5': { es: 'Fútbol 5', en: '5-a-Side Football' },
   'Fútbol 7': { es: 'Fútbol 7', en: '7-a-Side Football' },
   'Ala derecha': { es: 'Ala derecha', en: 'Right Winger' },
-  'Extrema derecha': { es: 'Extrema derecha', en: 'Right Winger' },
+  'Volante central': { es: 'Volante central', en: 'Holding Midfielder' },
   Guion: { es: 'Guion', en: 'Screenwriting' },
   Improvisación: { es: 'Improvisación', en: 'Improvisation' },
   'Juego social': { es: 'Juego social', en: 'Social Play' },

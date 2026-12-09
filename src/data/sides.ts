@@ -1,5 +1,6 @@
 import type { LocalizedText } from '../types/project';
 import type { Side } from '../side/sideContext';
+import { projects } from './projects';
 
 export interface SideCopy {
   /** Who is speaking on this side: the handle on one, the first name on the other. */
@@ -42,8 +43,8 @@ export const sideCopy: Record<Side, SideCopy> = {
       en: 'Games, football and film',
     },
     lead: {
-      es: 'Fuera de la pantalla juego al fútbol, a juegos de mesa, a D&D y a videojuegos. También soy Licenciada en Artes Audiovisuales y edité video durante cuatro años.',
-      en: 'Off screen I play football, board games, D&D and videogames. I am also an Audiovisual Arts graduate and edited video for four years.',
+      es: 'Cuando no programo estoy en la cancha, en una mesa llena de juegos, dirigiendo D&D o jugando videojuegos. Y también hice cine.',
+      en: 'When I am not coding I am on the pitch, at a table full of board games, running D&D or playing videogames. I also made films.',
     },
     tags: [
       { es: 'Fútbol', en: 'Football' },
@@ -71,14 +72,22 @@ export const sideUi = {
     en: 'Illustration of a black cat',
   },
   stillsAlt: {
-    es: 'Fotogramas de cortometrajes',
-    en: 'Stills from short films',
+    es: 'Cocucha FC, la colección de juegos de mesa y el corto animado Game Over',
+    en: 'Cocucha FC, the board game collection and the animated short Game Over',
   },
 } satisfies Record<string, LocalizedText>;
 
-/** Placeholder stills for the Beyond side; the final picture is still to be chosen. */
+/** The three pictures of Beyond code: the covers of these entries, in this order. */
 export const beyondStills = [
-  'images/projects/distancia-critica-experimental-short-film.png',
-  'images/projects/a-day-in-a-life-short-film.jpg',
-  'images/projects/piquenique-short-film.jpg',
-];
+  'cocucha-fc',
+  'board-game-collection',
+  'game-over-animated-short-film',
+].map((id) => {
+  const image = projects.find((project) => project.id === id)?.media.image;
+
+  if (!image) {
+    throw new Error(`[sides] No hay portada para "${id}".`);
+  }
+
+  return image.file;
+});
