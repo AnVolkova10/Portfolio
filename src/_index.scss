@@ -1,80 +1,123 @@
-/* PRE-SETS ///////////////*/
-$primary-color: #d7374d;
-$secondary-color: #f6e759;
-$background-color: #121212;
-$button-background-color: rgba(217, 217, 217, 0.1);
-$text-normal: #cfcfcf;
+@use './styles/theme' as *;
 
-/* * /////////////////////*/
-* {
-  margin: 0;
-  padding: 0;
+// The whole base of the page: there is no CSS framework under it.
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+* {
+  margin: 0;
+  padding: 0;
+}
+
 html {
+  // Keeps the page the same width when a detail view hides the scrollbar.
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: $nav-height;
+  background-color: $night;
+  -webkit-text-size-adjust: 100%;
 
-  body {
-    font-weight: 400;
-    overflow-x: hidden;
-    position: relative;
-    background-color: #121212 !important;
-    color: #fff !important;
-    font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif !important;
+  &[data-side='beyond'] {
+    background-color: $paper;
+  }
+}
 
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-      margin: 0;
-      padding: 0;
-      line-height: normal;
+body {
+  overflow-x: clip;
+  background-color: $night;
+  color: $night-text;
+  font-family: $sans;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li,
+ul,
+button {
+  line-height: normal;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea {
+  font: inherit;
+}
+
+b,
+strong {
+  font-weight: 700;
+}
+
+// First stop for the keyboard: jumps over the nav.
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 10px 16px;
+  background-color: $red;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+// Sections ease in as they are scrolled into view, where the browser can tie
+// an animation to scrolling. Elsewhere, and with reduced motion, they just show.
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-eyebrow,
+    .section-title,
+    .projects__eyebrow,
+    .projects__title,
+    .projects__grid > li,
+    .skills__row,
+    .about__points > li,
+    .about__facts > div,
+    .about__bio,
+    .contact__title,
+    .contact__form {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
     }
+  }
+}
 
-    p,
-    li,
-    button,
-    ul {
-      margin: 0;
-      padding: 0;
-      line-height: normal;
-      text-decoration: none;
-    }
-
-    a {
-      color: unset;
-    }
-
-    a:hover {
-      color: unset;
-      cursor: pointer;
-    }
-
-    img {
-      width: 100%;
-      height: auto;
-    }
-
-    button {
-      border: 0;
-      background-color: transparent;
-    }
-
-    input:focus,
-    textarea:focus,
-    select:focus {
-      outline: none;
-    }
-
-    @media (min-width: 1700px) {
-      main .container {
-        max-width: 100%;
-        padding: 0 150px;
-      }
-    }
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
   }
 }

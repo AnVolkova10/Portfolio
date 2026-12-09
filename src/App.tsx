@@ -6,12 +6,18 @@ import { Nav } from './components/Nav/Nav'
 import { Projects } from './components/Projects/Projects'
 import { SideHandle } from './components/SideHandle/SideHandle'
 import { Skills } from './components/Skills/Skills'
+import { contactCopy } from './data/about'
+import { useLanguage } from './i18n/useLanguage'
 import { SideProvider } from './side/SideProvider'
-import 'bootstrap/dist/css/bootstrap.min.css'
 
 export default function App() {
+  const { locale } = useLanguage()
+
   return (
     <SideProvider>
+      <a className='skip-link' href='#content'>
+        {contactCopy.skip[locale]}
+      </a>
       <Nav />
       <main id='content'>
         <Hero />
