@@ -13,8 +13,12 @@ export const NavBar = () => {
   const { locale, messages } = useLanguage();
   const [activeLink, setActiveLink] = useState('#home');
   const [scrolled, setScrolled] = useState(false);
+  // The URL stays stable because it is linked from outside the site; the
+  // download attribute gives the saved file a readable name.
   const cvFile =
     locale === 'es' ? 'cv-es-angela-curzi.pdf' : 'cv-en-angela-curzi.pdf';
+  const cvDownloadName =
+    locale === 'es' ? 'Angela-Curzi-CV-ES.pdf' : 'Angela-Curzi-CV-EN.pdf';
   const navLinks = [
     { href: '#home', label: messages.nav.home },
     { href: '#skills', label: messages.nav.skills },
@@ -22,7 +26,7 @@ export const NavBar = () => {
     {
       href: resolvePublicAsset(`cvs/${cvFile}`),
       label: messages.nav.resume,
-      download: cvFile,
+      download: cvDownloadName,
       icon: downloadIcon,
     },
   ];
