@@ -108,7 +108,11 @@ export const Contact = () => {
             <textarea name='message' rows={5} required />
           </label>
           <div className='contact__submit'>
-            <button disabled={submissionState === 'sending'} type='submit'>
+            <button
+              disabled={submissionState === 'sending'}
+              type='submit'
+              data-label={buttonText}
+            >
               {buttonText}
             </button>
             <p

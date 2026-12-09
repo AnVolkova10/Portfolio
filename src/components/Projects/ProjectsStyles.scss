@@ -94,15 +94,8 @@
     border: 1.5px solid currentColor;
     color: inherit;
     font-weight: 700;
-    transition:
-      background-color $ease,
-      color $ease;
 
-    &:hover,
-    &:focus-visible {
-      background-color: var(--fg);
-      color: var(--bg);
-    }
+    @include curtain;
   }
 }
 
@@ -118,8 +111,7 @@
     animation: none;
   }
 
-  .projects__filters button,
-  button.projects__more {
+  .projects__filters button {
     transition: none;
   }
 }

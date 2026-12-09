@@ -38,7 +38,6 @@ export const ProjectCard = ({ project, onOpen }: ProjectCardProps) => {
       </span>
       <span className='project-card__meta'>
         <span>{project.date}</span>
-        {project.aiAssisted && <span>{projectsCopy.aiAssisted[locale]}</span>}
       </span>
       <span className='project-card__title'>{project.title}</span>
       <span className='project-card__description'>{project.description}</span>

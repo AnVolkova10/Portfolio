@@ -65,7 +65,7 @@ const formatAiUsage = (
     return undefined;
   }
 
-  const label = locale === 'es' ? 'IA' : 'AI';
+  const label = locale === 'es' ? 'Asistido con IA' : 'AI assisted';
 
   return `${label}: ${project.aiUsage.tool} · ${project.aiUsage.model}`;
 };

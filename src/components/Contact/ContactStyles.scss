@@ -124,15 +124,8 @@
       color: inherit;
       font-weight: 700;
       letter-spacing: 0.02em;
-      transition:
-        background-color $ease,
-        color $ease;
 
-      &:hover:not(:disabled),
-      &:focus-visible {
-        background-color: $night-text;
-        color: #17171a;
-      }
+      @include curtain($night-text, #17171a);
 
       &:disabled {
         opacity: 0.6;

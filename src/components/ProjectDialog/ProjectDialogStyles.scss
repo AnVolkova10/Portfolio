@@ -27,6 +27,10 @@ html:has(.project-dialog[open]) {
   background-color: var(--bg);
   color: var(--fg);
   overflow: auto;
+  // Its own scrollbar, when the sheet is taller than the window: thin and in
+  // the colours of the sheet.
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--fg) 40%, transparent) transparent;
   // Closed, and where it eases back to when it closes. `display` and
   // `overlay` wait for the rest, so the way out is seen too.
   opacity: 0;
@@ -335,15 +339,9 @@ html:has(.project-dialog[open]) {
       border: 1.5px solid currentColor;
       font-weight: 700;
       text-decoration: none;
-      transition:
-        background-color $ease,
-        color $ease;
 
-      &:hover,
-      &:focus-visible {
-        background-color: var(--fg);
-        color: var(--bg);
-      }
+      // These leave the site: they get the hover of their own.
+      @include drawn-frame;
     }
   }
 }
@@ -380,8 +378,7 @@ html:has(.project-dialog[open]) {
   .project-dialog[open]::backdrop,
   .project-dialog__close svg,
   .project-dialog__close-word,
-  .project-dialog__close-word span,
-  .project-dialog__links a {
+  .project-dialog__close-word span {
     transition: none;
   }
 

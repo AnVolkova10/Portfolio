@@ -54,6 +54,10 @@ export const ProjectDialog = ({ project: open, onClose }: ProjectDialogProps) =>
           link.url && all.findIndex((other) => other.url === link.url) === index,
       )
     : [];
+  // Only code projects mark the core of their stack: on the other side the
+  // list is short and all of it would be marked.
+  const marksCore =
+    project?.category !== 'audiovisual' && project?.category !== 'beyond-code';
   const core = new Set(project?.coreStack);
   // The core of the stack first, in its own order.
   const stack = project
@@ -129,7 +133,10 @@ export const ProjectDialog = ({ project: open, onClose }: ProjectDialogProps) =>
             </p>
             <ul className='project-dialog__stack'>
               {stack.map((item) => (
-                <li key={item} className={core.has(item) ? 'is-core' : undefined}>
+                <li
+                  key={item}
+                  className={marksCore && core.has(item) ? 'is-core' : undefined}
+                >
                   {item}
                 </li>
               ))}
@@ -148,6 +155,9 @@ export const ProjectDialog = ({ project: open, onClose }: ProjectDialogProps) =>
                   rel='noreferrer'
                 >
                   {link.label[locale]} ↗
+                  <svg className='frame' aria-hidden='true'>
+                    <rect pathLength='1' />
+                  </svg>
                 </a>
               ))}
             </div>
