@@ -102,32 +102,39 @@
     font-weight: 700;
     letter-spacing: 0.02em;
     text-decoration: none;
-    transition:
-      background-color $ease,
-      color $ease;
+  }
 
-    &:hover,
-    &:focus-visible {
-      background-color: var(--fg);
-      color: var(--bg);
-    }
+  a.hero__cta {
+    @include curtain;
   }
 
   .hero__switch {
     padding: 6px 0;
-    border-bottom: 1.5px solid $red;
+    // A quiet underline, and a red one that draws itself over it from the
+    // left, like the links of the nav. The letters never move.
+    background:
+      linear-gradient($red, $red) no-repeat 0 100% / 0 1.5px,
+      linear-gradient(var(--rule), var(--rule)) no-repeat 0 100% / 100% 1.5px;
     color: inherit;
     font-family: $mono;
     font-size: 0.85rem;
     letter-spacing: 0.06em;
     transition:
-      color $ease,
-      letter-spacing $ease;
+      color 0.4s,
+      background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
-    &:hover,
-    &:focus-visible {
-      color: var(--accent);
-      letter-spacing: 0.1em;
+  button.hero__switch:hover,
+  button.hero__switch:focus-visible {
+    background-size:
+      100% 1.5px,
+      100% 1.5px;
+    color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__switch {
+      transition: none;
     }
   }
 

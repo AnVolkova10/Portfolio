@@ -10,8 +10,9 @@ button.back-to-top {
   --ring: #{$red-on-night};
 
   position: fixed;
-  // Clear of the strip of the other side, which rests on this edge on Code.
-  right: 52px;
+  // Clear of the strip of the other side, which rests on this edge on Code,
+  // and of the column of the scrollbar.
+  right: calc(52px + var(--bar-width, 0px));
   bottom: 24px;
   z-index: 700;
   display: grid;
@@ -94,7 +95,7 @@ html[data-side='beyond'] button.back-to-top {
 
 @media (max-width: $phone) {
   button.back-to-top {
-    right: 30px;
+    right: calc(30px + var(--bar-width, 0px));
     bottom: 18px;
     width: 48px;
     height: 48px;

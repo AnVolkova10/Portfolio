@@ -3,7 +3,13 @@ import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { handleCall, sideCopy, sideUi } from '../../data/sides';
 import { useLanguage } from '../../i18n/useLanguage';
-import { otherSide, useSide, type Side } from '../../side/sideContext';
+import { pageWidth } from '../../utils/pageWidth';
+import {
+  otherSide,
+  SWAY_MS,
+  useSide,
+  type Side,
+} from '../../side/sideContext';
 
 /** Pixels the pointer must travel before a press counts as a drag. */
 const DRAG_THRESHOLD = 6;
@@ -16,9 +22,9 @@ const FRAMES = 240;
 /** Below this much room above the contact section, the line is gone. */
 const END_ROOM = 150;
 /** The invitation: how often the line sways, and how long its words stay. */
-const CALL_EVERY = 8000;
+const CALL_EVERY = 9500;
 const CALL_FIRST = 1400;
-const CALL_HOLD = 4200;
+const CALL_HOLD = 3800;
 /** Up to this width the words sit next to the picture, at the top of the page. */
 const SMALL_WIDTH = 860;
 /** There they are clear of the text only until the page moves this much. */
@@ -91,7 +97,7 @@ export const SideHandle = () => {
       handle.dataset.ended = String(height - cut < END_ROOM);
       setAtTop(
         window.scrollY <
-          (document.documentElement.clientWidth <= SMALL_WIDTH
+          (window.innerWidth <= SMALL_WIDTH
             ? SMALL_TOP
             : height * 0.5),
       );
@@ -118,7 +124,8 @@ export const SideHandle = () => {
   }, []);
 
   // On the first screen of Code, until the line is used, it sways now and
-  // then to show there is another side, and the invitation is written next to it.
+  // then to show there is another side. Once it is back at rest, the
+  // invitation is written next to it.
   useEffect(() => {
     if (!inviting) {
       return;
@@ -127,13 +134,17 @@ export const SideHandle = () => {
     const still = prefersReducedMotion();
     const timers: number[] = [];
     const call = () => {
-      setCalling(true);
-      timers.push(window.setTimeout(() => setCalling(false), CALL_HOLD));
+      // With reduced motion the line stays put and the words come out once.
+      const wait = still ? 0 : SWAY_MS + 120;
 
-      // With reduced motion the words come out once and the line stays put.
       if (!still) {
-        sway(Math.min(110, document.documentElement.clientWidth * 0.2));
+        sway(Math.min(110, pageWidth() * 0.2));
       }
+
+      timers.push(
+        window.setTimeout(() => setCalling(true), wait),
+        window.setTimeout(() => setCalling(false), wait + CALL_HOLD),
+      );
     };
     let loop: number | undefined;
 
@@ -158,7 +169,7 @@ export const SideHandle = () => {
   // Updated straight on the elements: a drag must not re-render the page.
   const showPosition = (clientX: number) => {
     const fraction = Math.min(
-      Math.max(clientX / document.documentElement.clientWidth, 0),
+      Math.max(clientX / pageWidth(), 0),
       1,
     );
 
@@ -246,7 +257,7 @@ export const SideHandle = () => {
       target = drag.velocity < 0 ? 'beyond' : 'code';
     } else {
       target =
-        event.clientX < document.documentElement.clientWidth / 2
+        event.clientX < pageWidth() / 2
           ? 'beyond'
           : 'code';
     }
@@ -302,7 +313,7 @@ export const SideHandle = () => {
         <span ref={timeRef}>00:00:00:00</span>
       </span>
       <span className='side-handle__label' aria-hidden='true'>
-        {sideCopy[otherSide(side)].name}
+        {sideCopy[otherSide(side)].name[locale]}
       </span>
       <span className='side-handle__call' aria-hidden='true'>
         {handleCall[locale].map((line) => (
@@ -323,7 +334,7 @@ export const SideHandle = () => {
         aria-valuemin={0}
         aria-valuemax={1}
         aria-valuenow={side === 'code' ? 1 : 0}
-        aria-valuetext={sideCopy[side].name}
+        aria-valuetext={sideCopy[side].name[locale]}
         onKeyDown={onGripKeyDown}
       >
         <svg viewBox='0 0 24 24' aria-hidden='true'>

@@ -1,0 +1,241 @@
+@use '../../styles/theme' as *;
+
+// The wave of the dividers, turned on its side and a little slimmer, so the
+// bead that rides it stays inside the bar. Its steps must match WAVE_STEPS in
+// `ScrollBar.tsx`.
+$wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='40'%3E%3Cpath d='M10 0v3h-3v4h-2v6h2v4h3v3v3h3v4h2v6h-2v4h-3v3' fill='none' stroke='%23f0596d' stroke-width='2'/%3E%3C/svg%3E");
+
+.scroll-bar {
+  --fg: #{$night-text};
+  --bg: #{$night};
+  --accent: #{$red-on-night};
+
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  // Above the nav and the line: the bar is the edge of the window.
+  z-index: 950;
+  // Only where there is a mouse to use it; see the gutter in `_index.scss`.
+  display: none;
+  width: var(--bar-width);
+  background-color: var(--bg);
+  user-select: none;
+  transition: background-color $settle;
+
+  @media (hover: hover) and (pointer: fine) {
+    display: block;
+  }
+
+  &--beyond {
+    --fg: #{$ink};
+    --bg: #{$paper};
+    --accent: #{$red-on-paper};
+  }
+
+  // The paper of Beyond code, over the flat colour.
+  &::before {
+    position: absolute;
+    inset: 0;
+    background-image: $grain;
+    content: '';
+    opacity: 0;
+    transition: opacity $settle;
+  }
+
+  &--beyond::before {
+    opacity: 1;
+  }
+
+  // What each side draws behind the thumb. Both are there; one shows.
+  &__layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity $settle;
+    pointer-events: none;
+  }
+
+  &--code &__layer--code,
+  &--beyond &__layer--beyond {
+    opacity: 1;
+  }
+
+  // Code: the wave, grey ahead of the thumb and red behind it.
+  &__wave {
+    position: absolute;
+    inset: 0 2px;
+    background: $wave repeat-y 0 0;
+
+    &--rest {
+      opacity: 0.3;
+      filter: grayscale(1) brightness(2.2);
+    }
+
+    &--done {
+      clip-path: inset(0 0 calc(100% - var(--done, 0px)) 0);
+    }
+  }
+
+  // Beyond code: the touchline with its halfway mark, down to the goal.
+  &__touchline {
+    position: absolute;
+    top: 0;
+    bottom: 21px;
+    left: 50%;
+    width: 2px;
+    margin-left: -1px;
+    background-color: var(--fg);
+    opacity: 0.28;
+
+    &::after {
+      position: absolute;
+      top: 50%;
+      left: -5px;
+      width: 12px;
+      height: 2px;
+      background-color: inherit;
+      content: '';
+    }
+  }
+
+  &__goal {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 2;
+    transition: stroke 0.2s;
+  }
+
+  &__net {
+    stroke-width: 0.7;
+    opacity: 0.5;
+  }
+
+  &__shout {
+    position: absolute;
+    right: 100%;
+    bottom: 2px;
+    margin-right: 6px;
+    padding: 3px 7px;
+    background-color: $red;
+    color: #fff;
+    font-family: $mono;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(8px) scale(0.8);
+    transform-origin: right center;
+    transition:
+      opacity 0.2s,
+      transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  &--beyond[data-goal='true'] &__goal {
+    stroke: var(--accent);
+    animation: scroll-bar-goal 0.4s;
+  }
+
+  &--beyond[data-goal='true'] &__shout {
+    opacity: 1;
+    transform: none;
+  }
+
+  &__track {
+    position: absolute;
+    inset: 0;
+  }
+
+  // The ball stops inside the goal.
+  &--beyond &__track {
+    inset: 4px 0 3px;
+  }
+
+  &__thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    cursor: grab;
+    touch-action: none;
+    transform: translateY(var(--thumb-y, 0));
+    will-change: transform;
+  }
+
+  &[data-grabbing='true'] &__thumb {
+    cursor: grabbing;
+  }
+
+  &__bead,
+  &__ball {
+    opacity: 0;
+    transition: opacity $settle;
+  }
+
+  &--code &__bead,
+  &--beyond &__ball {
+    opacity: 1;
+  }
+
+  // A square bead, like the steps it rides: `--bead-x` is where the wave is
+  // at its height.
+  &__bead {
+    position: absolute;
+    top: 50%;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border: 1.5px solid var(--bg);
+    background-color: $red;
+    transform: translateX(var(--bead-x, 10px));
+  }
+
+  &__ball {
+    position: absolute;
+    top: 1px;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    fill: none;
+    stroke: $ink;
+    stroke-width: 1.4;
+    transform: rotate(var(--turn, 0deg));
+
+    circle {
+      fill: $night-text;
+    }
+
+    polygon {
+      fill: $ink;
+      stroke: none;
+    }
+  }
+}
+
+@keyframes scroll-bar-goal {
+  25% {
+    transform: translateY(3px);
+  }
+
+  60% {
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-bar,
+  .scroll-bar *,
+  .scroll-bar::before {
+    transition: none;
+    animation: none !important;
+  }
+}

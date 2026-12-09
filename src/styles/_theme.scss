@@ -9,6 +9,10 @@ $night-text: #f4f1ec;
 $paper: #efe6d6;
 $ink: #1c1815;
 
+// The grain of the paper side: specks of the ink colour, faint enough to be
+// felt more than seen.
+$grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.11  0 0 0 0 0.094  0 0 0 0 0.082  0 0 0 0.5 -0.17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+
 $sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
 $mono: 'JetBrains Mono Variable', 'Cascadia Code', Consolas, ui-monospace, monospace;
 $serif: 'Newsreader Variable', 'Palatino Linotype', Palatino, Georgia, serif;
@@ -23,6 +27,105 @@ $nav-height: 72px;
 
 $phone: 599px;
 $tablet: 860px;
+
+// The hover of the plain buttons: a curtain crosses the button like the line
+// crosses the page, a red edge in front, and the label changes colour as it
+// passes. The element needs its label again in `data-label`.
+@mixin curtain($fill: var(--fg), $text: var(--bg), $edge: $red) {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-color: $fill;
+    color: $text;
+    // The second form gives the copy an empty spoken name where supported.
+    content: attr(data-label);
+    content: attr(data-label) / '';
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -3px;
+    z-index: 1;
+    width: 3px;
+    background-color: $edge;
+    content: '';
+    transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover:not(:disabled)::after,
+  &:focus-visible::after {
+    clip-path: inset(0);
+  }
+
+  &:hover:not(:disabled)::before,
+  &:focus-visible::before {
+    left: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after,
+    &::before {
+      transition: none;
+    }
+  }
+}
+
+// The hover of the links that leave the site: a red frame draws itself
+// around the button and the label takes the accent. The element needs an
+// `<svg class='frame'><rect pathLength='1' /></svg>` inside.
+@mixin drawn-frame {
+  position: relative;
+  border-color: color-mix(in srgb, currentColor 38%, transparent);
+  transition: color 0.4s;
+
+  .frame {
+    position: absolute;
+    inset: -1.5px;
+    width: calc(100% + 3px);
+    height: calc(100% + 3px);
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .frame rect {
+    x: 1.25px;
+    y: 1.25px;
+    width: calc(100% - 2.5px);
+    height: calc(100% - 2.5px);
+    fill: none;
+    stroke: $red;
+    stroke-width: 2.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--accent);
+  }
+
+  &:hover .frame rect,
+  &:focus-visible .frame rect {
+    stroke-dashoffset: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    .frame rect {
+      transition: none;
+    }
+  }
+}
 
 @mixin content-width {
   width: 100%;

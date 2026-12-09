@@ -5,6 +5,7 @@ import { Footer } from './components/Footer/Footer'
 import { Hero } from './components/Hero/Hero'
 import { Nav } from './components/Nav/Nav'
 import { Projects } from './components/Projects/Projects'
+import { ScrollBar } from './components/ScrollBar/ScrollBar'
 import { SideHandle } from './components/SideHandle/SideHandle'
 import { Skills } from './components/Skills/Skills'
 import { contactCopy } from './data/about'
@@ -30,6 +31,7 @@ export default function App() {
       <Footer />
       <BackToTop />
       <SideHandle />
+      <ScrollBar />
     </SideProvider>
   )
 }

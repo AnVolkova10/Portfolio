@@ -2,6 +2,9 @@ import { createContext, useContext } from 'react';
 
 export type Side = 'code' | 'beyond';
 
+/** How long the line takes to sway and come back to rest. */
+export const SWAY_MS = 1900;
+
 export interface SideContextValue {
   /** The side the page is on, or is heading to while the wipe settles. */
   side: Side;

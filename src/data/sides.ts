@@ -5,8 +5,10 @@ import { projects } from './projects';
 export interface SideCopy {
   /** Who is speaking on this side: the handle on one, the first name on the other. */
   persona: string;
-  /** The name of the side. It is the same in both languages. */
-  name: string;
+  /** The name of the side, in each language. */
+  name: LocalizedText;
+  /** The same name cut short, for the nav where the full one does not fit. */
+  shortName: LocalizedText;
   title: LocalizedText;
   lead: LocalizedText;
   tags: LocalizedText[];
@@ -19,7 +21,8 @@ const same = (text: string): LocalizedText => ({ es: text, en: text });
 export const sideCopy: Record<Side, SideCopy> = {
   code: {
     persona: 'Volkova',
-    name: 'Code',
+    name: { es: 'Código', en: 'Code' },
+    shortName: { es: 'Código', en: 'Code' },
     title: same('Creative Developer'),
     lead: {
       es: 'Construyo activaciones de marca, experiencias en tiempo real e instalaciones interactivas, del diseño al evento en vivo.',
@@ -33,11 +36,12 @@ export const sideCopy: Record<Side, SideCopy> = {
       { es: 'Tiempo real', en: 'Real time' },
     ],
     primaryCta: { es: 'Ver proyectos', en: 'See projects' },
-    switchCta: { es: 'Ir a Beyond code', en: 'Go to Beyond code' },
+    switchCta: { es: 'Ir más allá del código', en: 'Go to Beyond code' },
   },
   beyond: {
     persona: 'Ángela',
-    name: 'Beyond code',
+    name: { es: 'Más allá del código', en: 'Beyond code' },
+    shortName: { es: 'Más allá', en: 'Beyond code' },
     title: {
       es: 'Juego, pelota y cine',
       en: 'Games, football and film',
@@ -54,7 +58,7 @@ export const sideCopy: Record<Side, SideCopy> = {
       { es: 'Cine', en: 'Film' },
     ],
     primaryCta: { es: 'Ver proyectos', en: 'See projects' },
-    switchCta: { es: 'Volver a Code', en: 'Back to Code' },
+    switchCta: { es: 'Volver al código', en: 'Back to Code' },
   },
 };
 

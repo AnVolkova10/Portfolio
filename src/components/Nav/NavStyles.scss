@@ -3,7 +3,8 @@
 .nav {
   position: fixed;
   top: 0;
-  right: 0;
+  // Up to the column of the scrollbar, where there is one.
+  right: var(--bar-width, 0px);
   left: 0;
   z-index: 800;
   height: $nav-height;
@@ -15,6 +16,18 @@
     $paper var(--split-x),
     $paper 100%
   );
+
+  // On the paper side the bar is the same sheet as the page: same grain, no
+  // edge between the two.
+  &::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: var(--split-x);
+    background-image: $grain;
+    content: '';
+  }
 
   // Everything in the bar is white and blended with that background: it reads
   // light on the dark half and dark on the paper half, and changes at the line.
@@ -104,6 +117,26 @@
     }
   }
 
+  // The short name of each side takes over where the bar gets tight.
+  &__short-name {
+    display: none;
+  }
+
+  @media (max-width: 1180px) {
+    &__name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    &__short-name {
+      display: inline;
+    }
+  }
+
   &__panel {
     display: flex;
     flex: 1;
@@ -157,15 +190,10 @@
     padding: 9px 16px;
     border: 1px solid currentColor;
     font-weight: 700;
-    transition:
-      background-color 0.3s,
-      color 0.3s;
 
-    &:hover,
-    &:focus-visible {
-      background-color: #fff;
-      color: #000;
-    }
+    // No red edge here: the bar blends its colours with the page, and the
+    // red would come out as another colour.
+    @include curtain(#fff, #000, transparent);
   }
 
   button.nav__menu {

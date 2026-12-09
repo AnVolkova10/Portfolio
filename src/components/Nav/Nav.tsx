@@ -83,7 +83,11 @@ export const Nav = () => {
               aria-pressed={side === id}
               onClick={() => settle(id)}
             >
-              {sideCopy[id].name}
+              {/* The full name where it fits; read out in full everywhere. */}
+              <span className='nav__name'>{sideCopy[id].name[locale]}</span>
+              <span className='nav__short-name' aria-hidden='true'>
+                {sideCopy[id].shortName[locale]}
+              </span>
             </button>
           ))}
         </div>
@@ -138,7 +142,12 @@ export const Nav = () => {
               </button>
             ))}
           </div>
-          <a className='nav__contact' href='#connect' onClick={close}>
+          <a
+            className='nav__contact'
+            href='#connect'
+            data-label={navCopy.contact[locale]}
+            onClick={close}
+          >
             {navCopy.contact[locale]}
           </a>
         </div>

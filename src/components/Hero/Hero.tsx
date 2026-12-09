@@ -33,7 +33,7 @@ const renderBlock = (
         <p className='hero__eyebrow'>
           <span>{copy.persona}</span>
           <span aria-hidden='true'>/</span>
-          <span>{copy.name}</span>
+          <span>{copy.name[locale]}</span>
         </p>
       );
     case 'title': {
@@ -64,7 +64,11 @@ const renderBlock = (
         </div>
       ) : (
         <div className='hero__actions'>
-          <a className='hero__cta' href='#projects'>
+          <a
+            className='hero__cta'
+            href='#projects'
+            data-label={copy.primaryCta[locale]}
+          >
             {copy.primaryCta[locale]}
           </a>
           <button className='hero__switch' type='button' onClick={onSwitch}>

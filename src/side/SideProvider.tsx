@@ -7,18 +7,19 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { SideContext, type Side } from './sideContext';
+import { pageWidth } from '../utils/pageWidth';
+import { SideContext, SWAY_MS, type Side } from './sideContext';
 
 /** Must match the settle transition in `styles/_theme.scss`. */
 const SETTLE_MS = 550;
 /** How far below the top of the window we look to decide which section is being read. */
 const READING_LINE = 140;
-/** The sway of the line: how high each bounce goes, as a share of the first. */
-const BOUNCES = [1, 0.68, 0.42];
-const SWAY_MS = 1350;
+/** The sway of the line: how far each swing goes, as a share of the first. */
+const BOUNCES = [1, 0.62, 0.34];
 
-// A ball thrown against the edge: it comes back in arcs, each one lower and
-// shorter than the one before. `time` runs from 0 to 1.
+// Three swings out and back, each one shorter than the one before. Every
+// swing eases out of the edge and eases back into it: no sharp turns.
+// `time` runs from 0 to 1.
 const bounceAt = (time: number) => {
   const spans = BOUNCES.map(Math.sqrt);
   const total = spans.reduce((sum, span) => sum + span, 0);
@@ -30,7 +31,7 @@ const bounceAt = (time: number) => {
     if (time < from + length) {
       const point = (time - from) / length;
 
-      return BOUNCES[index] * 4 * point * (1 - point);
+      return BOUNCES[index] * Math.sin(Math.PI * point) ** 2;
     }
 
     from += length;
@@ -41,9 +42,6 @@ const bounceAt = (time: number) => {
 
 /** Width of the strip of the other side that stays visible at the edge. */
 const edgeFor = (width: number) => (width < 600 ? 18 : 30);
-
-// The scrollbar is not part of the page: measure the document, not the window.
-const pageWidth = () => document.documentElement.clientWidth;
 
 const restPosition = (side: Side) => {
   const width = pageWidth();

@@ -176,7 +176,8 @@
     svg {
       position: absolute;
       top: 100%;
-      right: -34px;
+      // Its tip stops short of the grip.
+      right: -16px;
       width: 46px;
       height: 40px;
       margin-top: 4px;
@@ -258,7 +259,7 @@
       transform: none;
 
       svg {
-        right: -28px;
+        right: -14px;
         width: 38px;
         height: 34px;
       }
