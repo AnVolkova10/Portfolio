@@ -14,7 +14,7 @@ $text-normal: #cfcfcf;
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 75px;
+  scroll-padding-top: 72px;
 
   body {
     font-weight: 400;
@@ -22,7 +22,7 @@ html {
     position: relative;
     background-color: #121212 !important;
     color: #fff !important;
-    font-family: 'Centra', sans-serif !important;
+    font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif !important;
 
     h1,
     h2,
@@ -77,24 +77,4 @@ html {
       }
     }
   }
-}
-
-/*FONTS /////////////////////*/
-
-@font-face {
-  font-family: Centra;
-  src: url('./assets/font/CentraNo2-Bold.ttf');
-  font-weight: 700;
-}
-
-@font-face {
-  font-family: Centra;
-  src: url('./assets/font/CentraNo2-Medium.ttf');
-  font-weight: 500;
-}
-
-@font-face {
-  font-family: Centra;
-  src: url('./assets/font/CentraNo2-Book.ttf');
-  font-weight: 400;
 }

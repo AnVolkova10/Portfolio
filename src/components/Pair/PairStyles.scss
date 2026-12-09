@@ -1,11 +1,29 @@
 @use '../../styles/theme' as *;
 
+// Where the line sits, in pixels from the left edge of the page. Registered
+// as a length so it can be animated: the panels, the handle and the nav all
+// read it and settle together.
+@property --split-x {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
 :root {
-  // Where the line sits, in pixels from the left edge of the page.
-  --split-x: calc(100% - 30px);
+  --split-x: calc(100vw - 30px);
+
+  transition: --split-x $settle;
 
   @media (max-width: $phone) {
-    --split-x: calc(100% - 18px);
+    --split-x: calc(100vw - 18px);
+  }
+
+  &[data-dragging='true'] {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 
@@ -19,6 +37,9 @@
   --fg: #{$night-text};
   --bg: #{$night};
   --rule: rgb(255 255 255 / 14%);
+  --title-font: #{$sans};
+  --title-style: normal;
+  --title-weight: 700;
 
   background-color: var(--bg);
   color: var(--fg);
@@ -34,10 +55,12 @@
     --fg: #{$ink};
     --bg: #{$paper};
     --rule: rgb(28 24 21 / 18%);
+    --title-font: #{$serif};
+    --title-style: italic;
+    --title-weight: 400;
 
     z-index: 1;
     clip-path: inset(0 0 0 var(--split-x));
-    transition: clip-path $settle;
   }
 }
 
@@ -52,14 +75,4 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-}
-
-html[data-dragging='true'] .pair__panel--beyond {
-  transition: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pair__panel--beyond {
-    transition: none;
-  }
 }

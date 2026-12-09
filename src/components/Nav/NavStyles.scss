@@ -1,0 +1,177 @@
+@use '../../styles/theme' as *;
+
+.nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 800;
+  height: $nav-height;
+  // The bar is split at the line, like the page under it.
+  background: linear-gradient(
+    90deg,
+    $night 0,
+    $night var(--split-x),
+    $paper var(--split-x),
+    $paper 100%
+  );
+
+  // Everything in the bar is white and blended with that background: it reads
+  // light on the dark half and dark on the paper half, and changes at the line.
+  &__bar {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.6vw, 40px);
+    width: 100%;
+    height: 100%;
+    // Room at both edges for the line and its grip.
+    padding: 0 clamp(44px, 5vw, 72px);
+    color: #fff;
+    font-size: 0.92rem;
+    mix-blend-mode: difference;
+  }
+
+  &__logo {
+    display: block;
+    flex: none;
+    width: 34px;
+
+    img {
+      display: block;
+    }
+  }
+
+  a,
+  button {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  &__side,
+  &__lang {
+    display: flex;
+    flex: none;
+    font-family: $mono;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    button {
+      padding: 8px 10px;
+      border: 1px solid rgb(255 255 255 / 35%);
+      opacity: 0.6;
+
+      & + button {
+        border-left: 0;
+      }
+
+      &[aria-pressed='true'] {
+        background-color: #fff;
+        color: #000;
+        opacity: 1;
+      }
+    }
+  }
+
+  &__panel {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(16px, 2.6vw, 40px);
+  }
+
+  &__links {
+    display: flex;
+    gap: clamp(14px, 2.2vw, 34px);
+    margin-right: auto;
+
+    a {
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+
+      &:hover {
+        border-bottom-color: currentColor;
+      }
+    }
+  }
+
+  &__contact {
+    flex: none;
+    padding: 9px 16px;
+    border: 1px solid currentColor;
+    font-weight: 700;
+
+    &:hover {
+      background-color: #fff;
+      color: #000;
+    }
+  }
+
+  button.nav__menu {
+    display: none;
+    margin-left: auto;
+    padding: 8px 12px;
+    border: 1px solid rgb(255 255 255 / 35%);
+    font-family: $mono;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+}
+
+@media (max-width: 980px) {
+  .nav {
+    // When the menu opens, the bar grows downwards with its links.
+    &.is-open {
+      height: auto;
+    }
+
+    &__bar {
+      flex-wrap: wrap;
+      gap: 0 14px;
+      height: auto;
+      min-height: $nav-height;
+      padding: 0 34px;
+    }
+
+    button.nav__menu {
+      display: block;
+    }
+
+    &__panel {
+      display: none;
+      flex: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+      width: 100%;
+      padding: 10px 0 30px;
+    }
+
+    &.is-open &__panel {
+      display: flex;
+    }
+
+    &__links {
+      flex-direction: column;
+      gap: 14px;
+      margin-right: 0;
+      font-size: 1.15rem;
+    }
+  }
+}
+
+@media (max-width: $phone) {
+  .nav__side button {
+    padding: 8px 7px;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+  }
+}

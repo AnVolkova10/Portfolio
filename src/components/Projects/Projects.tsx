@@ -1,22 +1,108 @@
-import '../Projects/ProjectsStyles.scss';
-import { Container, Row, Col } from 'react-bootstrap';
-import { ProjectsTabs } from '../ProjectsTabs/ProjectsTabs';
+import './ProjectsStyles.scss';
+import { useMemo, useState } from 'react';
+import { projectsCopy } from '../../data/copy';
+import { getProjectsByCategory } from '../../data/projects';
 import { useLanguage } from '../../i18n/useLanguage';
+import type { Side } from '../../side/sideContext';
+import type {
+  ProjectCardViewModel,
+  ProjectCategory,
+} from '../../types/project';
+import { Pair } from '../Pair/Pair';
+import { ProjectCard } from '../ProjectCard/ProjectCard';
+import { ProjectDialog } from '../ProjectDialog/ProjectDialog';
 
-export const Projects = () => {
-  const { messages } = useLanguage();
+/** Which groups of the catalogue live on each side, in the order they show. */
+const GROUPS: Record<Side, ProjectCategory[]> = {
+  code: ['professional', 'own', 'lab'],
+  beyond: ['beyond-code', 'audiovisual'],
+};
+
+/** Cards shown before "show all": two rows on a wide screen. */
+const FIRST_CARDS = 6;
+
+interface ProjectsPanelProps {
+  side: Side;
+  onOpen: (project: ProjectCardViewModel) => void;
+}
+
+const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
+  const { locale } = useLanguage();
+  const [category, setCategory] = useState<ProjectCategory>(GROUPS[side][0]);
+  const [expanded, setExpanded] = useState(false);
+  const groups = useMemo(
+    () =>
+      GROUPS[side].map((id) => ({
+        id,
+        projects: getProjectsByCategory(id, locale),
+      })),
+    [side, locale],
+  );
+  const projects = groups.find((group) => group.id === category)?.projects ?? [];
+  const shown = expanded ? projects : projects.slice(0, FIRST_CARDS);
 
   return (
-    <section className='projects' id='projects'>
-      <Container>
-        <Row>
-          <Col>
-            <h2>{messages.projects.title}</h2>
-            <p>{messages.projects.description}</p>
-            <ProjectsTabs />
-          </Col>
-        </Row>
-      </Container>
-    </section>
+    <div className='projects'>
+      <div className='projects__inner'>
+        <p className='projects__eyebrow'>{projectsCopy.eyebrow[locale]}</p>
+        <h2 className='projects__title'>
+          {projectsCopy.title[side][locale]}
+        </h2>
+        <div
+          className='projects__filters'
+          role='group'
+          aria-label={projectsCopy.filters[locale]}
+        >
+          {groups.map((group) => (
+            <button
+              key={group.id}
+              type='button'
+              aria-pressed={category === group.id}
+              onClick={() => {
+                setCategory(group.id);
+                setExpanded(false);
+              }}
+            >
+              {projectsCopy.categories[group.id][locale]}
+              <span>{group.projects.length}</span>
+            </button>
+          ))}
+        </div>
+        <ul className='projects__grid'>
+          {shown.map((project) => (
+            <li key={project.id}>
+              <ProjectCard project={project} onOpen={onOpen} />
+            </li>
+          ))}
+        </ul>
+        {projects.length > FIRST_CARDS && (
+          <button
+            className='projects__more'
+            type='button'
+            aria-expanded={expanded}
+            onClick={() => setExpanded((value) => !value)}
+          >
+            {expanded
+              ? projectsCopy.showLess[locale]
+              : `${projectsCopy.showAll[locale]} ${projects.length}`}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export const Projects = () => {
+  const [open, setOpen] = useState<ProjectCardViewModel | null>(null);
+
+  return (
+    <>
+      <Pair
+        id='projects'
+        code={<ProjectsPanel side='code' onOpen={setOpen} />}
+        beyond={<ProjectsPanel side='beyond' onOpen={setOpen} />}
+      />
+      <ProjectDialog project={open} onClose={() => setOpen(null)} />
+    </>
   );
 };

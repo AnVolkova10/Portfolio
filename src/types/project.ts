@@ -101,4 +101,9 @@ export interface ProjectCardViewModel {
   caseStudyUrl?: string;
   link?: string;
   date?: string;
+  summary: string;
+  role: string;
+  client?: string;
+  stackList: string[];
+  category: ProjectCategory;
 }

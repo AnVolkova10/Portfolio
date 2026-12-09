@@ -105,6 +105,11 @@ const toProjectCard = (
     caseStudyUrl: project.links?.caseStudy,
     link: project.links?.repository,
     date: formatDate(project.date),
+    summary: project.summary[locale],
+    role: project.role[locale],
+    client: project.client,
+    stackList: project.stack.map((item) => translateStackItem(item, locale)),
+    category: project.category,
   };
 };
 

@@ -1,0 +1,49 @@
+import type { LocalizedText, ProjectCategory } from '../types/project';
+import type { Side } from '../side/sideContext';
+
+const t = (es: string, en: string): LocalizedText => ({ es, en });
+
+export const navCopy = {
+  home: t('Ir al inicio', 'Go to the top'),
+  links: t('Secciones', 'Sections'),
+  projects: t('Proyectos', 'Projects'),
+  skills: t('Habilidades', 'Skills'),
+  about: t('Sobre mí', 'About'),
+  resume: t('CV', 'Resume'),
+  contact: t('Conectemos', "Let's connect"),
+  side: t('Lado del portfolio', 'Portfolio side'),
+  language: t('Idioma', 'Language'),
+  menu: t('Menú', 'Menu'),
+};
+
+export const projectsCopy = {
+  eyebrow: t('Proyectos', 'Projects'),
+  title: {
+    code: t('Lo que construí', 'What I have built'),
+    beyond: t('Lo que hago cuando no programo', 'What I do when I am not coding'),
+  } satisfies Record<Side, LocalizedText>,
+  filters: t('Filtrar proyectos', 'Filter projects'),
+  categories: {
+    professional: t('Profesional', 'Professional'),
+    own: t('Propios', 'My own'),
+    lab: t('Lab', 'Lab'),
+    'beyond-code': t('Juego y comunidad', 'Play & community'),
+    audiovisual: t('Cine', 'Film'),
+  } satisfies Record<ProjectCategory, LocalizedText>,
+  showAll: t('Ver los', 'Show all'),
+  showLess: t('Ver menos', 'Show fewer'),
+  open: t('Ver detalle de', 'See details of'),
+  close: t('Cerrar', 'Close'),
+  role: t('Rol', 'Role'),
+  client: t('Cliente', 'Client'),
+  stack: t('Tecnologías', 'Stack'),
+  tools: t('Herramientas y áreas', 'Tools & areas'),
+  aiAssisted: t('Asistido con IA', 'AI assisted'),
+  wip: t('En desarrollo', 'Work in progress'),
+  links: {
+    live: t('Abrir el proyecto', 'Open the project'),
+    demo: t('Ver la demo', 'Watch the demo'),
+    caseStudy: t('Leer el caso', 'Read the case study'),
+    repository: t('Ver el código', 'See the code'),
+  },
+};

@@ -1,0 +1,108 @@
+@use '../../styles/theme' as *;
+
+button.project-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-align: left;
+
+  &:focus-visible {
+    outline: 2px solid $red;
+    outline-offset: 6px;
+  }
+}
+
+.project-card {
+  &__cover {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background-color: #000;
+    // Every cover takes the same shape, whatever the file measures.
+    aspect-ratio: 519 / 380;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  &:hover &__cover img,
+  &:focus-visible &__cover img {
+    transform: scale(1.04);
+  }
+
+  &__badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 5px 9px;
+    background-color: $yellow;
+    color: $ink;
+    font-family: $mono;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__meta {
+    display: flex;
+    gap: 14px;
+    margin-top: 14px;
+    font-family: $mono;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.6;
+
+    span + span::before {
+      margin-right: 14px;
+      content: '/';
+    }
+  }
+
+  &__title {
+    margin-top: 8px;
+    font-family: var(--title-font);
+    font-size: 1.3rem;
+    font-style: var(--title-style);
+    font-weight: var(--title-weight);
+    line-height: 1.2;
+    text-decoration: underline transparent;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color 0.2s;
+  }
+
+  &:hover &__title,
+  &:focus-visible &__title {
+    text-decoration-color: $red;
+  }
+
+  &__description {
+    margin-top: 8px;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+
+  &__stack {
+    margin-top: 12px;
+    font-family: $mono;
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card__cover img {
+    transition: none;
+  }
+}

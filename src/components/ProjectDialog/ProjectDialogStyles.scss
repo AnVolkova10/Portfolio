@@ -1,0 +1,218 @@
+@use '../../styles/theme' as *;
+
+// The page behind a detail view stays where it is.
+html:has(.project-dialog[open]) {
+  overflow: hidden;
+}
+
+.project-dialog {
+  --fg: #{$night-text};
+  --bg: #17171a;
+  --rule: rgb(255 255 255 / 14%);
+  --title-font: #{$sans};
+  --title-style: normal;
+  --title-weight: 700;
+
+  width: min(1040px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--rule);
+  background-color: var(--bg);
+  color: var(--fg);
+  overflow: auto;
+
+  &--beyond {
+    --fg: #{$ink};
+    --bg: #{$paper};
+    --rule: rgb(28 24 21 / 18%);
+    --title-font: #{$serif};
+    --title-style: italic;
+    --title-weight: 400;
+  }
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 72%);
+  }
+
+  &[open] {
+    animation: project-dialog-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &__sheet {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  button.project-dialog__close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    padding: 12px 16px;
+    background-color: var(--bg);
+    color: inherit;
+    font-family: $mono;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    &:focus-visible {
+      outline: 2px solid $red;
+      outline-offset: -4px;
+    }
+  }
+
+  &__cover {
+    background-color: #000;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: calc(100dvh - 34px);
+      object-fit: cover;
+    }
+  }
+
+  &__body {
+    padding: clamp(24px, 4vw, 48px);
+    padding-top: clamp(48px, 5vw, 60px);
+  }
+
+  &__meta,
+  &__label,
+  &__ai {
+    font-family: $mono;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.62;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+
+    span + span::before {
+      margin-right: 14px;
+      content: '/';
+    }
+  }
+
+  &__title {
+    margin-top: 12px;
+    font-family: var(--title-font);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-style: var(--title-style);
+    font-weight: var(--title-weight);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  &__facts {
+    display: grid;
+    gap: 10px;
+    margin: 22px 0 0;
+    padding: 14px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+
+    div {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 12px;
+    }
+
+    dt {
+      font-family: $mono;
+      font-size: 0.74rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.62;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+  }
+
+  &__summary {
+    margin-top: 20px;
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  &__label {
+    margin-top: 24px;
+  }
+
+  &__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    list-style: none;
+
+    li {
+      padding: 5px 10px;
+      border: 1px solid var(--rule);
+      font-family: $mono;
+      font-size: 0.76rem;
+    }
+  }
+
+  &__ai {
+    margin-top: 18px;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+
+    a {
+      padding: 11px 18px;
+      border: 1.5px solid currentColor;
+      font-weight: 700;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        background-color: var(--fg);
+        color: var(--bg);
+      }
+    }
+  }
+}
+
+@keyframes project-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (max-width: $tablet) {
+  .project-dialog {
+    &__sheet {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__cover img {
+      max-height: 38dvh;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-dialog[open] {
+    animation: none;
+  }
+}
