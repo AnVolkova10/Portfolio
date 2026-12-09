@@ -79,6 +79,6 @@ export const sideUi = {
 /** Placeholder stills for the Beyond side; the final picture is still to be chosen. */
 export const beyondStills = [
   'images/projects/distancia-critica-experimental-short-film.png',
-  'images/projects/a-day-in-a-life-short-film.png',
-  'images/projects/piquenique-short-film.png',
+  'images/projects/a-day-in-a-life-short-film.jpg',
+  'images/projects/piquenique-short-film.jpg',
 ];

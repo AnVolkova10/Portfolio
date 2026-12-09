@@ -80,9 +80,9 @@ export interface SiteMessages {
 export const messages: Record<Locale, SiteMessages> = {
   es: {
     meta: {
-      title: 'Ángela Curzi aka Volkova - Web',
+      title: 'Ángela Curzi · Creative Developer',
       description:
-        'Portfolio de Ángela Curzi, desarrolladora frontend y realizadora audiovisual especializada en experiencias web interactivas.',
+        'Portfolio de Ángela Curzi (Volkova), creative developer: activaciones de marca, experiencias en tiempo real, instalaciones interactivas y 3D.',
     },
     language: {
       label: 'Selector de idioma',
@@ -169,9 +169,9 @@ export const messages: Record<Locale, SiteMessages> = {
   },
   en: {
     meta: {
-      title: 'Ángela Curzi aka Volkova - Web',
+      title: 'Ángela Curzi · Creative Developer',
       description:
-        'Portfolio of Ángela Curzi, a frontend developer and filmmaker specializing in interactive web experiences.',
+        'Portfolio of Ángela Curzi (Volkova), creative developer: brand activations, real-time experiences, interactive installations and 3D.',
     },
     language: {
       label: 'Language selector',
