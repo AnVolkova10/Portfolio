@@ -5,7 +5,7 @@ import headerImg from '../../assets/img/header-img.png'
 import myBaby from '../../assets/img/my-baby.png'
 import { SelfWritingTitle } from '../SelfWritingTitle/SelfWritingTitle'
 import { ConnectButton } from '../ConnectButton/ConnectButton'
-import { useLanguage } from '../../i18n/LanguageProvider'
+import { useLanguage } from '../../i18n/useLanguage'
 
 export const Banner = () => {
   const { locale, messages } = useLanguage()

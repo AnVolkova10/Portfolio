@@ -3,7 +3,7 @@ import { useState, useRef, type FormEvent } from 'react'
 import { Container, Row, Col } from 'react-bootstrap'
 import contactImg from '../../assets/img/contact-img.png'
 import emailjs from 'emailjs-com'
-import { useLanguage } from '../../i18n/LanguageProvider'
+import { useLanguage } from '../../i18n/useLanguage'
 
 type SubmissionState = 'idle' | 'sending' | 'sent'
 type ContactStatus = 'success' | 'error' | null

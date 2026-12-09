@@ -1,0 +1,215 @@
+@use '../../styles/theme' as *;
+
+.side-handle {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: var(--split-x);
+  z-index: 900;
+  width: 44px;
+  margin-left: -22px;
+  cursor: ew-resize;
+  // Vertical swipes still scroll the page; horizontal ones move the line.
+  touch-action: pan-y;
+  transition: left $settle;
+  user-select: none;
+
+  &__line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    margin-left: -1px;
+    background-color: $red;
+  }
+
+  // On Beyond code the line is a timeline playhead: it gets its marker on top.
+  &__playhead {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 16px;
+    height: 20px;
+    margin-left: -8px;
+    background-color: $red;
+    clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  &__readout {
+    position: absolute;
+    top: 50%;
+    margin-top: -62px;
+    font-family: $mono;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+
+    &--code {
+      right: 50%;
+      margin-right: 12px;
+      color: $night-text;
+    }
+
+    &--beyond {
+      left: 50%;
+      margin-left: 12px;
+      color: $ink;
+    }
+  }
+
+  &__label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: 44px;
+    padding-left: 5px;
+    font-family: $mono;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    color: $ink;
+  }
+
+  &__grip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+    border-radius: 50%;
+    background-color: $red;
+    color: #fff;
+    touch-action: none;
+
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+  }
+
+  &__hint {
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    margin-right: 12px;
+    font-family: $mono;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: $night-text;
+    transform: translateY(-50%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  // On Code the line is a text cursor: it blinks, softly, like one.
+  &--code:not(.is-dragging) &__line {
+    animation: side-caret 1.2s steps(1, end) infinite;
+  }
+
+  &--beyond &__playhead,
+  &.is-dragging &__playhead {
+    opacity: 1;
+  }
+
+  // On the Beyond side the strip of Code is to the left of the line.
+  &--beyond &__label {
+    right: 50%;
+    left: auto;
+    padding-right: 5px;
+    padding-left: 0;
+    color: $night-text;
+  }
+
+  &.is-dragging {
+    transition: none;
+  }
+
+  &.is-dragging &__readout {
+    opacity: 0.85;
+  }
+
+  &.is-dragging &__label {
+    opacity: 0;
+  }
+
+  // Until someone uses the handle, it nudges once in a while and says what to do.
+  &.is-untouched &__grip {
+    animation: side-nudge 4.5s ease-in-out 1.2s infinite;
+  }
+
+  &.is-untouched &__hint {
+    opacity: 0.8;
+  }
+
+  @media (max-width: $tablet) {
+    &__hint {
+      display: none;
+    }
+  }
+}
+
+@keyframes side-caret {
+  0%,
+  60% {
+    opacity: 1;
+  }
+
+  61%,
+  100% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes side-nudge {
+  0%,
+  78%,
+  100% {
+    transform: translateX(0);
+  }
+
+  84% {
+    transform: translateX(-16px);
+  }
+
+  90% {
+    transform: translateX(0);
+  }
+
+  95% {
+    transform: translateX(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-handle {
+    transition: none;
+
+    &--code:not(.is-dragging) &__line,
+    &.is-untouched &__grip {
+      animation: none;
+    }
+  }
+}

@@ -1,11 +1,11 @@
 import type { LocalizedText } from '../types/project';
+import type { Side } from '../side/sideContext';
 
-export type FacetId = 'code' | 'beyond';
-
-export interface FacetCopy {
+export interface SideCopy {
   /** Who is speaking on this side: the handle on one, the first name on the other. */
   persona: string;
-  name: LocalizedText;
+  /** The name of the side. It is the same in both languages. */
+  name: string;
   title: LocalizedText;
   lead: LocalizedText;
   tags: LocalizedText[];
@@ -15,10 +15,10 @@ export interface FacetCopy {
 
 const same = (text: string): LocalizedText => ({ es: text, en: text });
 
-export const facetCopy: Record<FacetId, FacetCopy> = {
+export const sideCopy: Record<Side, SideCopy> = {
   code: {
     persona: 'Volkova',
-    name: same('Code'),
+    name: 'Code',
     title: same('Creative Developer'),
     lead: {
       es: 'Construyo activaciones de marca, experiencias en tiempo real e instalaciones interactivas, del diseño al evento en vivo.',
@@ -36,28 +36,28 @@ export const facetCopy: Record<FacetId, FacetCopy> = {
   },
   beyond: {
     persona: 'Ángela',
-    name: same('Beyond code'),
+    name: 'Beyond code',
     title: {
-      es: 'Cine, juego y cancha',
-      en: 'Film, play and the pitch',
+      es: 'Juego, pelota y cine',
+      en: 'Games, football and film',
     },
     lead: {
-      es: 'Licenciada en Artes Audiovisuales y editora de video durante cuatro años. Fuera de la pantalla: fútbol, juegos de mesa y rol.',
-      en: 'Audiovisual Arts graduate and video editor for four years. Off screen: football, board games and tabletop role-playing.',
+      es: 'Fuera de la pantalla juego al fútbol, a juegos de mesa, a D&D y a videojuegos. También soy Licenciada en Artes Audiovisuales y edité video durante cuatro años.',
+      en: 'Off screen I play football, board games, D&D and videogames. I am also an Audiovisual Arts graduate and edited video for four years.',
     },
     tags: [
-      { es: 'Cine', en: 'Film' },
-      { es: 'Montaje', en: 'Editing' },
       { es: 'Fútbol', en: 'Football' },
       { es: 'Juegos de mesa', en: 'Board games' },
       same('D&D'),
+      { es: 'Videojuegos', en: 'Videogames' },
+      { es: 'Cine', en: 'Film' },
     ],
     primaryCta: { es: 'Ver proyectos', en: 'See projects' },
     switchCta: { es: 'Volver a Code', en: 'Back to Code' },
   },
 };
 
-export const facetUi = {
+export const sideUi = {
   handleLabel: {
     es: 'Cambiar de lado del portfolio',
     en: 'Switch portfolio side',

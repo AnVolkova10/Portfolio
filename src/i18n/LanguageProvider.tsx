@@ -1,27 +1,15 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from 'react';
 import type { Locale } from '../types/project';
-import { messages, type SiteMessages } from './messages';
+import { messages } from './messages';
+import { LanguageContext, type LanguageContextValue } from './useLanguage';
 
 const STORAGE_KEY = 'portfolio-locale';
-
-interface LanguageContextValue {
-  locale: Locale;
-  messages: SiteMessages;
-  setLocale: (locale: Locale) => void;
-  toggleLocale: () => void;
-}
-
-const LanguageContext = createContext<LanguageContextValue | undefined>(
-  undefined,
-);
 
 const isLocale = (value: string | null): value is Locale =>
   value === 'es' || value === 'en';
@@ -90,14 +78,4 @@ export const LanguageProvider = ({ children }: LanguageProviderProps) => {
       {children}
     </LanguageContext.Provider>
   );
-};
-
-export const useLanguage = (): LanguageContextValue => {
-  const context = useContext(LanguageContext);
-
-  if (!context) {
-    throw new Error('useLanguage must be used within LanguageProvider.');
-  }
-
-  return context;
 };

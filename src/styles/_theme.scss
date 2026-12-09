@@ -1,0 +1,36 @@
+// Shared by every component: colours, type and timing of the two sides.
+$red: #d7374d;
+$yellow: #f6e759;
+$night: #0d0d0f;
+$night-text: #f4f1ec;
+$paper: #efe6d6;
+$ink: #1c1815;
+
+$sans: 'Centra', system-ui, sans-serif;
+$mono: 'Cascadia Code', 'Cascadia Mono', Consolas, ui-monospace, monospace;
+$serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+
+// Must match SETTLE_MS in `side/SideProvider.tsx`.
+$settle: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+
+$phone: 599px;
+$tablet: 860px;
+
+@mixin content-width {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(40px, 6vw, 88px);
+
+  @media (max-width: $tablet) {
+    // Same room on both edges: the line rests on either one.
+    padding: 0 40px;
+  }
+}
+
+@mixin label {
+  font-family: $mono;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}

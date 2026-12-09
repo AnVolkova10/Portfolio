@@ -1,0 +1,210 @@
+import './SideHandleStyles.scss';
+import { useRef, useState } from 'react';
+import type { KeyboardEvent, PointerEvent } from 'react';
+import { sideCopy, sideUi } from '../../data/sides';
+import { useLanguage } from '../../i18n/useLanguage';
+import { otherSide, useSide, type Side } from '../../side/sideContext';
+
+/** Pixels the pointer must travel before a press counts as a drag. */
+const DRAG_THRESHOLD = 6;
+/** A release faster than this (px/ms) follows its direction instead of its position. */
+const FLICK_SPEED = 0.6;
+/** The editor on the Code side is this many columns wide. */
+const COLUMNS = 120;
+/** The timeline on the Beyond side lasts this many frames, at 24 a second. */
+const FRAMES = 240;
+
+interface DragState {
+  startX: number;
+  moved: boolean;
+  lastX: number;
+  lastTime: number;
+  velocity: number;
+  onGrip: boolean;
+}
+
+const pad = (value: number, length = 2) => String(value).padStart(length, '0');
+
+const timecode = (frames: number) =>
+  `00:00:${pad(Math.floor(frames / 24))}:${pad(frames % 24)}`;
+
+/**
+ * The line that splits the page. It is what both sides have in common: a text
+ * cursor on Code, a timeline playhead on Beyond code.
+ */
+export const SideHandle = () => {
+  const { locale } = useLanguage();
+  const { side, dragging, startDrag, dragTo, settle } = useSide();
+  const dragRef = useRef<DragState | null>(null);
+  const columnRef = useRef<HTMLSpanElement>(null);
+  const timeRef = useRef<HTMLSpanElement>(null);
+  const [used, setUsed] = useState(false);
+
+  // Updated straight on the elements: a drag must not re-render the page.
+  const showPosition = (clientX: number) => {
+    const fraction = Math.min(
+      Math.max(clientX / document.documentElement.clientWidth, 0),
+      1,
+    );
+
+    if (columnRef.current) {
+      columnRef.current.textContent = `Col ${pad(Math.round(fraction * COLUMNS), 3)}`;
+    }
+
+    if (timeRef.current) {
+      timeRef.current.textContent = timecode(
+        Math.round((1 - fraction) * FRAMES),
+      );
+    }
+  };
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) {
+      return;
+    }
+
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragRef.current = {
+      startX: event.clientX,
+      moved: false,
+      lastX: event.clientX,
+      lastTime: event.timeStamp,
+      velocity: 0,
+      onGrip: (event.target as Element).closest('.side-handle__grip') !== null,
+    };
+    setUsed(true);
+  };
+
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+
+    if (!drag) {
+      return;
+    }
+
+    if (
+      !drag.moved &&
+      Math.abs(event.clientX - drag.startX) < DRAG_THRESHOLD
+    ) {
+      return;
+    }
+
+    if (!drag.moved) {
+      drag.moved = true;
+      startDrag();
+    }
+
+    const elapsed = event.timeStamp - drag.lastTime;
+
+    if (elapsed > 0) {
+      drag.velocity = (event.clientX - drag.lastX) / elapsed;
+      drag.lastX = event.clientX;
+      drag.lastTime = event.timeStamp;
+    }
+
+    dragTo(event.clientX);
+    showPosition(event.clientX);
+  };
+
+  const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+
+    dragRef.current = null;
+
+    if (!drag) {
+      return;
+    }
+
+    if (!drag.moved) {
+      // A press without movement switches sides, but only on the grip: a
+      // stray tap on the line while scrolling must not flip the page.
+      if (drag.onGrip) {
+        settle(otherSide(side));
+      }
+
+      return;
+    }
+
+    let target: Side;
+
+    if (Math.abs(drag.velocity) > FLICK_SPEED) {
+      target = drag.velocity < 0 ? 'beyond' : 'code';
+    } else {
+      target =
+        event.clientX < document.documentElement.clientWidth / 2
+          ? 'beyond'
+          : 'code';
+    }
+
+    settle(target);
+  };
+
+  const onPointerCancel = () => {
+    if (dragRef.current) {
+      const wasDragging = dragRef.current.moved;
+
+      dragRef.current = null;
+
+      if (wasDragging) {
+        settle(side);
+      }
+    }
+  };
+
+  const onGripKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const targets: Record<string, Side> = {
+      ArrowLeft: 'beyond',
+      Home: 'beyond',
+      ArrowRight: 'code',
+      End: 'code',
+      Enter: otherSide(side),
+      ' ': otherSide(side),
+    };
+    const target = targets[event.key];
+
+    if (target) {
+      event.preventDefault();
+      setUsed(true);
+      settle(target);
+    }
+  };
+
+  return (
+    <div
+      className={`side-handle side-handle--${side}${dragging ? ' is-dragging' : ''}${used ? '' : ' is-untouched'}`}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerCancel}
+    >
+      <span className='side-handle__line' aria-hidden='true' />
+      <span className='side-handle__playhead' aria-hidden='true' />
+      <span className='side-handle__readout side-handle__readout--code' aria-hidden='true'>
+        <span ref={columnRef}>Col 120</span>
+      </span>
+      <span className='side-handle__readout side-handle__readout--beyond' aria-hidden='true'>
+        <span ref={timeRef}>00:00:00:00</span>
+      </span>
+      <span className='side-handle__label' aria-hidden='true'>
+        {sideCopy[otherSide(side)].name}
+      </span>
+      <div
+        className='side-handle__grip'
+        role='slider'
+        tabIndex={0}
+        aria-label={sideUi.handleLabel[locale]}
+        aria-orientation='horizontal'
+        aria-valuemin={0}
+        aria-valuemax={1}
+        aria-valuenow={side === 'code' ? 1 : 0}
+        aria-valuetext={sideCopy[side].name}
+        onKeyDown={onGripKeyDown}
+      >
+        <svg viewBox='0 0 24 24' aria-hidden='true'>
+          <path d='M9 6l-5 6 5 6M15 6l5 6-5 6' />
+        </svg>
+        <span className='side-handle__hint'>{sideUi.handleHint[locale]}</span>
+      </div>
+    </div>
+  );
+};

@@ -4,7 +4,7 @@ import 'react-multi-carousel/lib/styles.css';
 import colorSharp from '../../assets/img/color-sharp.png';
 
 import { SkillsCarousel } from '../SkillsCarousel/SkillsCarousel';
-import { useLanguage } from '../../i18n/LanguageProvider';
+import { useLanguage } from '../../i18n/useLanguage';
 
 export const Skills = () => {
   const { messages } = useLanguage();

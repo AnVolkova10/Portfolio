@@ -3,7 +3,7 @@ import { Nav, Row, Tab } from 'react-bootstrap';
 import { getProjectsByCategory } from '../../data/projects';
 import type { ProjectCategory } from '../../types/project';
 import { ProjectsCard } from '../ProjectsCard/ProjectsCard';
-import { useLanguage } from '../../i18n/LanguageProvider';
+import { useLanguage } from '../../i18n/useLanguage';
 
 export const ProjectsTabs = () => {
   const { locale, messages } = useLanguage();

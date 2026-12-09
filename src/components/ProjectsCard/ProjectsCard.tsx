@@ -1,6 +1,6 @@
 import { Col } from 'react-bootstrap';
 import '../ProjectsCard/ProjectsCardStyles.scss';
-import { useLanguage } from '../../i18n/LanguageProvider';
+import { useLanguage } from '../../i18n/useLanguage';
 
 interface ProjectsCardProps {
   title: string;

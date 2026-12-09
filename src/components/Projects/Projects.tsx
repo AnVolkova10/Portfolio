@@ -1,7 +1,7 @@
 import '../Projects/ProjectsStyles.scss';
 import { Container, Row, Col } from 'react-bootstrap';
 import { ProjectsTabs } from '../ProjectsTabs/ProjectsTabs';
-import { useLanguage } from '../../i18n/LanguageProvider';
+import { useLanguage } from '../../i18n/useLanguage';
 
 export const Projects = () => {
   const { messages } = useLanguage();

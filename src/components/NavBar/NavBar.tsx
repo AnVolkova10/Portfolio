@@ -6,7 +6,7 @@ import logo from '../../assets/img/logo.svg';
 import downloadIcon from '../../assets/img/download.svg';
 import { ConnectButton } from '../ConnectButton/ConnectButton';
 import { LanguageSwitch } from '../LanguageSwitch/LanguageSwitch';
-import { useLanguage } from '../../i18n/LanguageProvider';
+import { useLanguage } from '../../i18n/useLanguage';
 import { resolvePublicAsset } from '../../utils/resolvePublicAsset';
 
 export const NavBar = () => {

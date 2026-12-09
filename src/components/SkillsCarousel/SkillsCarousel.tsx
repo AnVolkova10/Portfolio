@@ -16,7 +16,7 @@ import {
 } from '../../data/skills';
 import CarouselPackage from 'react-multi-carousel';
 import 'react-multi-carousel/lib/styles.css';
-import { useLanguage } from '../../i18n/LanguageProvider';
+import { useLanguage } from '../../i18n/useLanguage';
 
 // The package exposes its component under `default` at runtime when Vite
 // consumes its CommonJS build. Keep compatibility with both module shapes.

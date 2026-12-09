@@ -1,5 +1,5 @@
 import './LanguageSwitchStyles.scss';
-import { useLanguage } from '../../i18n/LanguageProvider';
+import { useLanguage } from '../../i18n/useLanguage';
 
 export const LanguageSwitch = () => {
   const { locale, messages, setLocale } = useLanguage();
