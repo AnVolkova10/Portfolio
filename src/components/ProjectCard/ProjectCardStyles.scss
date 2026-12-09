@@ -33,10 +33,6 @@ button.project-card {
     }
   }
 
-  &__cover--whole img {
-    object-fit: contain;
-  }
-
   &:hover &__cover img,
   &:focus-visible &__cover img {
     transform: scale(1.04);

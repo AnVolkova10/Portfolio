@@ -12,7 +12,8 @@ const list = (es: string[], en: string[] = es) => ({ es, en });
 
 /**
  * What each side knows how to do, as plain text. Code follows the groups of
- * the CV; Beyond code follows what is played today, with film after it.
+ * the CV; Beyond code follows what is played today, with film after it, and
+ * lists skills only: the teams and groups have their own entries in Projects.
  */
 export const skillGroups: Record<Side, SkillGroup[]> = {
   code: [
@@ -146,60 +147,32 @@ export const skillGroups: Record<Side, SkillGroup[]> = {
       id: 'football',
       label: t('Fútbol', 'Football'),
       items: list(
-        [
-          'Ala derecha en Cocucha FC, fútbol 5',
-          'Volante central (de 5) en Saladillo FC, fútbol 7',
-          'Trabajo en equipo',
-        ],
-        [
-          'Right winger at Cocucha FC, 5-a-side',
-          'Holding midfielder (number 5) at Saladillo FC, 7-a-side',
-          'Teamwork',
-        ],
+        ['Ala derecha', 'Volante central', 'Trabajo en equipo', 'Entrenamiento'],
+        ['Right winger', 'Holding midfielder', 'Teamwork', 'Training'],
       ),
     },
     {
       id: 'role-playing',
       label: t('Rol', 'Tabletop role-playing'),
       items: list(
-        [
-          'Dungeon Master de un grupo mensual de D&D',
-          'Narrativa',
-          'Worldbuilding',
-          'Improvisación',
-        ],
-        [
-          'Dungeon Master of a monthly D&D group',
-          'Storytelling',
-          'Worldbuilding',
-          'Improvisation',
-        ],
+        ['Dungeon Master', 'Narrativa', 'Worldbuilding', 'Improvisación'],
+        ['Dungeon Master', 'Storytelling', 'Worldbuilding', 'Improvisation'],
       ),
     },
     {
       id: 'board-games',
       label: t('Juegos de mesa', 'Board games'),
       items: list(
-        ['Coleccionista', 'Anfitriona de partidas', 'Estrategia', 'Juego social'],
-        ['Collector', 'Game-night host', 'Strategy', 'Social play'],
+        ['Explicar reglas', 'Estrategia', 'Anfitriona de partidas', 'Juego social'],
+        ['Teaching rules', 'Strategy', 'Game-night host', 'Social play'],
       ),
     },
     {
       id: 'videogames',
       label: t('Videojuegos', 'Videogames'),
       items: list(
-        [
-          'Comunidad Valito',
-          'Moderación',
-          'Organización de torneos',
-          'Redes sociales',
-        ],
-        [
-          'Valito community',
-          'Moderation',
-          'Tournament organising',
-          'Social media',
-        ],
+        ['Moderación de comunidades', 'Organización de torneos', 'Redes sociales'],
+        ['Community moderation', 'Tournament organising', 'Social media'],
       ),
     },
     {

@@ -11,18 +11,8 @@ interface ProjectCardProps {
 /** How many stack items fit under the title before the card gets noisy. */
 const STACK_PREVIEW = 3;
 
-/**
- * Covers are cropped to one shape. A cover this much wider than it would lose
- * over a quarter of its width, so it is shown whole instead.
- */
-const WIDE_COVER = 1.9;
-
 export const ProjectCard = ({ project, onOpen }: ProjectCardProps) => {
   const { locale } = useLanguage();
-  const isWide =
-    !!project.imgWidth &&
-    !!project.imgHeight &&
-    project.imgWidth / project.imgHeight > WIDE_COVER;
 
   return (
     <button
@@ -31,13 +21,7 @@ export const ProjectCard = ({ project, onOpen }: ProjectCardProps) => {
       aria-label={`${projectsCopy.open[locale]} ${project.title}`}
       onClick={() => onOpen(project)}
     >
-      <span
-        className={
-          isWide
-            ? 'project-card__cover project-card__cover--whole'
-            : 'project-card__cover'
-        }
-      >
+      <span className='project-card__cover'>
         <img
           src={project.imgUrl}
           alt={project.imgAlt ?? ''}
