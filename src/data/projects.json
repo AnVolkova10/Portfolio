@@ -1653,12 +1653,12 @@
       }
     },
     "title": {
-      "es": "JELL-O-METER — Experiencia en tiempo real",
-      "en": "JELL-O-METER — Real-Time Experience"
+      "es": "JELL-OMETER — Experiencia en tiempo real",
+      "en": "JELL-OMETER — Real-Time Experience"
     },
     "summary": {
-      "es": "JELL-O-METER convierte el ruido y la energía de la tribuna en un puntaje de 1 a 10 «jiggles». Es una idea de GUT Miami para JELL-O, hecha con Genosha. Desarrollé el frontend: la pantalla pública que muestra el puntaje en vivo y el backoffice con el que se opera desde el celular, para elegir el medidor, iniciar y cerrar cada medición, seguir el puntaje, pasar a control manual y reiniciar el dispositivo. Todo va en tiempo real por WebSockets, y lo probé con dispositivos simulados.",
-      "en": "JELL-O-METER turns the noise and energy of the stands into a score from 1 to 10 «jiggles». It is an idea by GUT Miami for JELL-O, built with Genosha. I developed the frontend: the public screen that shows the score live and the backoffice that runs it from a phone, to pick the meter, start and close each measurement, follow the score, switch to manual control and reset the device. Everything runs in real time over WebSockets, and I tested it with simulated devices."
+      "es": "El JELL-OMETER es un aparato con una gelatina JELL-O de verdad que tiembla con el ruido de la tribuna: mide la presión sonora del público y la convierte en movimiento y en un puntaje de 1 a 10 «jiggles». La idea es de GUT Miami y la tecnología que hace vibrar la gelatina la desarrolló el equipo de Genosha. Mi parte fue el frontend: la pantalla pública que muestra el puntaje en vivo y el backoffice con el que se opera desde el celular, para elegir el medidor, iniciar y cerrar cada medición, pasar a vibración manual y reiniciar el dispositivo. Todo en tiempo real por WebSockets, probado con dispositivos simulados.",
+      "en": "The JELL-OMETER is a device with a real JELL-O mold that shakes with the noise of the stands: it measures the sound pressure of the crowd and turns it into motion and a score from 1 to 10 «jiggles». The idea is by GUT Miami, and the technology that makes the gelatin shake was developed by the Genosha team. My part was the frontend: the public screen that shows the score live and the backoffice that runs it from a phone, to pick the meter, start and close each measurement, switch to manual vibration and reset the device. All in real time over WebSockets, tested with simulated devices."
     },
     "role": {
       "es": "Desarrolladora Frontend e integración en tiempo real",
@@ -1677,8 +1677,8 @@
     ],
     "card": {
       "title": {
-        "es": "JELL-O-METER",
-        "en": "JELL-O-METER"
+        "es": "JELL-OMETER",
+        "en": "JELL-OMETER"
       },
       "description": {
         "es": "El ruido de la tribuna, hecho puntaje en vivo",
@@ -1728,14 +1728,15 @@
       "video": {
         "url": "https://www.youtube.com/shorts/jzkSz_MsTYU",
         "title": {
-          "es": "Video caso de JELL-O-METER producido por Genosha",
-          "en": "JELL-O-METER case video produced by Genosha"
+          "es": "Video caso de JELL-OMETER producido por Genosha",
+          "en": "JELL-OMETER case video produced by Genosha"
         }
       }
     },
     "links": [
       { "kind": "video", "url": "https://www.youtube.com/shorts/jzkSz_MsTYU" },
-      { "kind": "caseStudy", "url": "https://www.gut.agency/work/jell-ometer" }
+      { "kind": "caseStudy", "url": "https://www.gut.agency/work/jell-ometer" },
+      { "kind": "press", "url": "https://www.popsci.com/science/jell-o-crowd-volume/" }
     ],
     "references": [
       {
@@ -1747,22 +1748,22 @@
       },
       {
         "title": {
-          "es": "Experiencia pública JELL-O-METER",
-          "en": "Public JELL-O-METER experience"
+          "es": "Experiencia pública JELL-OMETER",
+          "en": "Public JELL-OMETER experience"
         },
         "url": "https://www.jellometerlive.com/"
       },
       {
         "title": {
-          "es": "JELL-O-METER en Reporte Publicidad",
-          "en": "JELL-O-METER in Reporte Publicidad"
+          "es": "JELL-OMETER en Reporte Publicidad",
+          "en": "JELL-OMETER in Reporte Publicidad"
         },
         "url": "https://revistareporte.com.ar/166/candidatos/"
       },
       {
         "title": {
-          "es": "Bronze Lion de JELL-O-METER en Cannes Lions 2026",
-          "en": "JELL-O-METER Bronze Lion at Cannes Lions 2026"
+          "es": "Bronze Lion de JELL-OMETER en Cannes Lions 2026",
+          "en": "JELL-OMETER Bronze Lion at Cannes Lions 2026"
         },
         "url": "https://www.linkedin.com/posts/the-kraft-heinz-company_canneslions2026-hereatkraftheinz-activity-7476315781421494274-eNbk"
       }
