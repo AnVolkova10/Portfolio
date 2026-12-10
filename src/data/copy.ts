@@ -67,7 +67,7 @@ export const projectsCopy = {
     video: t('Video del caso', 'Case video'),
     site: t('Sitio web', 'Website'),
     demo: t('Ver la demo', 'Watch the demo'),
-    caseStudy: t('Leer el caso', 'Read the case study'),
+    caseStudy: t('Leer el caso', 'Case study'),
     press: t('Nota de prensa', 'Press article'),
     post: t('Ver la publicación', 'See the post'),
     repository: t('Ver el código', 'See the code'),

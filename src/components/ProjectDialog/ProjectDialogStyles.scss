@@ -330,8 +330,21 @@ html:has(.project-dialog[open]) {
     grid-area: links;
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     margin-top: 28px;
+
+    // Tighter than a small button, so three links fit on one line beside the
+    // picture.
+    > .button {
+      padding: 10px 12px;
+      font-size: 0.875rem;
+      text-align: center;
+
+      // A phone cannot hold three on a line: they share the rows and fill them.
+      @media (max-width: $phone) {
+        flex: 1 1 auto;
+      }
+    }
   }
 }
 
