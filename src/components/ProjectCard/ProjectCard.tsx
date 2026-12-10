@@ -39,7 +39,10 @@ export const ProjectCard = ({ project, onOpen }: ProjectCardProps) => {
       <span className='project-card__meta'>
         <span>{project.date}</span>
       </span>
-      <span className='project-card__title'>{project.title}</span>
+      <span className='project-card__title'>
+        {/* Inline, so its underline follows the words from line to line. */}
+        <span>{project.title}</span>
+      </span>
       <span className='project-card__description'>{project.description}</span>
       {project.category !== 'audiovisual' && (
         <span className='project-card__stack'>

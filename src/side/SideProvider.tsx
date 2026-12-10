@@ -11,8 +11,8 @@ import { pageWidth } from '../utils/pageWidth';
 import { SideContext, SWAY_MS, type Side } from './sideContext';
 import { prefersReducedMotion } from '../utils/prefersReducedMotion';
 
-/** Must match the settle transition in `styles/_theme.scss`. */
-const SETTLE_MS = 550;
+/** Must match `$wipe-time` in `styles/_theme.scss`. */
+const SETTLE_MS = 700;
 /** How far below the top of the window we look to decide which section is being read. */
 const READING_LINE = 140;
 /** The sway of the line: how far each swing goes, as a share of the first. */
@@ -154,6 +154,10 @@ export const SideProvider = ({ children }: { children: ReactNode }) => {
       setDragging(false);
       sideRef.current = target;
       setSide(target);
+      // The page learns that the drag is over before the line is sent to its
+      // edge, not a render later: otherwise the line would jump there with
+      // the transition still switched off.
+      document.documentElement.dataset.dragging = 'false';
       place(restPosition(target));
 
       const url = new URL(window.location.href);

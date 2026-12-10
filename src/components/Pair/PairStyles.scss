@@ -12,7 +12,8 @@
 :root {
   --split-x: calc(100vw - var(--bar-width, 0px) - 30px);
 
-  transition: --split-x $settle;
+  transition: --split-x $wipe-time $wipe-plain;
+  transition: --split-x $wipe-time $wipe-bounce;
 
   @media (max-width: $phone) {
     --split-x: calc(100vw - var(--bar-width, 0px) - 18px);

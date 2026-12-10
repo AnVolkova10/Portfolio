@@ -19,8 +19,15 @@ $sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
 $mono: 'JetBrains Mono Variable', 'Cascadia Code', Consolas, ui-monospace, monospace;
 $serif: 'Newsreader Variable', 'Palatino Linotype', Palatino, Georgia, serif;
 
-// Must match SETTLE_MS in `side/SideProvider.tsx`.
+// How colours and small parts follow the page when it changes sides.
 $settle: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+
+// How the line travels when it is let go: it gathers speed all the way to the
+// edge and bounces off it, a little, once. The time must match SETTLE_MS in
+// `side/SideProvider.tsx`. Browsers without `linear()` take the plain curve.
+$wipe-time: 0.7s;
+$wipe-plain: cubic-bezier(0.5, 0, 0.9, 0.6);
+$wipe-bounce: linear(0, 0.001 3.6%, 0.006 7.1%, 0.015 10.7%, 0.028 14.3%, 0.047 17.9%, 0.070 21.4%, 0.098 25.0%, 0.131 28.6%, 0.170 32.1%, 0.214 35.7%, 0.264 39.3%, 0.319 42.9%, 0.381 46.4%, 0.448 50.0%, 0.522 53.6%, 0.601 57.1%, 0.687 60.7%, 0.779 64.3%, 0.878 67.9%, 0.983 71.4%, 1.000 72.0%, 0.991 75.0%, 0.983 78.6%, 0.978 82.1%, 0.976 85.7%, 0.977 89.3%, 0.982 92.9%, 0.989 96.4%, 1);
 
 // Hover and focus changes on buttons and links: never a jump.
 $ease: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
