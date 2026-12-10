@@ -5,7 +5,8 @@ import type {
   ProjectAiUsage,
   ProjectCategory,
   ProjectImage,
-  ProjectLinks,
+  ProjectLink,
+  ProjectLinkKind,
   ProjectMedia,
   ProjectReference,
   ProjectStatus,
@@ -14,6 +15,15 @@ import type {
 import { withoutVersion } from './stackNames';
 
 const projectStatuses: ProjectStatus[] = ['draft', 'published', 'archived'];
+const projectLinkKinds: ProjectLinkKind[] = [
+  'video',
+  'site',
+  'demo',
+  'caseStudy',
+  'press',
+  'post',
+  'repository',
+];
 const projectCategories: ProjectCategory[] = [
   'professional',
   'own',
@@ -138,12 +148,6 @@ const requireUrl = (value: unknown, path: string): string => {
   return url;
 };
 
-const requireOptionalUrl = (
-  value: unknown,
-  path: string,
-): string | undefined =>
-  value === undefined ? undefined : requireUrl(value, path);
-
 const requireImage = (value: unknown, path: string): ProjectImage => {
   const image = requireRecord(value, path);
 
@@ -207,25 +211,37 @@ const requireReference = (value: unknown, path: string): ProjectReference => {
   };
 };
 
-const requireLinks = (value: unknown, path: string): ProjectLinks => {
-  const links = requireRecord(value, path);
-  const references =
-    links.references === undefined
-      ? undefined
-      : Array.isArray(links.references)
-        ? links.references.map((reference, index) =>
-            requireReference(reference, `${path}.references[${index}]`),
-          )
-        : validationError(`${path}.references`, 'must be a list.');
+const requireLink = (value: unknown, path: string): ProjectLink => {
+  const link = requireRecord(value, path);
+  const kind = requireString(link.kind, `${path}.kind`);
+
+  if (!projectLinkKinds.includes(kind as ProjectLinkKind)) {
+    return validationError(
+      `${path}.kind`,
+      `must be one of: ${projectLinkKinds.join(', ')}.`,
+    );
+  }
 
   return {
-    live: requireOptionalUrl(links.live, `${path}.live`),
-    demo: requireOptionalUrl(links.demo, `${path}.demo`),
-    repository: requireOptionalUrl(links.repository, `${path}.repository`),
-    caseStudy: requireOptionalUrl(links.caseStudy, `${path}.caseStudy`),
-    historical: requireOptionalUrl(links.historical, `${path}.historical`),
-    references,
+    kind: kind as ProjectLinkKind,
+    url: requireUrl(link.url, `${path}.url`),
+    label:
+      link.label === undefined
+        ? undefined
+        : requireLocalizedText(link.label, `${path}.label`),
   };
+};
+
+const requireList = <Item>(
+  value: unknown,
+  path: string,
+  requireItem: (item: unknown, path: string) => Item,
+): Item[] => {
+  if (!Array.isArray(value)) {
+    return validationError(path, 'must be a list.');
+  }
+
+  return value.map((item, index) => requireItem(item, `${path}[${index}]`));
 };
 
 const requireProject = (value: unknown, path: string): Project => {
@@ -257,8 +273,12 @@ const requireProject = (value: unknown, path: string): Project => {
   const media = requireMedia(project.media, `${path}.media`);
   const links =
     project.links === undefined
+      ? []
+      : requireList(project.links, `${path}.links`, requireLink);
+  const references =
+    project.references === undefined
       ? undefined
-      : requireLinks(project.links, `${path}.links`);
+      : requireList(project.references, `${path}.references`, requireReference);
   const aiUsage =
     project.aiUsage === undefined
       ? undefined
@@ -329,6 +349,7 @@ const requireProject = (value: unknown, path: string): Project => {
     },
     media,
     links,
+    references,
   };
 };
 

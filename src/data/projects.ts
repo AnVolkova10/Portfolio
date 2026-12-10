@@ -116,12 +116,10 @@ const toProjectView = (project: Project, locale: Locale): ProjectView => {
     gallery: (project.media.gallery ?? []).map((picture) =>
       toPicture(picture, locale),
     ),
-    links: {
-      live: project.links?.live,
-      demo: project.links?.demo,
-      caseStudy: project.links?.caseStudy,
-      repository: project.links?.repository,
-    },
+    links: project.links.map((link) => ({
+      url: link.url,
+      label: (link.label ?? projectsCopy.links[link.kind])[locale],
+    })),
     stack: stackNames(project.stack, locale),
     coreStack,
     // Film entries list crafts, and the card already says them in words.

@@ -134,33 +134,33 @@
         }
       ]
     },
-    "links": {
-      "demo": "https://www.youtube.com/watch?v=esPBrjt4BNc",
-      "caseStudy": "https://www.linkedin.com/pulse/experiencias-en-museo-conmebol-genosha-c5bzf/",
-      "references": [
-        {
-          "title": {
-            "es": "Apertura oficial del Museo CONMEBOL",
-            "en": "Official opening of the CONMEBOL Museum"
-          },
-          "url": "https://www.conmebol.com/noticias/el-museo-conmebol-abre-sus-puertas-oficialmente/"
+    "links": [
+      { "kind": "video", "url": "https://www.youtube.com/watch?v=esPBrjt4BNc" },
+      { "kind": "caseStudy", "url": "https://www.linkedin.com/pulse/experiencias-en-museo-conmebol-genosha-c5bzf/" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Apertura oficial del Museo CONMEBOL",
+          "en": "Official opening of the CONMEBOL Museum"
         },
-        {
-          "title": {
-            "es": "Proceso de renovación del Museo CONMEBOL",
-            "en": "CONMEBOL Museum renovation process"
-          },
-          "url": "https://www.youtube.com/watch?v=P1A7ZAC6vU8"
+        "url": "https://www.conmebol.com/noticias/el-museo-conmebol-abre-sus-puertas-oficialmente/"
+      },
+      {
+        "title": {
+          "es": "Proceso de renovación del Museo CONMEBOL",
+          "en": "CONMEBOL Museum renovation process"
         },
-        {
-          "title": {
-            "es": "Recorrido oficial del Museo CONMEBOL",
-            "en": "Official CONMEBOL Museum tour"
-          },
-          "url": "https://www.youtube.com/watch?v=jHs8-xj7cb0"
-        }
-      ]
-    }
+        "url": "https://www.youtube.com/watch?v=P1A7ZAC6vU8"
+      },
+      {
+        "title": {
+          "es": "Recorrido oficial del Museo CONMEBOL",
+          "en": "Official CONMEBOL Museum tour"
+        },
+        "url": "https://www.youtube.com/watch?v=jHs8-xj7cb0"
+      }
+    ]
   },
   {
     "id": "river-museum-content-wall",
@@ -237,26 +237,26 @@
         }
       }
     },
-    "links": {
-      "demo": "https://www.youtube.com/shorts/M9ERzixQm40",
-      "caseStudy": "https://www.riverplate.com/news/museo-river/20241009-mas-historia-mas-grandeza-el-museo-river-se-renueva",
-      "references": [
-        {
-          "title": {
-            "es": "Sitio oficial del Museo River",
-            "en": "Official River Museum website"
-          },
-          "url": "https://www.riverplate.com/museo"
+    "links": [
+      { "kind": "demo", "url": "https://www.youtube.com/shorts/M9ERzixQm40" },
+      { "kind": "caseStudy", "url": "https://www.riverplate.com/news/museo-river/20241009-mas-historia-mas-grandeza-el-museo-river-se-renueva" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Sitio oficial del Museo River",
+          "en": "Official River Museum website"
         },
-        {
-          "title": {
-            "es": "Las nuevas experiencias interactivas del Museo River",
-            "en": "The River Museum's new interactive experiences"
-          },
-          "url": "https://www.infobae.com/deportes/2024/12/21/las-transformaciones-en-el-monumental-se-trasladaron-al-museo-river-cuales-son-las-nuevas-atracciones/"
-        }
-      ]
-    }
+        "url": "https://www.riverplate.com/museo"
+      },
+      {
+        "title": {
+          "es": "Las nuevas experiencias interactivas del Museo River",
+          "en": "The River Museum's new interactive experiences"
+        },
+        "url": "https://www.infobae.com/deportes/2024/12/21/las-transformaciones-en-el-monumental-se-trasladaron-al-museo-river-cuales-son-las-nuevas-atracciones/"
+      }
+    ]
   },
   {
     "id": "the-4th-judge-chat",
@@ -322,40 +322,40 @@
         }
       }
     },
-    "links": {
-      "demo": "https://drive.google.com/file/d/17wP5Kd1qL_kePNYpSL9DvJfaUqxsk9PX/view?usp=sharing",
-      "caseStudy": "https://www.linkedin.com/posts/genosha_ia-activity-7305608059656060931-E3DZ",
-      "references": [
-        {
-          "title": {
-            "es": "The 4th Judge en Cannes Lions 2025",
-            "en": "The 4th Judge at Cannes Lions 2025"
-          },
-          "url": "https://www.canneslions.com/awards/winners-spotlight/middle-east"
+    "links": [
+      { "kind": "demo", "url": "https://drive.google.com/file/d/17wP5Kd1qL_kePNYpSL9DvJfaUqxsk9PX/view?usp=sharing" },
+      { "kind": "caseStudy", "url": "https://www.linkedin.com/posts/genosha_ia-activity-7305608059656060931-E3DZ" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "The 4th Judge en Cannes Lions 2025",
+          "en": "The 4th Judge at Cannes Lions 2025"
         },
-        {
-          "title": {
-            "es": "D&AD Wood Pencil 2025",
-            "en": "2025 D&AD Wood Pencil"
-          },
-          "url": "https://www.dandad.org/work/d-ad-awards-archive/4th-judge"
+        "url": "https://www.canneslions.com/awards/winners-spotlight/middle-east"
+      },
+      {
+        "title": {
+          "es": "D&AD Wood Pencil 2025",
+          "en": "2025 D&AD Wood Pencil"
         },
-        {
-          "title": {
-            "es": "Cresta Gold 2025 — Integración de IA",
-            "en": "2025 Cresta Gold — AI Integration"
-          },
-          "url": "https://www.cresta-awards.com/winners/2025/creative-use-of-ai"
+        "url": "https://www.dandad.org/work/d-ad-awards-archive/4th-judge"
+      },
+      {
+        "title": {
+          "es": "Cresta Gold 2025 — Integración de IA",
+          "en": "2025 Cresta Gold — AI Integration"
         },
-        {
-          "title": {
-            "es": "Grand Prix de +Digital para Genosha",
-            "en": "+Digital Grand Prix for Genosha"
-          },
-          "url": "https://www.extradigital.es/interact-e-iab-argentina-presentaron-a-los-ganadores-del-premio-digital-argentina/"
-        }
-      ]
-    }
+        "url": "https://www.cresta-awards.com/winners/2025/creative-use-of-ai"
+      },
+      {
+        "title": {
+          "es": "Grand Prix de +Digital para Genosha",
+          "en": "+Digital Grand Prix for Genosha"
+        },
+        "url": "https://www.extradigital.es/interact-e-iab-argentina-presentaron-a-los-ganadores-del-premio-digital-argentina/"
+      }
+    ]
   },
   {
     "id": "lotba-interactive-experiences",
@@ -433,25 +433,25 @@
         }
       }
     },
-    "links": {
-      "demo": "https://drive.google.com/drive/folders/1SbAh92kk31RcircyrEgCmOVcyvQIUzcp?usp=sharing",
-      "references": [
-        {
-          "title": {
-            "es": "Sitio institucional de LOTBA",
-            "en": "LOTBA Institutional Website"
-          },
-          "url": "https://www.loteriadelaciudad.gob.ar/"
+    "links": [
+      { "kind": "demo", "url": "https://drive.google.com/drive/folders/1SbAh92kk31RcircyrEgCmOVcyvQIUzcp?usp=sharing" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Sitio institucional de LOTBA",
+          "en": "LOTBA Institutional Website"
         },
-        {
-          "title": {
-            "es": "Programa Saber Jugar de LOTBA",
-            "en": "LOTBA's Saber Jugar Program"
-          },
-          "url": "https://www.yogonet.com/latinoamerica/noticias/2021/03/29/85373-gli-destaco-el-programa-34saber-jugar-34-de-la-loteria-de-la-ciudad-de-buenos-aires"
-        }
-      ]
-    }
+        "url": "https://www.loteriadelaciudad.gob.ar/"
+      },
+      {
+        "title": {
+          "es": "Programa Saber Jugar de LOTBA",
+          "en": "LOTBA's Saber Jugar Program"
+        },
+        "url": "https://www.yogonet.com/latinoamerica/noticias/2021/03/29/85373-gli-destaco-el-programa-34saber-jugar-34-de-la-loteria-de-la-ciudad-de-buenos-aires"
+      }
+    ]
   },
   {
     "id": "web-gen-3",
@@ -563,10 +563,19 @@
         }
       ]
     },
-    "links": {
-      "live": "https://www.genosha.com/",
-      "historical": "https://front.dev.genosha.com.ar/"
-    }
+    "links": [
+      { "kind": "site", "url": "https://www.genosha.com/" },
+      { "kind": "video", "url": "https://www.youtube.com/watch?v=ob27K_rONNQ" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Versión anterior del sitio",
+          "en": "Earlier version of the site"
+        },
+        "url": "https://front.dev.genosha.com.ar/"
+      }
+    ]
   },
   {
     "id": "mutantxs-workplace-protocol",
@@ -637,9 +646,9 @@
         }
       }
     },
-    "links": {
-      "live": "https://protocolo.genosha.com/"
-    }
+    "links": [
+      { "kind": "site", "url": "https://protocolo.genosha.com/" }
+    ]
   },
   {
     "id": "shellbox-autitos-ar",
@@ -718,33 +727,39 @@
         }
       }
     },
-    "links": {
-      "demo": "https://www.youtube.com/shorts/uS-v8lm_nfQ",
-      "historical": "https://meetings-genosha.s3.amazonaws.com/shellbox-ar/dev/index.html",
-      "references": [
-        {
-          "title": {
-            "es": "Campaña Autitos Coleccionables 2024",
-            "en": "2024 Collectible Cars Campaign"
-          },
-          "url": "https://www.youtube.com/watch?v=7V90LY0NeR8"
+    "links": [
+      { "kind": "demo", "url": "https://www.youtube.com/shorts/uS-v8lm_nfQ" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Campaña Autitos Coleccionables 2024",
+          "en": "2024 Collectible Cars Campaign"
         },
-        {
-          "title": {
-            "es": "Términos oficiales de la promoción Shell",
-            "en": "Official Shell Promotion Terms"
-          },
-          "url": "https://www.shell.com.ar/conductores/promocion-shell/autitoscoleccionablestiktok.html"
+        "url": "https://www.youtube.com/watch?v=7V90LY0NeR8"
+      },
+      {
+        "title": {
+          "es": "Términos oficiales de la promoción Shell",
+          "en": "Official Shell Promotion Terms"
         },
-        {
-          "title": {
-            "es": "Presentación periodística de los autitos Shell",
-            "en": "Press Coverage of the Shell Collectible Cars"
-          },
-          "url": "https://eleconomista.com.ar/autos/volvieron-autitos-shell-ahora-puede-manejar-celular-n79184"
-        }
-      ]
-    }
+        "url": "https://www.shell.com.ar/conductores/promocion-shell/autitoscoleccionablestiktok.html"
+      },
+      {
+        "title": {
+          "es": "Presentación periodística de los autitos Shell",
+          "en": "Press Coverage of the Shell Collectible Cars"
+        },
+        "url": "https://eleconomista.com.ar/autos/volvieron-autitos-shell-ahora-puede-manejar-celular-n79184"
+      },
+      {
+        "title": {
+          "es": "Versión anterior del sitio",
+          "en": "Earlier version of the site"
+        },
+        "url": "https://meetings-genosha.s3.amazonaws.com/shellbox-ar/dev/index.html"
+      }
+    ]
   },
   {
     "id": "atma-chatia-pierre-store",
@@ -829,26 +844,26 @@
         }
       }
     },
-    "links": {
-      "demo": "https://www.youtube.com/watch?v=5IJojMVnjM0",
-      "caseStudy": "https://www.lanacion.com.ar/tecnologia/como-nacio-pierre-la-inteligencia-artificial-argentina-que-te-ayuda-a-cocinar-nid09092024/",
-      "references": [
-        {
-          "title": {
-            "es": "Sitio público de ChatIA con Pierre",
-            "en": "ChatIA with Pierre public website"
-          },
-          "url": "https://chatiaconpierre.com.ar/"
+    "links": [
+      { "kind": "demo", "url": "https://www.youtube.com/watch?v=5IJojMVnjM0" },
+      { "kind": "caseStudy", "url": "https://www.lanacion.com.ar/tecnologia/como-nacio-pierre-la-inteligencia-artificial-argentina-que-te-ayuda-a-cocinar-nid09092024/" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Sitio público de ChatIA con Pierre",
+          "en": "ChatIA with Pierre public website"
         },
-        {
-          "title": {
-            "es": "Presentación de la experiencia en Tienda Newsan por Genosha",
-            "en": "Genosha presentation of the Newsan Store experience"
-          },
-          "url": "https://es.linkedin.com/posts/genosha_atma-chatia-con-pierre-el-chef-franc%C3%A9s-activity-7239308553037975553-kwdQ"
-        }
-      ]
-    }
+        "url": "https://chatiaconpierre.com.ar/"
+      },
+      {
+        "title": {
+          "es": "Presentación de la experiencia en Tienda Newsan por Genosha",
+          "en": "Genosha presentation of the Newsan Store experience"
+        },
+        "url": "https://es.linkedin.com/posts/genosha_atma-chatia-con-pierre-el-chef-franc%C3%A9s-activity-7239308553037975553-kwdQ"
+      }
+    ]
   },
   {
     "id": "sprite-antiban-ad",
@@ -911,27 +926,33 @@
         }
       }
     },
-    "links": {
-      "demo": "https://www.youtube.com/shorts/Rgs_v0uyzuc",
-      "caseStudy": "https://www.youtube.com/shorts/Rgs_v0uyzuc",
-      "historical": "https://meetings-genosha.s3.amazonaws.com/sprite/sprite-fe/index.html",
-      "references": [
-        {
-          "title": {
-            "es": "Ficha y créditos de AntiBan-Ad en The One Club",
-            "en": "AntiBan-Ad entry and credits at The One Club"
-          },
-          "url": "https://www.oneclub.org/awards/theoneshow/-award/57671/antiban-ad/"
+    "links": [
+      { "kind": "demo", "url": "https://www.youtube.com/shorts/Rgs_v0uyzuc" },
+      { "kind": "caseStudy", "url": "https://www.youtube.com/shorts/Rgs_v0uyzuc" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Ficha y créditos de AntiBan-Ad en The One Club",
+          "en": "AntiBan-Ad entry and credits at The One Club"
         },
-        {
-          "title": {
-            "es": "Presentación de Sprite AntiBan-Ad",
-            "en": "Sprite AntiBan-Ad launch article"
-          },
-          "url": "https://conpochoclos.com/tecnologia-y-redes/sprite-presenta-anti-ban-ad-un-aviso-para-twitch-que-salva-a-los-streamers-de-ser-baneados/"
-        }
-      ]
-    }
+        "url": "https://www.oneclub.org/awards/theoneshow/-award/57671/antiban-ad/"
+      },
+      {
+        "title": {
+          "es": "Presentación de Sprite AntiBan-Ad",
+          "en": "Sprite AntiBan-Ad launch article"
+        },
+        "url": "https://conpochoclos.com/tecnologia-y-redes/sprite-presenta-anti-ban-ad-un-aviso-para-twitch-que-salva-a-los-streamers-de-ser-baneados/"
+      },
+      {
+        "title": {
+          "es": "Versión anterior del sitio",
+          "en": "Earlier version of the site"
+        },
+        "url": "https://meetings-genosha.s3.amazonaws.com/sprite/sprite-fe/index.html"
+      }
+    ]
   },
   {
     "id": "notco-not-so-happy-animals",
@@ -999,25 +1020,25 @@
         }
       }
     },
-    "links": {
-      "demo": "https://drive.google.com/file/d/1KqQKS_oX8VVnQIVErvfQHSkQXlMBV3MF/view?usp=sharing",
-      "references": [
-        {
-          "title": {
-            "es": "Ficha de campaña y créditos de Not So Happy Animals",
-            "en": "Not So Happy Animals campaign and credits"
-          },
-          "url": "https://www.adlatina.com/campa%C3%B1as/not-so-happy-animals"
+    "links": [
+      { "kind": "demo", "url": "https://drive.google.com/file/d/1KqQKS_oX8VVnQIVErvfQHSkQXlMBV3MF/view?usp=sharing" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Ficha de campaña y créditos de Not So Happy Animals",
+          "en": "Not So Happy Animals campaign and credits"
         },
-        {
-          "title": {
-            "es": "Presentación de Not So Happy Animals por NotCo y GUT",
-            "en": "NotCo and GUT present Not So Happy Animals"
-          },
-          "url": "https://www.adlatina.com/publicidad/preestreno-notco-y-gut-presentan-not-so-happy-animals"
-        }
-      ]
-    }
+        "url": "https://www.adlatina.com/campa%C3%B1as/not-so-happy-animals"
+      },
+      {
+        "title": {
+          "es": "Presentación de Not So Happy Animals por NotCo y GUT",
+          "en": "NotCo and GUT present Not So Happy Animals"
+        },
+        "url": "https://www.adlatina.com/publicidad/preestreno-notco-y-gut-presentan-not-so-happy-animals"
+      }
+    ]
   },
   {
     "id": "leaf-stamp-contractor-platform",
@@ -1074,9 +1095,9 @@
         }
       }
     },
-    "links": {
-      "live": "https://leaf-stamp-app.vercel.app/"
-    }
+    "links": [
+      { "kind": "site", "url": "https://leaf-stamp-app.vercel.app/" }
+    ]
   },
   {
     "id": "istv-inner-space",
@@ -1136,18 +1157,18 @@
         }
       }
     },
-    "links": {
-      "live": "https://payments.istv.live/plans",
-      "references": [
-        {
-          "title": {
-            "es": "Lanzamiento de la aplicación móvil de training ISTV",
-            "en": "Launch of the ISTV training mobile application"
-          },
-          "url": "https://www.iproup.com/innovacion/31713-lanzan-la-app-movil-de-training-istv-planean-facturar-us1-m.amp"
-        }
-      ]
-    }
+    "links": [
+      { "kind": "site", "url": "https://payments.istv.live/plans" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Lanzamiento de la aplicación móvil de training ISTV",
+          "en": "Launch of the ISTV training mobile application"
+        },
+        "url": "https://www.iproup.com/innovacion/31713-lanzan-la-app-movil-de-training-istv-planean-facturar-us1-m.amp"
+      }
+    ]
   },
   {
     "id": "viajes-del-papa",
@@ -1204,19 +1225,25 @@
         }
       }
     },
-    "links": {
-      "demo": "https://drive.google.com/file/d/1kB00HDEEV397tfAfwBcBlBh-_bcTq2vH/view?usp=sharing",
-      "historical": "https://www.telam.com.ar/pope/",
-      "references": [
-        {
-          "title": {
-            "es": "Télam inaugura una muestra inmersiva sobre los viajes del Papa",
-            "en": "Télam opens an immersive exhibition about the Pope’s travels"
-          },
-          "url": "https://www.argentina.gob.ar/noticias/telam-inaugura-en-tecnopolis-la-primera-muestra-inmersiva-en-la-argentina-sobre-los-viajes"
-        }
-      ]
-    }
+    "links": [
+      { "kind": "demo", "url": "https://drive.google.com/file/d/1kB00HDEEV397tfAfwBcBlBh-_bcTq2vH/view?usp=sharing" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Télam inaugura una muestra inmersiva sobre los viajes del Papa",
+          "en": "Télam opens an immersive exhibition about the Pope’s travels"
+        },
+        "url": "https://www.argentina.gob.ar/noticias/telam-inaugura-en-tecnopolis-la-primera-muestra-inmersiva-en-la-argentina-sobre-los-viajes"
+      },
+      {
+        "title": {
+          "es": "Versión anterior del sitio",
+          "en": "Earlier version of the site"
+        },
+        "url": "https://www.telam.com.ar/pope/"
+      }
+    ]
   },
   {
     "id": "lesa-juicios-lesa-humanidad",
@@ -1272,18 +1299,18 @@
         }
       }
     },
-    "links": {
-      "live": "http://www.juiciosdelesahumanidad.ar/",
-      "references": [
-        {
-          "title": {
-            "es": "Presentación del sitio sobre juicios de lesa humanidad",
-            "en": "Presentation of the website about crimes against humanity trials"
-          },
-          "url": "https://www.argentina.gob.ar/noticias/la-secretaria-de-derechos-humanos-presenta-un-sitio-web-con-informacion-sobre-los-juicios"
-        }
-      ]
-    }
+    "links": [
+      { "kind": "site", "url": "http://www.juiciosdelesahumanidad.ar/" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Presentación del sitio sobre juicios de lesa humanidad",
+          "en": "Presentation of the website about crimes against humanity trials"
+        },
+        "url": "https://www.argentina.gob.ar/noticias/la-secretaria-de-derechos-humanos-presenta-un-sitio-web-con-informacion-sobre-los-juicios"
+      }
+    ]
   },
   {
     "id": "dot-hotels",
@@ -1346,18 +1373,18 @@
         }
       }
     },
-    "links": {
-      "live": "https://dot-hotels.com/",
-      "references": [
-        {
-          "title": {
-            "es": "DOT Hotels simplifica sus marcas y potencia su programa de lealtad",
-            "en": "DOT Hotels streamlines its brands and strengthens its loyalty program"
-          },
-          "url": "https://www.reportur.com/argentina/2022/09/04/dot-hotels-enfoca-su-estrategia-en-el-publico-final-con-una-simplificacion-de-marca/"
-        }
-      ]
-    }
+    "links": [
+      { "kind": "site", "url": "https://dot-hotels.com/" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "DOT Hotels simplifica sus marcas y potencia su programa de lealtad",
+          "en": "DOT Hotels streamlines its brands and strengthens its loyalty program"
+        },
+        "url": "https://www.reportur.com/argentina/2022/09/04/dot-hotels-enfoca-su-estrategia-en-el-publico-final-con-una-simplificacion-de-marca/"
+      }
+    ]
   },
   {
     "id": "newsan-creator",
@@ -1432,9 +1459,9 @@
         }
       }
     },
-    "links": {
-      "demo": "https://drive.google.com/file/d/1tvWyaqCKfj0Rhib6FF3cymJpwsi5vDz9/view?usp=sharing"
-    }
+    "links": [
+      { "kind": "demo", "url": "https://drive.google.com/file/d/1tvWyaqCKfj0Rhib6FF3cymJpwsi5vDz9/view?usp=sharing" }
+    ]
   },
   {
     "id": "progressive-last-qb-dashboard",
@@ -1504,25 +1531,25 @@
         }
       }
     },
-    "links": {
-      "demo": "https://meetings-genosha.s3.amazonaws.com/nfl-front/dev/index.html",
-      "references": [
-        {
-          "title": {
-            "es": "Reporte oficial de Progressive sobre la campaña The Backup",
-            "en": "Official Progressive report about The Backup campaign"
-          },
-          "url": "https://www.progressive.com/content/pdf/art/2024-annual-report.pdf"
+    "links": [
+      { "kind": "demo", "url": "https://meetings-genosha.s3.amazonaws.com/nfl-front/dev/index.html" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Reporte oficial de Progressive sobre la campaña The Backup",
+          "en": "Official Progressive report about The Backup campaign"
         },
-        {
-          "title": {
-            "es": "Segunda temporada de The Backup en 2025",
-            "en": "The Backup's second season in 2025"
-          },
-          "url": "https://lbbonline.com/news/Progressive-The-Backup-Season-Two"
-        }
-      ]
-    }
+        "url": "https://www.progressive.com/content/pdf/art/2024-annual-report.pdf"
+      },
+      {
+        "title": {
+          "es": "Segunda temporada de The Backup en 2025",
+          "en": "The Backup's second season in 2025"
+        },
+        "url": "https://lbbonline.com/news/Progressive-The-Backup-Season-Two"
+      }
+    ]
   },
   {
     "id": "media-party-tarjeta-inteligente",
@@ -1589,24 +1616,22 @@
         }
       }
     },
-    "links": {
-      "references": [
-        {
-          "title": {
-            "es": "Comunicado oficial de Media Party 2025",
-            "en": "Official Media Party 2025 announcement"
-          },
-          "url": "https://mediaparty.org/es/2025/09/18/inteligencia-artificial-periodismo-media-party-2025/"
+    "references": [
+      {
+        "title": {
+          "es": "Comunicado oficial de Media Party 2025",
+          "en": "Official Media Party 2025 announcement"
         },
-        {
-          "title": {
-            "es": "Media Feria 2025 con la participación de Genosha",
-            "en": "2025 Media Fair featuring Genosha"
-          },
-          "url": "https://es.linkedin.com/pulse/media-party-2025-el-futuro-del-periodismo-se-construye-en-bnyje"
-        }
-      ]
-    }
+        "url": "https://mediaparty.org/es/2025/09/18/inteligencia-artificial-periodismo-media-party-2025/"
+      },
+      {
+        "title": {
+          "es": "Media Feria 2025 con la participación de Genosha",
+          "en": "2025 Media Fair featuring Genosha"
+        },
+        "url": "https://es.linkedin.com/pulse/media-party-2025-el-futuro-del-periodismo-se-construye-en-bnyje"
+      }
+    ]
   },
   {
     "id": "jell-o-meter",
@@ -1679,40 +1704,40 @@
         }
       }
     },
-    "links": {
-      "demo": "https://www.youtube.com/shorts/jzkSz_MsTYU",
-      "caseStudy": "https://www.gut.agency/work/jell-ometer",
-      "references": [
-        {
-          "title": {
-            "es": "Anuncio oficial de JELL-O y Kraft Heinz",
-            "en": "Official JELL-O and Kraft Heinz announcement"
-          },
-          "url": "https://www.businesswire.com/news/home/20260407701483/en/JELL-O-Introduces-the-JELL-OMETER-the-Worlds-First-Ever-Device-to-Quantifiably-Measure-Fan-Intensity"
+    "links": [
+      { "kind": "demo", "url": "https://www.youtube.com/shorts/jzkSz_MsTYU" },
+      { "kind": "caseStudy", "url": "https://www.gut.agency/work/jell-ometer" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Anuncio oficial de JELL-O y Kraft Heinz",
+          "en": "Official JELL-O and Kraft Heinz announcement"
         },
-        {
-          "title": {
-            "es": "Experiencia pública JELL-O-METER",
-            "en": "Public JELL-O-METER experience"
-          },
-          "url": "https://www.jellometerlive.com/"
+        "url": "https://www.businesswire.com/news/home/20260407701483/en/JELL-O-Introduces-the-JELL-OMETER-the-Worlds-First-Ever-Device-to-Quantifiably-Measure-Fan-Intensity"
+      },
+      {
+        "title": {
+          "es": "Experiencia pública JELL-O-METER",
+          "en": "Public JELL-O-METER experience"
         },
-        {
-          "title": {
-            "es": "JELL-O-METER en Reporte Publicidad",
-            "en": "JELL-O-METER in Reporte Publicidad"
-          },
-          "url": "https://revistareporte.com.ar/166/candidatos/"
+        "url": "https://www.jellometerlive.com/"
+      },
+      {
+        "title": {
+          "es": "JELL-O-METER en Reporte Publicidad",
+          "en": "JELL-O-METER in Reporte Publicidad"
         },
-        {
-          "title": {
-            "es": "Bronze Lion de JELL-O-METER en Cannes Lions 2026",
-            "en": "JELL-O-METER Bronze Lion at Cannes Lions 2026"
-          },
-          "url": "https://www.linkedin.com/posts/the-kraft-heinz-company_canneslions2026-hereatkraftheinz-activity-7476315781421494274-eNbk"
-        }
-      ]
-    }
+        "url": "https://revistareporte.com.ar/166/candidatos/"
+      },
+      {
+        "title": {
+          "es": "Bronze Lion de JELL-O-METER en Cannes Lions 2026",
+          "en": "JELL-O-METER Bronze Lion at Cannes Lions 2026"
+        },
+        "url": "https://www.linkedin.com/posts/the-kraft-heinz-company_canneslions2026-hereatkraftheinz-activity-7476315781421494274-eNbk"
+      }
+    ]
   },
   {
     "id": "nitrofert-aria-360",
@@ -1817,24 +1842,22 @@
         }
       ]
     },
-    "links": {
-      "references": [
-        {
-          "title": {
-            "es": "Presentación oficial de Santander Agro360",
-            "en": "Official Santander Agro360 presentation"
-          },
-          "url": "https://santander.gov.co/publicaciones/11546/gobernacion-de-santander-informa-que-la-socializacion-del-proyecto-agro-santander-360-se-realizara-el-proximo-8-de-mayo/"
+    "references": [
+      {
+        "title": {
+          "es": "Presentación oficial de Santander Agro360",
+          "en": "Official Santander Agro360 presentation"
         },
-        {
-          "title": {
-            "es": "Sitio oficial de Nitrosoil",
-            "en": "Official Nitrosoil website"
-          },
-          "url": "https://nitrosoil.co/"
-        }
-      ]
-    }
+        "url": "https://santander.gov.co/publicaciones/11546/gobernacion-de-santander-informa-que-la-socializacion-del-proyecto-agro-santander-360-se-realizara-el-proximo-8-de-mayo/"
+      },
+      {
+        "title": {
+          "es": "Sitio oficial de Nitrosoil",
+          "en": "Official Nitrosoil website"
+        },
+        "url": "https://nitrosoil.co/"
+      }
+    ]
   },
   {
     "id": "ypf-conexion-weblens",
@@ -1944,24 +1967,25 @@
       "video": {
         "url": "https://drive.google.com/file/d/1kPd7-TB_2lVbRnbm9zCqABI0Ewa_jhal/view?usp=sharing",
         "title": {
-          "es": "Demostración de Conexión YPF WebLens",
-          "en": "Conexión YPF WebLens demonstration"
+          "es": "Video del caso Conexión YPF WebLens",
+          "en": "Conexión YPF WebLens case video"
         }
       }
     },
-    "links": {
-      "live": "https://energia-argentina.ypf.com/conexion-ypf/",
-      "demo": "https://drive.google.com/file/d/1kPd7-TB_2lVbRnbm9zCqABI0Ewa_jhal/view?usp=sharing",
-      "references": [
-        {
-          "title": {
-            "es": "Experiencia activa de Conexión YPF WebLens",
-            "en": "Active Conexión YPF WebLens experience"
-          },
-          "url": "https://conexionypf.com.ar/"
-        }
-      ]
-    }
+    "links": [
+      { "kind": "video", "url": "https://drive.google.com/file/d/1kPd7-TB_2lVbRnbm9zCqABI0Ewa_jhal/view?usp=sharing" },
+      { "kind": "site", "url": "https://energia-argentina.ypf.com/conexion-ypf/" },
+      { "kind": "press", "url": "https://www.iprofesional.com/actualidad/452166-ypf-presenta-la-conexion-ypf-la-primera-experiencia-que-mide-cuanto-ypf-tiene-tu-vida" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Experiencia activa de Conexión YPF WebLens",
+          "en": "Active Conexión YPF WebLens experience"
+        },
+        "url": "https://conexionypf.com.ar/"
+      }
+    ]
   },
   {
     "id": "plim-plim-especial-navidad",
@@ -2254,18 +2278,10 @@
         }
       ]
     },
-    "links": {
-      "live": "https://coursematcher.opensyllabus.org/",
-      "references": [
-        {
-          "title": {
-            "es": "Open Syllabus Analytics",
-            "en": "Open Syllabus Analytics"
-          },
-          "url": "https://analytics.opensyllabus.org/"
-        }
-      ]
-    }
+    "links": [
+      { "kind": "site", "url": "https://coursematcher.opensyllabus.org/", "label": { "es": "Course Matcher", "en": "Course Matcher" } },
+      { "kind": "site", "url": "https://analytics.opensyllabus.org/", "label": { "es": "Analytics", "en": "Analytics" } }
+    ]
   },
   {
     "id": "mastercard-pedile-una-vez-mas",
@@ -2363,32 +2379,33 @@
         }
       ],
       "video": {
-        "url": "https://drive.google.com/file/d/13ttWjFKMWzdTcCZQ9lHeVTNmLqHduYSE/view?usp=sharing",
+        "url": "https://www.youtube.com/watch?v=bmB9kwKN4PI",
         "title": {
-          "es": "Demostración de la activación Pedile una vez más",
-          "en": "Pedile una vez más activation demonstration"
+          "es": "Video del caso Pedile una vez más, de Genosha",
+          "en": "Pedile una vez más case video, by Genosha"
         }
       }
     },
-    "links": {
-      "demo": "https://drive.google.com/file/d/13ttWjFKMWzdTcCZQ9lHeVTNmLqHduYSE/view?usp=sharing",
-      "references": [
-        {
-          "title": {
-            "es": "Promoción Pedile una vez más de Banco Ciudad",
-            "en": "Banco Ciudad's Pedile una vez más promotion"
-          },
-          "url": "https://bancociudad.com.ar/institucional/micrositio/PromoUnaVezMas"
+    "links": [
+      { "kind": "video", "url": "https://www.youtube.com/watch?v=bmB9kwKN4PI" },
+      { "kind": "press", "url": "https://mercado.com.ar/marketing/buepp-y-mastercard-activan-en-el-dot-una-promocion-con-premios-y-descuentos" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Promoción Pedile una vez más de Banco Ciudad",
+          "en": "Banco Ciudad's Pedile una vez más promotion"
         },
-        {
-          "title": {
-            "es": "Activación de Buepp y Mastercard en el DOT",
-            "en": "Buepp and Mastercard activation at DOT"
-          },
-          "url": "https://www.minutodecierre.com/nota/2026-6-12-18-50-0-gana-una-camiseta-firmada-por-messi-pedile-una-vez-mas-con-buepp-y-mastercard-en-el-dot"
-        }
-      ]
-    }
+        "url": "https://bancociudad.com.ar/institucional/micrositio/PromoUnaVezMas"
+      },
+      {
+        "title": {
+          "es": "Activación de Buepp y Mastercard en el DOT",
+          "en": "Buepp and Mastercard activation at DOT"
+        },
+        "url": "https://www.minutodecierre.com/nota/2026-6-12-18-50-0-gana-una-camiseta-firmada-por-messi-pedile-una-vez-mas-con-buepp-y-mastercard-en-el-dot"
+      }
+    ]
   },
   {
     "id": "volkos-food",
@@ -2452,9 +2469,9 @@
         }
       }
     },
-    "links": {
-      "live": "https://volkos-food.vercel.app/"
-    }
+    "links": [
+      { "kind": "site", "url": "https://volkos-food.vercel.app/" }
+    ]
   },
   {
     "id": "armaduki-team-generator",
@@ -2516,10 +2533,10 @@
         }
       }
     },
-    "links": {
-      "live": "https://armaduki.vercel.app/",
-      "repository": "https://github.com/AnVolkova10/armaduki"
-    }
+    "links": [
+      { "kind": "site", "url": "https://armaduki.vercel.app/" },
+      { "kind": "repository", "url": "https://github.com/AnVolkova10/armaduki" }
+    ]
   },
   {
     "id": "volkovas-battleship-game",
@@ -2565,10 +2582,10 @@
         }
       }
     },
-    "links": {
-      "live": "https://anvolkova10.github.io/VolkosBattleship/",
-      "repository": "https://github.com/AnVolkova10/VolkosBattleship"
-    }
+    "links": [
+      { "kind": "site", "url": "https://anvolkova10.github.io/VolkosBattleship/" },
+      { "kind": "repository", "url": "https://github.com/AnVolkova10/VolkosBattleship" }
+    ]
   },
   {
     "id": "simple-store-page",
@@ -2621,10 +2638,18 @@
         }
       }
     },
-    "links": {
-      "repository": "https://github.com/AnVolkova10/ReactStore",
-      "historical": "https://react-store-bay.vercel.app/"
-    }
+    "links": [
+      { "kind": "repository", "url": "https://github.com/AnVolkova10/ReactStore" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Versión anterior del sitio",
+          "en": "Earlier version of the site"
+        },
+        "url": "https://react-store-bay.vercel.app/"
+      }
+    ]
   },
   {
     "id": "todo-page",
@@ -2678,10 +2703,18 @@
         }
       }
     },
-    "links": {
-      "repository": "https://github.com/AnVolkova10/todolist",
-      "historical": "https://todolist-nu-weld.vercel.app/"
-    }
+    "links": [
+      { "kind": "repository", "url": "https://github.com/AnVolkova10/todolist" }
+    ],
+    "references": [
+      {
+        "title": {
+          "es": "Versión anterior del sitio",
+          "en": "Earlier version of the site"
+        },
+        "url": "https://todolist-nu-weld.vercel.app/"
+      }
+    ]
   },
   {
     "id": "marvel-cinematic-timeline",
@@ -2743,10 +2776,10 @@
         }
       }
     },
-    "links": {
-      "live": "https://anvolkova10.github.io/mcu/",
-      "repository": "https://github.com/AnVolkova10/mcu"
-    }
+    "links": [
+      { "kind": "site", "url": "https://anvolkova10.github.io/mcu/" },
+      { "kind": "repository", "url": "https://github.com/AnVolkova10/mcu" }
+    ]
   },
   {
     "id": "la-sexta-pata-podcast-website",
@@ -2792,10 +2825,10 @@
         }
       }
     },
-    "links": {
-      "live": "https://anvolkova10.github.io/lasextapata/",
-      "repository": "https://github.com/AnVolkova10/lasextapata"
-    }
+    "links": [
+      { "kind": "site", "url": "https://anvolkova10.github.io/lasextapata/" },
+      { "kind": "repository", "url": "https://github.com/AnVolkova10/lasextapata" }
+    ]
   },
   {
     "id": "valorant-game-web-helper",
@@ -2842,10 +2875,10 @@
         }
       }
     },
-    "links": {
-      "live": "https://anvolkova10.github.io/ValorantApp/",
-      "repository": "https://github.com/AnVolkova10/ValorantApp"
-    }
+    "links": [
+      { "kind": "site", "url": "https://anvolkova10.github.io/ValorantApp/" },
+      { "kind": "repository", "url": "https://github.com/AnVolkova10/ValorantApp" }
+    ]
   },
   {
     "id": "minified-tetris-game",
@@ -2891,10 +2924,10 @@
         }
       }
     },
-    "links": {
-      "live": "https://anvolkova10.github.io/TetrisChiquito/",
-      "repository": "https://github.com/AnVolkova10/TetrisChiquito"
-    }
+    "links": [
+      { "kind": "site", "url": "https://anvolkova10.github.io/TetrisChiquito/" },
+      { "kind": "repository", "url": "https://github.com/AnVolkova10/TetrisChiquito" }
+    ]
   },
   {
     "id": "comunidad-valito",
@@ -2985,9 +3018,9 @@
         }
       }
     },
-    "links": {
-      "live": "https://www.instagram.com/saladillofc.fem/"
-    }
+    "links": [
+      { "kind": "site", "url": "https://www.instagram.com/saladillofc.fem/" }
+    ]
   },
   {
     "id": "cocucha-fc",
@@ -3033,9 +3066,9 @@
         }
       }
     },
-    "links": {
-      "live": "https://www.instagram.com/cocuchafc/"
-    }
+    "links": [
+      { "kind": "site", "url": "https://www.instagram.com/cocuchafc/" }
+    ]
   },
   {
     "id": "board-game-collection",
@@ -3171,9 +3204,9 @@
         }
       }
     },
-    "links": {
-      "live": "https://deitalab.mailerpage.io/cursos"
-    }
+    "links": [
+      { "kind": "site", "url": "https://deitalab.mailerpage.io/cursos" }
+    ]
   },
   {
     "id": "teleras-santiago-del-estero-documentary-series",
@@ -3219,9 +3252,9 @@
         }
       }
     },
-    "links": {
-      "demo": "https://youtu.be/1t8wTjuZcN8"
-    }
+    "links": [
+      { "kind": "demo", "url": "https://youtu.be/1t8wTjuZcN8" }
+    ]
   },
   {
     "id": "atlas-academy-marketing-courses",
@@ -3267,9 +3300,9 @@
         }
       }
     },
-    "links": {
-      "demo": "https://www.youtube.com/watch?v=s5tn39aShpQ"
-    }
+    "links": [
+      { "kind": "demo", "url": "https://www.youtube.com/watch?v=s5tn39aShpQ" }
+    ]
   },
   {
     "id": "documentary-8-de-enero",
@@ -3315,9 +3348,9 @@
         }
       }
     },
-    "links": {
-      "caseStudy": "https://www.imdb.com/title/tt27823929/"
-    }
+    "links": [
+      { "kind": "caseStudy", "url": "https://www.imdb.com/title/tt27823929/" }
+    ]
   },
   {
     "id": "social-media-ads-reels-trailers",
@@ -3363,9 +3396,9 @@
         }
       }
     },
-    "links": {
-      "demo": "https://www.instagram.com/reel/CXw0S_oljFO/"
-    }
+    "links": [
+      { "kind": "demo", "url": "https://www.instagram.com/reel/CXw0S_oljFO/" }
+    ]
   },
   {
     "id": "a-day-in-a-life-short-film",
@@ -3411,9 +3444,9 @@
         }
       }
     },
-    "links": {
-      "demo": "https://www.youtube.com/watch?v=J4g6-nsCGVs"
-    }
+    "links": [
+      { "kind": "demo", "url": "https://www.youtube.com/watch?v=J4g6-nsCGVs" }
+    ]
   },
   {
     "id": "de-otro-mundo-animated-short-film",
@@ -3459,9 +3492,9 @@
         }
       }
     },
-    "links": {
-      "demo": "https://youtu.be/JTTjqIs7YlM"
-    }
+    "links": [
+      { "kind": "demo", "url": "https://youtu.be/JTTjqIs7YlM" }
+    ]
   },
   {
     "id": "distancia-critica-experimental-short-film",
@@ -3507,9 +3540,9 @@
         }
       }
     },
-    "links": {
-      "demo": "https://youtu.be/aNGeJPVGJyI"
-    }
+    "links": [
+      { "kind": "demo", "url": "https://youtu.be/aNGeJPVGJyI" }
+    ]
   },
   {
     "id": "piquenique-short-film",
@@ -3555,9 +3588,9 @@
         }
       }
     },
-    "links": {
-      "demo": "https://youtu.be/Qpb2eatCaeI"
-    }
+    "links": [
+      { "kind": "demo", "url": "https://youtu.be/Qpb2eatCaeI" }
+    ]
   },
   {
     "id": "game-over-animated-short-film",
@@ -3603,9 +3636,9 @@
         }
       }
     },
-    "links": {
-      "demo": "https://www.youtube.com/watch?v=eptHG8I0OGw"
-    }
+    "links": [
+      { "kind": "demo", "url": "https://www.youtube.com/watch?v=eptHG8I0OGw" }
+    ]
   },
   {
     "id": "sopa-de-gaviota-short-film",
@@ -3651,9 +3684,9 @@
         }
       }
     },
-    "links": {
-      "demo": "https://www.youtube.com/watch?v=Y6RlBPL1vaU"
-    }
+    "links": [
+      { "kind": "demo", "url": "https://www.youtube.com/watch?v=Y6RlBPL1vaU" }
+    ]
   },
   {
     "id": "conscientemente-tv-show",
@@ -3699,9 +3732,9 @@
         }
       }
     },
-    "links": {
-      "demo": "https://www.youtube.com/watch?v=jcDuR79r7vo"
-    }
+    "links": [
+      { "kind": "demo", "url": "https://www.youtube.com/watch?v=jcDuR79r7vo" }
+    ]
   },
   {
     "id": "el-primer-vortex-short-film",
@@ -3747,9 +3780,9 @@
         }
       }
     },
-    "links": {
-      "demo": "https://www.youtube.com/watch?v=QN-BeSt9RUA"
-    }
+    "links": [
+      { "kind": "demo", "url": "https://www.youtube.com/watch?v=QN-BeSt9RUA" }
+    ]
   },
   {
     "id": "my-funny-valentine-short-film",
@@ -3795,9 +3828,9 @@
         }
       }
     },
-    "links": {
-      "demo": "https://www.youtube.com/watch?v=WvjpIZsgQrU"
-    }
+    "links": [
+      { "kind": "demo", "url": "https://www.youtube.com/watch?v=WvjpIZsgQrU" }
+    ]
   },
   {
     "id": "un-dia-de-perros-documentary-short-film",
@@ -3843,8 +3876,8 @@
         }
       }
     },
-    "links": {
-      "demo": "https://www.youtube.com/watch?v=LhunXPfMcI4"
-    }
+    "links": [
+      { "kind": "demo", "url": "https://www.youtube.com/watch?v=LhunXPfMcI4" }
+    ]
   }
 ]

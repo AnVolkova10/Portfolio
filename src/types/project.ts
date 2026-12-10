@@ -38,13 +38,18 @@ export interface ProjectReference {
   url: string;
 }
 
-export interface ProjectLinks {
-  live?: string;
-  demo?: string;
-  repository?: string;
-  caseStudy?: string;
-  historical?: string;
-  references?: ProjectReference[];
+/**
+ * What a link leads to. Each kind has its own name on the page, so a video
+ * of the case is not called a demo and a website is not called a project.
+ */
+export type ProjectLinkKind =
+  'video' | 'site' | 'demo' | 'caseStudy' | 'press' | 'post' | 'repository';
+
+export interface ProjectLink {
+  kind: ProjectLinkKind;
+  url: string;
+  /** Its own name, when the kind is not enough: the two sites of a project. */
+  label?: LocalizedText;
 }
 
 export interface ProjectCardContent {
@@ -92,7 +97,10 @@ export interface Project {
   stack: string[];
   card: ProjectCardContent;
   media: ProjectMedia;
-  links?: ProjectLinks;
+  /** The links the detail view offers, in the order they are shown. */
+  links: ProjectLink[];
+  /** Sources about the project. Kept for its future page; not shown yet. */
+  references?: ProjectReference[];
 }
 
 /** A picture as the page draws it: where it is, what it shows, how big. */
@@ -125,7 +133,8 @@ export interface ProjectView {
   cover: ProjectPicture;
   /** The pictures of the detail view, in turn. Empty when the cover is all. */
   gallery: ProjectPicture[];
-  links: Pick<ProjectLinks, 'live' | 'demo' | 'caseStudy' | 'repository'>;
+  /** The links out of the site, already named, in the order to show them. */
+  links: { url: string; label: string }[];
   /** The whole stack, without versions. */
   stack: string[];
   /** The part of the stack the project stands on; every name is in `stack`. */

@@ -1,4 +1,8 @@
-import type { LocalizedText, ProjectCategory } from '../types/project';
+import type {
+  LocalizedText,
+  ProjectCategory,
+  ProjectLinkKind,
+} from '../types/project';
 import type { Side } from '../side/sideContext';
 import { t } from './localized';
 
@@ -58,10 +62,14 @@ export const projectsCopy = {
   tools: t('Herramientas y áreas', 'Tools & areas'),
   aiAssisted: t('Asistido con IA', 'AI assisted'),
   wip: t('En desarrollo', 'Work in progress'),
+  // Each link is named for what it leads to.
   links: {
-    live: t('Abrir el proyecto', 'Open the project'),
+    video: t('Video del caso', 'Case video'),
+    site: t('Sitio web', 'Website'),
     demo: t('Ver la demo', 'Watch the demo'),
     caseStudy: t('Leer el caso', 'Read the case study'),
+    press: t('Nota de prensa', 'Press article'),
+    post: t('Ver la publicación', 'See the post'),
     repository: t('Ver el código', 'See the code'),
-  },
+  } satisfies Record<ProjectLinkKind, LocalizedText>,
 };

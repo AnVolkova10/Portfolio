@@ -48,18 +48,7 @@ export const ProjectDialog = ({
     }
   };
 
-  const links = project
-    ? [
-        { url: project.links.live, label: projectsCopy.links.live },
-        { url: project.links.demo, label: projectsCopy.links.demo },
-        { url: project.links.caseStudy, label: projectsCopy.links.caseStudy },
-        { url: project.links.repository, label: projectsCopy.links.repository },
-      ].filter(
-        (link, index, all) =>
-          link.url &&
-          all.findIndex((other) => other.url === link.url) === index,
-      )
-    : [];
+  const links = project?.links ?? [];
   // Only code projects mark the core of their stack: on the other side the
   // list is short and all of it would be marked.
   const pictureLabel = (position: number, total: number): string =>
@@ -168,7 +157,7 @@ export const ProjectDialog = ({
             <div className='project-dialog__links'>
               {links.map((link) => (
                 <Button key={link.url} href={link.url} size='small' external>
-                  {link.label[locale]}
+                  {link.label}
                 </Button>
               ))}
             </div>

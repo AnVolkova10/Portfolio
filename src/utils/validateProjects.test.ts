@@ -84,6 +84,14 @@ describe('validateProjects', () => {
     );
   });
 
+  it('asks every link to say what it leads to', () => {
+    const links = [{ kind: 'teaser', url: 'https://example.com/video' }];
+
+    expect(() => validateProjects([project({ links })])).toThrow(
+      /links\[0\]\.kind/,
+    );
+  });
+
   it('refuses two projects with the same id', () => {
     expect(() =>
       validateProjects([project(), project({ slug: 'another-slug' })]),

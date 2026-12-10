@@ -72,6 +72,10 @@ visual or end-to-end tests.
   take turns in the detail view, where only what differs between them is seen
   to change. The card keeps showing the cover.
 - `aiUsage.agents` lists each AI tool with the model it ran with.
+- `links` is a list in the order the detail view shows it. Each link says
+  what it leads to with its `kind` (`video`, `site`, `demo`, `caseStudy`,
+  `press`, `post`, `repository`), and the page names it accordingly; a
+  `label` gives it a name of its own. `references` keeps other sources.
 - Categories `professional`, `own` and `lab` appear on Code; `beyond-code` and
   `audiovisual` appear on Beyond code.
 - `src/data/sides.ts`, `skills.ts`, `about.ts`, `contact.ts` and `copy.ts`

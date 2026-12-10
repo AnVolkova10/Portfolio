@@ -70,6 +70,21 @@ describe('the published projects', () => {
     );
   });
 
+  it('names each link for what it leads to, in its order', () => {
+    const labels = (id: string) =>
+      getProjectsByCategory('professional', 'en')
+        .find((card) => card.id === id)
+        ?.links.map((link) => link.label);
+
+    expect(labels('ypf-conexion-weblens')).toEqual([
+      'Case video',
+      'Website',
+      'Press article',
+    ]);
+    // Two sites of one project go by their own names.
+    expect(labels('open-syllabus')).toEqual(['Course Matcher', 'Analytics']);
+  });
+
   it('each lists a core that is part of its stack', () => {
     const stray = cards('es').filter((card) =>
       card.coreStack.some((item) => !card.stack.includes(item)),
