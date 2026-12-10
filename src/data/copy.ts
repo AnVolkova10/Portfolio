@@ -2,6 +2,7 @@ import type {
   LocalizedText,
   ProjectCategory,
   ProjectLinkKind,
+  ProjectMetal,
 } from '../types/project';
 import type { Side } from '../side/sideContext';
 import { t } from './localized';
@@ -58,6 +59,14 @@ export const projectsCopy = {
   picture: t('Imagen {position} de {total}', 'Picture {position} of {total}'),
   role: t('Rol', 'Role'),
   client: t('Cliente', 'Client'),
+  awards: t('Premios', 'Awards'),
+  // A metal, and how it is called when the campaign won more than one.
+  metals: {
+    gold: { one: t('Oro', 'Gold'), many: t('Oros', 'Golds') },
+    silver: { one: t('Plata', 'Silver'), many: t('Platas', 'Silvers') },
+    bronze: { one: t('Bronce', 'Bronze'), many: t('Bronces', 'Bronzes') },
+  } satisfies Record<ProjectMetal, { one: LocalizedText; many: LocalizedText }>,
+  and: t('y', 'and'),
   stack: t('Tecnologías', 'Stack'),
   tools: t('Herramientas y áreas', 'Tools & areas'),
   aiAssisted: t('Asistido con IA', 'AI assisted'),

@@ -6,12 +6,19 @@ import { useLanguage } from '../../i18n/useLanguage';
 import { useSide } from '../../side/sideContext';
 import type { ProjectView } from '../../types/project';
 import { Button } from '../Button/Button';
+import { Laurel } from '../Laurel/Laurel';
 import { Slideshow } from '../Slideshow/Slideshow';
 
 interface ProjectDialogProps {
   project: ProjectView | null;
   onClose: () => void;
 }
+
+/** A short list in words: "Plata y 3 Bronces", "Oro, Plata y Bronce". */
+const inWords = (items: string[], and: string): string =>
+  items.length < 2
+    ? items.join('')
+    : `${items.slice(0, -1).join(', ')} ${and} ${items[items.length - 1]}`;
 
 export const ProjectDialog = ({
   project: open,
@@ -126,6 +133,31 @@ export const ProjectDialog = ({
                 <div>
                   <dt>{projectsCopy.client[locale]}</dt>
                   <dd>{project.client}</dd>
+                </div>
+              )}
+              {project.awards.length > 0 && (
+                <div>
+                  <dt>{projectsCopy.awards[locale]}</dt>
+                  <dd>
+                    <ul className='project-dialog__awards'>
+                      {project.awards.map((award) => (
+                        <li key={award.festival}>
+                          <Laurel
+                            className='project-dialog__laurel'
+                            metal={award.best}
+                          />
+                          <span>
+                            {award.festival} ·{' '}
+                            <strong
+                              className={`project-dialog__metals project-dialog__metals--${award.best}`}
+                            >
+                              {inWords(award.metals, projectsCopy.and[locale])}
+                            </strong>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
                 </div>
               )}
             </dl>

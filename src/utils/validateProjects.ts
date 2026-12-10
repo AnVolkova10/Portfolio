@@ -3,11 +3,13 @@ import type {
   Project,
   ProjectAiAgent,
   ProjectAiUsage,
+  ProjectAward,
   ProjectCategory,
   ProjectImage,
   ProjectLink,
   ProjectLinkKind,
   ProjectMedia,
+  ProjectMetal,
   ProjectReference,
   ProjectStatus,
   ProjectVideo,
@@ -24,6 +26,7 @@ const projectLinkKinds: ProjectLinkKind[] = [
   'post',
   'repository',
 ];
+const projectMetals: ProjectMetal[] = ['gold', 'silver', 'bronze'];
 const projectCategories: ProjectCategory[] = [
   'professional',
   'own',
@@ -232,6 +235,34 @@ const requireLink = (value: unknown, path: string): ProjectLink => {
   };
 };
 
+const requireAward = (value: unknown, path: string): ProjectAward => {
+  const award = requireRecord(value, path);
+
+  if (!Array.isArray(award.metals) || award.metals.length === 0) {
+    return validationError(`${path}.metals`, 'must list at least one metal.');
+  }
+
+  const metals = award.metals.map((metal, index) => {
+    if (!projectMetals.includes(metal as ProjectMetal)) {
+      return validationError(
+        `${path}.metals[${index}]`,
+        `must be one of: ${projectMetals.join(', ')}.`,
+      );
+    }
+
+    return metal as ProjectMetal;
+  });
+
+  return {
+    festival: requireString(award.festival, `${path}.festival`),
+    short: requireOptionalString(award.short, `${path}.short`),
+    year: requirePositiveInteger(award.year, `${path}.year`),
+    metals,
+    // A prize is only listed with the page where it can be read.
+    source: requireUrl(award.source, `${path}.source`),
+  };
+};
+
 const requireList = <Item>(
   value: unknown,
   path: string,
@@ -279,6 +310,10 @@ const requireProject = (value: unknown, path: string): Project => {
     project.references === undefined
       ? undefined
       : requireList(project.references, `${path}.references`, requireReference);
+  const awards =
+    project.awards === undefined
+      ? undefined
+      : requireList(project.awards, `${path}.awards`, requireAward);
   const aiUsage =
     project.aiUsage === undefined
       ? undefined
@@ -350,6 +385,7 @@ const requireProject = (value: unknown, path: string): Project => {
     media,
     links,
     references,
+    awards,
   };
 };
 

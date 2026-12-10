@@ -5,8 +5,11 @@ import { stackLabel } from './stackLabels';
 import type {
   Locale,
   Project,
+  ProjectAward,
+  ProjectAwardView,
   ProjectCategory,
   ProjectImage,
+  ProjectMetal,
   ProjectPicture,
   ProjectView,
 } from '../types/project';
@@ -68,6 +71,30 @@ const formatAiUsage = (
   return `${projectsCopy.aiAssisted[locale]}: ${agents}`;
 };
 
+/** The metals, best first. */
+const METALS: ProjectMetal[] = ['gold', 'silver', 'bronze'];
+
+/** The prizes of one festival: its best metal and each metal in words. */
+const toAwardView = (award: ProjectAward, locale: Locale): ProjectAwardView => {
+  const won = METALS.filter((metal) => award.metals.includes(metal));
+
+  return {
+    festival: `${award.festival} ${award.year}`,
+    short: award.short ?? award.festival,
+    best: won[0],
+    count: award.metals.length,
+    metals: won.map((metal) => {
+      const times = award.metals.filter((item) => item === metal).length;
+      const words = projectsCopy.metals[metal];
+
+      // The number never parts from its metal at the end of a line.
+      return times > 1
+        ? `${times}${NO_BREAK}${words.many[locale]}`
+        : words.one[locale];
+    }),
+  };
+};
+
 /** Stack names as the page shows them: translated and without versions. */
 const stackNames = (stack: string[], locale: Locale): string[] => [
   ...new Set(stack.map((item) => stackLabel(withoutVersion(item), locale))),
@@ -120,6 +147,7 @@ const toProjectView = (project: Project, locale: Locale): ProjectView => {
       url: link.url,
       label: (link.label ?? projectsCopy.links[link.kind])[locale],
     })),
+    awards: (project.awards ?? []).map((award) => toAwardView(award, locale)),
     stack: stackNames(project.stack, locale),
     coreStack,
     // Film entries list crafts, and the card already says them in words.

@@ -1767,6 +1767,21 @@
         },
         "url": "https://www.linkedin.com/posts/the-kraft-heinz-company_canneslions2026-hereatkraftheinz-activity-7476315781421494274-eNbk"
       }
+    ],
+    "awards": [
+      {
+        "festival": "Cannes Lions",
+        "year": 2026,
+        "metals": ["bronze"],
+        "source": "https://www.lovethework.com/en/work/entries/jell-ometer-792958"
+      },
+      {
+        "festival": "Premio +Digital",
+        "short": "+Digital",
+        "year": 2026,
+        "metals": ["gold", "bronze"],
+        "source": "https://www.totalmedios.com/nota/66102/interact-e-iab-argentina-anunciaron-los-ganadores-del-premio-digital"
+      }
     ]
   },
   {
@@ -2020,6 +2035,22 @@
           "en": "Active Conexión YPF WebLens experience"
         },
         "url": "https://conexionypf.com.ar/"
+      }
+    ],
+    "awards": [
+      {
+        "festival": "MMA Smarties Hispanic LATAM",
+        "short": "Smarties",
+        "year": 2026,
+        "metals": ["bronze"],
+        "source": "https://www.totalmedios.com/nota/65549/mma-smarties-hispanic-latam-2026-uber-y-don-by-havas-los-grandes-ganadores-de-los-premios-al-marketing"
+      },
+      {
+        "festival": "Premio +Digital",
+        "short": "+Digital",
+        "year": 2026,
+        "metals": ["silver", "bronze", "bronze", "bronze"],
+        "source": "https://www.totalmedios.com/nota/66102/interact-e-iab-argentina-anunciaron-los-ganadores-del-premio-digital"
       }
     ]
   },

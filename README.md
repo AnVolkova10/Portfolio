@@ -76,6 +76,10 @@ visual or end-to-end tests.
   what it leads to with its `kind` (`video`, `site`, `demo`, `caseStudy`,
   `press`, `post`, `repository`), and the page names it accordingly; a
   `label` gives it a name of its own. `references` keeps other sources.
+- `awards` lists what the campaign of a project won, one entry per festival
+  and year: its `metals` (`gold`, `silver`, `bronze`, one per prize) and the
+  `source` where the result can be read. The card draws a laurel for each
+  festival at the foot of its picture and the detail view says it in words.
 - Categories `professional`, `own` and `lab` appear on Code; `beyond-code` and
   `audiovisual` appear on Beyond code.
 - `src/data/sides.ts`, `skills.ts`, `about.ts`, `contact.ts` and `copy.ts`

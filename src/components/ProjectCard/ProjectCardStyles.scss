@@ -21,6 +21,9 @@
     background-color: #000;
     // Every cover takes the same shape, whatever the file measures.
     aspect-ratio: 519 / 380;
+    // What stands on the picture is sized by the picture, not by the window:
+    // the grid makes narrow cards on wide screens too.
+    container-type: inline-size;
 
     img {
       display: block;
@@ -47,6 +50,84 @@
     font-size: 0.66rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+  }
+
+  // The prizes of the campaign, at the foot of the picture: a laurel for
+  // each festival. Its colours are fixed: it always stands on its own shade.
+  &__awards {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 6px 16px;
+    padding: 34px 12px 10px;
+    background: linear-gradient(transparent, rgb(8 8 10 / 90%) 62%);
+    color: $night-text;
+  }
+
+  &__award {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__laurel {
+    width: 30px;
+    height: 30px;
+  }
+
+  &__award-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  &__award-name {
+    font-family: $mono;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__award-metals {
+    font-size: 0.72rem;
+    font-weight: 700;
+
+    @each $metal, $colour in $metals {
+      &--#{$metal} {
+        color: $colour;
+      }
+    }
+  }
+
+  // On a narrow picture everything is a size smaller, so two festivals
+  // still share a line and the shade covers less of it.
+  @container (max-width: 300px) {
+    &__awards {
+      gap: 4px 8px;
+      padding: 26px 10px 8px;
+    }
+
+    &__award {
+      gap: 4px;
+    }
+
+    &__laurel {
+      width: 24px;
+      height: 24px;
+    }
+
+    &__award-name {
+      font-size: 0.6rem;
+    }
+
+    &__award-metals {
+      font-size: 0.66rem;
+    }
   }
 
   &__meta {

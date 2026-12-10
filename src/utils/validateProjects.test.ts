@@ -92,6 +92,26 @@ describe('validateProjects', () => {
     );
   });
 
+  it('asks every award for its metals and for where it can be read', () => {
+    const award = {
+      festival: 'Cannes Lions',
+      year: 2026,
+      metals: ['bronze'],
+      source: 'https://example.com/winners',
+    };
+    const withAward = (changes: Record<string, unknown>) =>
+      validateProjects([project({ awards: [{ ...award, ...changes }] })]);
+
+    expect(withAward({})[0].awards).toEqual([award]);
+    expect(() => withAward({ metals: [] })).toThrow(/awards\[0\]\.metals/);
+    expect(() => withAward({ metals: ['platinum'] })).toThrow(
+      /awards\[0\]\.metals\[0\]/,
+    );
+    expect(() => withAward({ source: undefined })).toThrow(
+      /awards\[0\]\.source/,
+    );
+  });
+
   it('refuses two projects with the same id', () => {
     expect(() =>
       validateProjects([project(), project({ slug: 'another-slug' })]),

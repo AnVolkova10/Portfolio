@@ -87,6 +87,32 @@ describe('Projects', () => {
     }
   });
 
+  it('marks what a campaign won on its card and says it in its detail', async () => {
+    renderOnPage(<Projects />);
+
+    const card = (title: string) =>
+      codePanel().getByRole('button', { name: `See details of ${title}` });
+    const awarded = card('Conexión YPF: WebLens');
+
+    expect(awarded.querySelector('.project-card__awards')).toHaveTextContent(
+      'Smarties',
+    );
+    expect(
+      card('belo: Agent Arena').querySelector('.project-card__awards'),
+    ).toBeNull();
+
+    await userEvent.click(awarded);
+
+    const dialog = screen.getByRole('dialog', {
+      name: 'Conexión YPF: WebLens',
+    });
+
+    expect(within(dialog).getByText('Awards')).toBeInTheDocument();
+    expect(dialog).toHaveTextContent(
+      /Premio \+Digital 2026 · Silver and 3\sBronzes/,
+    );
+  });
+
   it('writes the section in Spanish too', () => {
     renderOnPage(<Projects />, 'es');
 

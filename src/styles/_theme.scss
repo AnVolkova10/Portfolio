@@ -4,6 +4,15 @@ $red: #d7374d;
 $red-on-night: #f0596d;
 $red-on-paper: #b0213a;
 $yellow: #f6e759;
+// The metals of a prize, bright enough to read on the night background.
+$gold: #e2bb55;
+$silver: #cfd3da;
+$bronze: #d08d5c;
+$metals: (
+  'gold': $gold,
+  'silver': $silver,
+  'bronze': $bronze,
+);
 $night: #0d0d0f;
 // The night one step up: what stands in front of the page, or apart from its
 // two sides (the detail view, the contact section, the footer).

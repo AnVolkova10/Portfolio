@@ -2,6 +2,7 @@ import './ProjectCardStyles.scss';
 import { projectsCopy } from '../../data/copy';
 import { useLanguage } from '../../i18n/useLanguage';
 import type { ProjectView } from '../../types/project';
+import { Laurel } from '../Laurel/Laurel';
 
 interface ProjectCardProps {
   project: ProjectView;
@@ -30,6 +31,31 @@ export const ProjectCard = ({ project, onOpen }: ProjectCardProps) => {
         {project.workInProgress && (
           <span className='project-card__badge'>
             {projectsCopy.wip[locale]}
+          </span>
+        )}
+        {/* The name of the button is its label, so this is for the eye: the
+            detail view says the prizes in words. */}
+        {project.awards.length > 0 && (
+          <span className='project-card__awards' aria-hidden='true'>
+            {project.awards.map((award) => (
+              <span className='project-card__award' key={award.festival}>
+                <Laurel
+                  className='project-card__laurel'
+                  metal={award.best}
+                  count={award.count > 1 ? award.count : undefined}
+                />
+                <span className='project-card__award-text'>
+                  <span className='project-card__award-name'>
+                    {award.short}
+                  </span>
+                  <span
+                    className={`project-card__award-metals project-card__award-metals--${award.best}`}
+                  >
+                    {award.metals.join(' · ')}
+                  </span>
+                </span>
+              </span>
+            ))}
           </span>
         )}
       </span>

@@ -286,6 +286,34 @@ html:has(.project-dialog[open]) {
     }
   }
 
+  // What the campaign won: a line for each festival, with its laurel.
+  &__awards {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+
+  &__laurel {
+    width: 24px;
+    height: 24px;
+  }
+
+  &__metals {
+    @each $metal, $colour in $metals {
+      &--#{$metal} {
+        color: $colour;
+      }
+    }
+  }
+
   // A squared block of text, as on a printed page. Words are not split:
   // the names of technologies would be cut in two.
   &__summary {

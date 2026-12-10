@@ -85,6 +85,35 @@ describe('the published projects', () => {
     expect(labels('open-syllabus')).toEqual(['Course Matcher', 'Analytics']);
   });
 
+  it('says what a campaign won at each festival, best metal first', () => {
+    const awards = (locale: 'es' | 'en') =>
+      getProjectsByCategory('professional', locale)
+        .find((card) => card.id === 'ypf-conexion-weblens')
+        ?.awards.map((award) => ({
+          ...award,
+          // The number does not part from its metal: compare the words.
+          metals: award.metals.map((metal) => metal.replaceAll('\u00a0', ' ')),
+        }));
+
+    expect(awards('es')).toEqual([
+      {
+        festival: 'MMA Smarties Hispanic LATAM 2026',
+        short: 'Smarties',
+        best: 'bronze',
+        count: 1,
+        metals: ['Bronce'],
+      },
+      {
+        festival: 'Premio +Digital 2026',
+        short: '+Digital',
+        best: 'silver',
+        count: 4,
+        metals: ['Plata', '3 Bronces'],
+      },
+    ]);
+    expect(awards('en')?.[1].metals).toEqual(['Silver', '3 Bronzes']);
+  });
+
   it('each lists a core that is part of its stack', () => {
     const stray = cards('es').filter((card) =>
       card.coreStack.some((item) => !card.stack.includes(item)),
