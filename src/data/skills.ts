@@ -1,5 +1,6 @@
 import type { LocalizedText } from '../types/project';
 import type { Side } from '../side/sideContext';
+import { t } from './localized';
 
 export interface SkillGroup {
   id: string;
@@ -7,7 +8,6 @@ export interface SkillGroup {
   items: { es: string[]; en: string[] };
 }
 
-const t = (es: string, en: string = es): LocalizedText => ({ es, en });
 const list = (es: string[], en: string[] = es) => ({ es, en });
 
 /**
@@ -147,7 +147,12 @@ export const skillGroups: Record<Side, SkillGroup[]> = {
       id: 'football',
       label: t('Fútbol', 'Football'),
       items: list(
-        ['Ala derecha', 'Volante central', 'Trabajo en equipo', 'Entrenamiento'],
+        [
+          'Ala derecha',
+          'Volante central',
+          'Trabajo en equipo',
+          'Entrenamiento',
+        ],
         ['Right winger', 'Holding midfielder', 'Teamwork', 'Training'],
       ),
     },
@@ -163,7 +168,12 @@ export const skillGroups: Record<Side, SkillGroup[]> = {
       id: 'board-games',
       label: t('Juegos de mesa', 'Board games'),
       items: list(
-        ['Explicar reglas', 'Estrategia', 'Anfitriona de partidas', 'Juego social'],
+        [
+          'Explicar reglas',
+          'Estrategia',
+          'Anfitriona de partidas',
+          'Juego social',
+        ],
         ['Teaching rules', 'Strategy', 'Game-night host', 'Social play'],
       ),
     },
@@ -171,7 +181,11 @@ export const skillGroups: Record<Side, SkillGroup[]> = {
       id: 'videogames',
       label: t('Videojuegos', 'Videogames'),
       items: list(
-        ['Moderación de comunidades', 'Organización de torneos', 'Redes sociales'],
+        [
+          'Moderación de comunidades',
+          'Organización de torneos',
+          'Redes sociales',
+        ],
         ['Community moderation', 'Tournament organising', 'Social media'],
       ),
     },
@@ -200,4 +214,12 @@ export const skillGroups: Record<Side, SkillGroup[]> = {
       ),
     },
   ],
+};
+
+export const skillsCopy = {
+  eyebrow: t('Habilidades', 'Skills'),
+  title: {
+    code: t('Con qué trabajo', 'What I work with'),
+    beyond: t('En qué ando', 'What I am into'),
+  } satisfies Record<Side, LocalizedText>,
 };

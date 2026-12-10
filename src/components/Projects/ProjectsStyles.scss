@@ -1,33 +1,6 @@
 @use '../../styles/theme' as *;
 
 .projects {
-  padding: 0 0 clamp(80px, 10vw, 140px);
-
-  .divider {
-    margin-bottom: clamp(64px, 8vw, 116px);
-  }
-
-  &__inner {
-    @include content-width;
-  }
-
-  &__eyebrow {
-    @include label;
-
-    color: var(--accent);
-  }
-
-  &__title {
-    margin-top: 14px;
-    font-family: var(--title-font);
-    font-size: clamp(2rem, 4.6vw, 3.8rem);
-    font-style: var(--title-style);
-    font-weight: var(--title-weight);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-
   &__filters {
     display: flex;
     flex-wrap: wrap;
@@ -35,14 +8,11 @@
     margin-top: 36px;
 
     button {
-      position: relative;
       display: flex;
       align-items: baseline;
       gap: 8px;
       padding: 9px 14px;
       border: 1px solid var(--rule);
-      overflow: hidden;
-      isolation: isolate;
       color: inherit;
       font-family: $mono;
       font-size: 0.8rem;
@@ -59,26 +29,7 @@
       // The curtain of the buttons, under the label: it crosses on hover and
       // stays drawn on the chosen group. The count has a size of its own, so
       // here the label is not drawn twice; it just changes colour.
-      &::before {
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background-color: var(--fg);
-        content: '';
-        clip-path: inset(0 100% 0 0);
-        transition: clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      &::after {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: -3px;
-        width: 3px;
-        background-color: $red;
-        content: '';
-        transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      }
+      @include curtain($label: false);
 
       &:hover,
       &:focus-visible,
@@ -86,13 +37,7 @@
         border-color: var(--fg);
         color: var(--bg);
 
-        &::before {
-          clip-path: inset(0);
-        }
-
-        &::after {
-          left: 100%;
-        }
+        @include curtain-drawn;
       }
 
       &:focus-visible {
@@ -113,7 +58,7 @@
     // Cards come in one after another when the filter changes or the list
     // opens. On the card, not the item: the item eases in with the scroll.
     .project-card {
-      animation: projects-card-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: projects-card-in 0.55s $ease-out both;
       animation-delay: calc(var(--order, 0) * 55ms);
     }
   }
@@ -137,14 +82,12 @@
     animation: none;
   }
 
-  .projects__filters button,
-  .projects__filters button::before,
-  .projects__filters button::after {
+  .projects__filters button {
     transition: none;
   }
 }
 
-@media (max-width: 1020px) {
+@media (max-width: $grid-narrows) {
   .projects__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -154,4 +97,9 @@
   .projects__grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+// Eased in as the page reaches them.
+.projects__grid > li {
+  @include reveal;
 }

@@ -18,25 +18,35 @@ describe('Projects', () => {
   it('shows the first projects and tells how many there are', () => {
     renderOnPage(<Projects />);
 
-    expect(codePanel().getAllByRole('button', { name: /^See details of/ })).toHaveLength(6);
     expect(
-      codePanel().getByRole('button', { name: `Show all ${professional.length}` }),
+      codePanel().getAllByRole('button', { name: /^See details of/ }),
+    ).toHaveLength(6);
+    expect(
+      codePanel().getByRole('button', {
+        name: `Show all ${professional.length}`,
+      }),
     ).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('opens the whole list and folds it again', async () => {
     renderOnPage(<Projects />);
 
-    await userEvent.click(codePanel().getByRole('button', { name: /^Show all/ }));
-    expect(codePanel().getAllByRole('button', { name: /^See details of/ })).toHaveLength(
-      professional.length,
+    await userEvent.click(
+      codePanel().getByRole('button', { name: /^Show all/ }),
     );
+    expect(
+      codePanel().getAllByRole('button', { name: /^See details of/ }),
+    ).toHaveLength(professional.length);
 
-    await userEvent.click(codePanel().getByRole('button', { name: 'Show fewer' }));
+    await userEvent.click(
+      codePanel().getByRole('button', { name: 'Show fewer' }),
+    );
     expect(
       await codePanel().findByRole('button', { name: /^Show all/ }),
     ).toBeInTheDocument();
-    expect(codePanel().getAllByRole('button', { name: /^See details of/ })).toHaveLength(6);
+    expect(
+      codePanel().getAllByRole('button', { name: /^See details of/ }),
+    ).toHaveLength(6);
   });
 
   it('changes group with its filter', async () => {
@@ -47,11 +57,13 @@ describe('Projects', () => {
     await userEvent.click(filter);
 
     expect(filter).toHaveAttribute('aria-pressed', 'true');
-    expect(codePanel().getAllByRole('button', { name: /^See details of/ })).toHaveLength(
-      Math.min(own.length, 6),
-    );
     expect(
-      codePanel().getByRole('button', { name: `See details of ${own[0].title}` }),
+      codePanel().getAllByRole('button', { name: /^See details of/ }),
+    ).toHaveLength(Math.min(own.length, 6));
+    expect(
+      codePanel().getByRole('button', {
+        name: `See details of ${own[0].title}`,
+      }),
     ).toBeInTheDocument();
   });
 
@@ -61,7 +73,9 @@ describe('Projects', () => {
     const first = professional[0];
 
     await userEvent.click(
-      codePanel().getByRole('button', { name: `See details of ${first.title}` }),
+      codePanel().getByRole('button', {
+        name: `See details of ${first.title}`,
+      }),
     );
 
     const dialog = screen.getByRole('dialog', { name: first.title });
@@ -77,7 +91,9 @@ describe('Projects', () => {
     renderOnPage(<Projects />, 'es');
 
     expect(
-      codePanel().getByRole('button', { name: `Ver los ${professional.length}` }),
+      codePanel().getByRole('button', {
+        name: `Ver los ${professional.length}`,
+      }),
     ).toBeInTheDocument();
   });
 });

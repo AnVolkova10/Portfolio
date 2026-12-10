@@ -112,7 +112,7 @@ strong {
   position: fixed;
   top: 8px;
   left: 8px;
-  z-index: 2000;
+  z-index: $z-skip-link;
   padding: 10px 16px;
   background-color: $red;
   color: #fff;
@@ -125,28 +125,7 @@ strong {
   }
 }
 
-// Sections ease in as they are scrolled into view, where the browser can tie
-// an animation to scrolling. Elsewhere, and with reduced motion, they just show.
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .section-eyebrow,
-    .section-title,
-    .projects__eyebrow,
-    .projects__title,
-    .projects__grid > li,
-    .skills__row,
-    .about__points > li,
-    .about__facts > div,
-    .about__bio,
-    .contact__title,
-    .contact__form {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-  }
-}
-
+// What eases in as it is scrolled into view: see `reveal` in the theme.
 @keyframes reveal {
   from {
     opacity: 0;

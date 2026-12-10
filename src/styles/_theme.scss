@@ -5,6 +5,9 @@ $red-on-night: #f0596d;
 $red-on-paper: #b0213a;
 $yellow: #f6e759;
 $night: #0d0d0f;
+// The night one step up: what stands in front of the page, or apart from its
+// two sides (the detail view, the contact section, the footer).
+$night-raised: #17171a;
 $night-text: #f4f1ec;
 $paper: #efe6d6;
 $ink: #1c1815;
@@ -16,26 +19,173 @@ $card: #e6dbc8;
 $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.11  0 0 0 0 0.094  0 0 0 0 0.082  0 0 0 0.5 -0.17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
 
 $sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
-$mono: 'JetBrains Mono Variable', 'Cascadia Code', Consolas, ui-monospace, monospace;
+$mono:
+  'JetBrains Mono Variable', 'Cascadia Code', Consolas, ui-monospace, monospace;
 $serif: 'Newsreader Variable', 'Palatino Linotype', Palatino, Georgia, serif;
 
+// The curve nearly everything moves on: quick off the mark, long to land.
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
 // How colours and small parts follow the page when it changes sides.
-$settle: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+$settle: 0.55s $ease-out;
 
 // How the line travels when it is let go: it gathers speed all the way to the
 // edge and bounces off it, a little, once. The time must match SETTLE_MS in
 // `side/SideProvider.tsx`. Browsers without `linear()` take the plain curve.
 $wipe-time: 0.7s;
 $wipe-plain: cubic-bezier(0.5, 0, 0.9, 0.6);
-$wipe-bounce: linear(0, 0.001 3.6%, 0.006 7.1%, 0.015 10.7%, 0.028 14.3%, 0.047 17.9%, 0.070 21.4%, 0.098 25.0%, 0.131 28.6%, 0.170 32.1%, 0.214 35.7%, 0.264 39.3%, 0.319 42.9%, 0.381 46.4%, 0.448 50.0%, 0.522 53.6%, 0.601 57.1%, 0.687 60.7%, 0.779 64.3%, 0.878 67.9%, 0.983 71.4%, 1.000 72.0%, 0.991 75.0%, 0.983 78.6%, 0.978 82.1%, 0.976 85.7%, 0.977 89.3%, 0.982 92.9%, 0.989 96.4%, 1);
+$wipe-bounce: linear(
+  0,
+  0.001 3.6%,
+  0.006 7.1%,
+  0.015 10.7%,
+  0.028 14.3%,
+  0.047 17.9%,
+  0.07 21.4%,
+  0.098 25%,
+  0.131 28.6%,
+  0.17 32.1%,
+  0.214 35.7%,
+  0.264 39.3%,
+  0.319 42.9%,
+  0.381 46.4%,
+  0.448 50%,
+  0.522 53.6%,
+  0.601 57.1%,
+  0.687 60.7%,
+  0.779 64.3%,
+  0.878 67.9%,
+  0.983 71.4%,
+  1 72%,
+  0.991 75%,
+  0.983 78.6%,
+  0.978 82.1%,
+  0.976 85.7%,
+  0.977 89.3%,
+  0.982 92.9%,
+  0.989 96.4%,
+  1
+);
 
 // Hover and focus changes on buttons and links: never a jump.
-$ease: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+$ease: 0.35s $ease-out;
 
 $nav-height: 72px;
 
 $phone: 599px;
 $tablet: 860px;
+// Where the links of the nav fold into its menu.
+$nav-folds: 980px;
+// Where the wide grids (projects, the points of About) lose a column.
+$grid-narrows: 1020px;
+
+// What stays over the page, from the lowest to the highest.
+$z-back-to-top: 700;
+$z-nav: 800;
+$z-handle: 900;
+$z-scroll-bar: 950;
+$z-skip-link: 2000;
+
+// The colours and the hand of each side. A side sets them once and every
+// component inside reads them; what follows the side from outside the page
+// (the detail view, the scrollbar, the back-to-top button) takes the same.
+@mixin night-palette {
+  --fg: #{$night-text};
+  --bg: #{$night};
+  --rule: rgb(255 255 255 / 14%);
+  // The red, adjusted so small text passes contrast on this background.
+  --accent: #{$red-on-night};
+  --title-font: #{$sans};
+  --title-style: normal;
+  --title-weight: 700;
+}
+
+@mixin paper-palette {
+  --fg: #{$ink};
+  --bg: #{$paper};
+  --rule: rgb(28 24 21 / 18%);
+  --accent: #{$red-on-paper};
+  --title-font: #{$serif};
+  --title-style: italic;
+  --title-weight: 400;
+}
+
+// The curtain: a fill crosses the element behind a red edge, like the line
+// crosses the page. With `$label`, the label is drawn again on the fill (from
+// `data-label`) and changes colour exactly where the curtain passes; without
+// it, the fill goes under what the element holds. Colours can be set with
+// `--curtain-fill`, `--curtain-text` and `--curtain-edge`.
+@mixin curtain($label: true) {
+  position: relative;
+  overflow: hidden;
+
+  @if not $label {
+    isolation: isolate;
+  }
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    background-color: var(--curtain-fill, var(--fg));
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.55s $ease-out;
+
+    @if $label {
+      display: grid;
+      place-items: center;
+      color: var(--curtain-text, var(--bg));
+      // The second form gives the copy an empty spoken name where supported.
+      content: attr(data-label);
+      content: attr(data-label) / '';
+    } @else {
+      z-index: -1;
+      content: '';
+    }
+  }
+
+  &::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -3px;
+    z-index: 1;
+    width: 3px;
+    background-color: var(--curtain-edge, #{$red});
+    content: '';
+    transition: left 0.55s $ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before,
+    &::after {
+      transition: none;
+    }
+  }
+}
+
+// The curtain, across: for the state in which it is drawn.
+@mixin curtain-drawn {
+  &::after {
+    clip-path: inset(0);
+  }
+
+  &::before {
+    left: 100%;
+  }
+}
+
+// Eases an element in as it is scrolled into view, where the browser can tie
+// an animation to scrolling. Elsewhere, and with reduced motion, it just
+// shows. The keyframes are in `_index.scss`.
+@mixin reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
 
 @mixin content-width {
   width: 100%;

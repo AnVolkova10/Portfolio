@@ -1,7 +1,7 @@
 @use '../../styles/theme' as *;
 
 // The detail view comes in slowly and leaves fast.
-$in: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+$in: 0.6s $ease-out;
 $out: 0.26s ease-in;
 
 // The page behind a detail view stays where it is.
@@ -10,13 +10,10 @@ html:has(.project-dialog[open]) {
 }
 
 .project-dialog {
-  --fg: #{$night-text};
-  --bg: #17171a;
-  --rule: rgb(255 255 255 / 14%);
-  --accent: #{$red-on-night};
-  --title-font: #{$sans};
-  --title-style: normal;
-  --title-weight: 700;
+  @include night-palette;
+
+  // In front of the page, not part of it: one step up from the night.
+  --bg: #{$night-raised};
 
   width: min(1040px, calc(100vw - 32px));
   max-width: none;
@@ -42,13 +39,7 @@ html:has(.project-dialog[open]) {
     display $out allow-discrete;
 
   &--beyond {
-    --fg: #{$ink};
-    --bg: #{$paper};
-    --rule: rgb(28 24 21 / 18%);
-    --accent: #{$red-on-paper};
-    --title-font: #{$serif};
-    --title-style: italic;
-    --title-weight: 400;
+    @include paper-palette;
   }
 
   &::backdrop {
@@ -93,7 +84,7 @@ html:has(.project-dialog[open]) {
 
   // Picture, story, tools and links follow the sheet in, one after another.
   &[open] &__sheet > :not(button) {
-    animation: project-dialog-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: project-dialog-rise 0.6s $ease-out both;
 
     &:nth-child(3) {
       animation-delay: 0.07s;
@@ -124,7 +115,7 @@ html:has(.project-dialog[open]) {
       clamp(24px, 4vw, 48px);
   }
 
-  button.project-dialog__close {
+  &__close {
     position: absolute;
     top: 0;
     right: 0;
@@ -150,7 +141,7 @@ html:has(.project-dialog[open]) {
       stroke: currentColor;
       stroke-width: 1.8;
       stroke-linecap: round;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.5s $ease-out;
     }
 
     &:hover,
@@ -172,7 +163,7 @@ html:has(.project-dialog[open]) {
   &__close-word {
     display: grid;
     grid-template-columns: 0fr;
-    transition: grid-template-columns 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: grid-template-columns 0.45s $ease-out;
 
     span {
       min-width: 0;
@@ -182,7 +173,7 @@ html:has(.project-dialog[open]) {
       transform: translateX(14px);
       transition:
         opacity 0.3s,
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.45s $ease-out;
 
       // Its room before the cross, inside the fold so it closes to nothing.
       &::after {
@@ -203,7 +194,7 @@ html:has(.project-dialog[open]) {
     }
   }
 
-  img.project-dialog__cover {
+  &__cover {
     grid-area: cover;
     display: block;
     width: 100%;

@@ -1,16 +1,14 @@
 @use '../../styles/theme' as *;
 
 .scroll-bar {
-  --fg: #{$night-text};
-  --bg: #{$night};
-  --accent: #{$red-on-night};
+  @include night-palette;
 
   position: fixed;
   top: 0;
   right: 0;
   bottom: 0;
   // Above the nav and the line: the bar is the edge of the window.
-  z-index: 950;
+  z-index: $z-scroll-bar;
   // Only where there is a mouse to use it; see the gutter in `_index.scss`.
   display: none;
   width: var(--bar-width);
@@ -23,9 +21,7 @@
   }
 
   &--beyond {
-    --fg: #{$ink};
-    --bg: #{$paper};
-    --accent: #{$red-on-paper};
+    @include paper-palette;
   }
 
   // The paper of Beyond code, over the flat colour.
@@ -65,10 +61,7 @@
     left: 50%;
     width: 2px;
     margin-left: -1px;
-    background: repeating-linear-gradient(
-      var(--fg) 0 4px,
-      transparent 4px 8px
-    );
+    background: repeating-linear-gradient(var(--fg) 0 4px, transparent 4px 8px);
     opacity: 0.28;
   }
 
@@ -137,14 +130,14 @@
     font-weight: 500;
     line-height: 1.2;
     text-shadow:
-      0 0 3px #17171a,
-      0 0 14px #17171a;
+      0 0 3px $night-raised,
+      0 0 14px $night-raised;
     white-space: nowrap;
     opacity: 0;
     transform: translateX(10px);
     transition:
       opacity 0.3s,
-      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform 0.5s $ease-out;
   }
 
   &--beyond[data-goal='true'] &__goal {

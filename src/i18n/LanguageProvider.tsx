@@ -1,12 +1,6 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { siteMeta } from '../data/site';
 import type { Locale } from '../types/project';
-import { messages } from './messages';
 import { LanguageContext, type LanguageContextValue } from './useLanguage';
 
 const STORAGE_KEY = 'portfolio-locale';
@@ -43,18 +37,12 @@ interface LanguageProviderProps {
 export const LanguageProvider = ({ children }: LanguageProviderProps) => {
   const [locale, setLocale] = useState<Locale>(getInitialLocale);
 
-  const toggleLocale = useCallback(() => {
-    setLocale((currentLocale) => (currentLocale === 'es' ? 'en' : 'es'));
-  }, []);
-
   useEffect(() => {
-    const activeMessages = messages[locale];
-
     document.documentElement.lang = locale;
-    document.title = activeMessages.meta.title;
+    document.title = siteMeta[locale].title;
     document
       .querySelector('meta[name="description"]')
-      ?.setAttribute('content', activeMessages.meta.description);
+      ?.setAttribute('content', siteMeta[locale].description);
 
     try {
       window.localStorage.setItem(STORAGE_KEY, locale);
@@ -64,13 +52,8 @@ export const LanguageProvider = ({ children }: LanguageProviderProps) => {
   }, [locale]);
 
   const value = useMemo<LanguageContextValue>(
-    () => ({
-      locale,
-      messages: messages[locale],
-      setLocale,
-      toggleLocale,
-    }),
-    [locale, toggleLocale],
+    () => ({ locale, setLocale }),
+    [locale],
   );
 
   return (

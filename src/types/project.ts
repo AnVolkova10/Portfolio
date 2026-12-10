@@ -3,11 +3,7 @@ export type Locale = 'es' | 'en';
 export type ProjectStatus = 'draft' | 'published' | 'archived';
 
 export type ProjectCategory =
-  | 'professional'
-  | 'own'
-  | 'lab'
-  | 'audiovisual'
-  | 'beyond-code';
+  'professional' | 'own' | 'lab' | 'audiovisual' | 'beyond-code';
 
 export interface LocalizedText {
   es: string;
@@ -57,6 +53,12 @@ export interface ProjectAiUsage {
   purpose: LocalizedText;
 }
 
+/**
+ * An entry of the catalogue, as written in `data/projects.json`. It records
+ * more than the page shows today: the long title, the slug, who the work was
+ * for and with, videos and references are kept for the page each project
+ * will have of its own.
+ */
 export interface Project {
   id: string;
   slug: string;
@@ -81,27 +83,39 @@ export interface Project {
   links?: ProjectLinks;
 }
 
-export interface ProjectCardViewModel {
+/** A cover as the page draws it: where it is, what it shows, how big it is. */
+export interface ProjectCover {
+  url: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+/**
+ * A project as the page shows it, in one language: what the card and the
+ * detail view read. Built from a `Project` in `data/projects.ts`.
+ */
+export interface ProjectView {
   id: string;
+  category: ProjectCategory;
+  /** The side of the page the project belongs to. */
+  side: 'code' | 'beyond';
   title: string;
   description: string;
-  workInProgress?: boolean;
-  aiUsage?: string;
-  imgUrl: string;
-  imgAlt?: string;
-  imgWidth?: number;
-  imgHeight?: number;
-  liveUrl?: string;
-  demoUrl?: string;
-  caseStudyUrl?: string;
-  link?: string;
-  date?: string;
+  /** Month and year, as `MM/YYYY`. */
+  date: string;
   summary: string;
   role: string;
   client?: string;
+  workInProgress: boolean;
+  /** The AI tool and model the project was built with, when it was. */
+  aiUsage?: string;
+  cover: ProjectCover;
+  links: Pick<ProjectLinks, 'live' | 'demo' | 'caseStudy' | 'repository'>;
   /** The whole stack, without versions. */
-  stackList: string[];
-  /** The part of the stack the project stands on; every name is in `stackList`. */
+  stack: string[];
+  /** The part of the stack the project stands on; every name is in `stack`. */
   coreStack: string[];
-  category: ProjectCategory;
+  /** What the card lists under the title. Empty when the card lists nothing. */
+  cardStack: string[];
 }

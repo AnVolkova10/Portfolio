@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { navCopy } from '../../data/copy';
 import { useScrollFrame } from '../../hooks/useScrollFrame';
 import { useLanguage } from '../../i18n/useLanguage';
+import { useSide } from '../../side/sideContext';
 
 /** The button appears once this share of a window has been scrolled. */
 const SHOW_AFTER = 0.6;
@@ -13,6 +14,7 @@ const SHOW_AFTER = 0.6;
  */
 export const BackToTop = () => {
   const { locale } = useLanguage();
+  const { side } = useSide();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [shown, setShown] = useState(false);
 
@@ -31,7 +33,7 @@ export const BackToTop = () => {
 
   return (
     <button
-      className={shown ? 'back-to-top is-shown' : 'back-to-top'}
+      className={`back-to-top back-to-top--${side}${shown ? ' is-shown' : ''}`}
       type='button'
       ref={buttonRef}
       aria-label={navCopy.backToTop[locale]}

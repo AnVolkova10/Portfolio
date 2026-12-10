@@ -3,15 +3,17 @@ import { useScrollFrame } from '../../hooks/useScrollFrame';
 import { SWAY_MS, useSide } from '../../side/sideContext';
 import { pageWidth } from '../../utils/pageWidth';
 import { prefersReducedMotion } from '../../utils/prefersReducedMotion';
+import { rootPixels } from '../../utils/rootToken';
 
 /** How often the line sways, and how long its words stay. */
 const CALL_EVERY = 9500;
 const CALL_FIRST = 1400;
 const CALL_HOLD = 3800;
-/** Up to this width the words sit next to the picture, at the top of the page. */
-const SMALL_WIDTH = 860;
-/** There they are clear of the text only until the page moves this much. */
-const SMALL_TOP = 40;
+/**
+ * On a narrow page the words sit next to the picture, at the top. There they
+ * are clear of the text only until the page moves this much.
+ */
+const NARROW_TOP = 40;
 
 /**
  * The invitation to cross to the other side. While it is `wanted` and the
@@ -29,8 +31,8 @@ export const useInvitation = (wanted: boolean): boolean => {
   useScrollFrame(() => {
     setAtTop(
       window.scrollY <
-        (window.innerWidth <= SMALL_WIDTH
-          ? SMALL_TOP
+        (window.innerWidth <= rootPixels('--tablet')
+          ? NARROW_TOP
           : window.innerHeight * 0.5),
     );
   });

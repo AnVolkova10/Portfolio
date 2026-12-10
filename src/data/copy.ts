@@ -1,7 +1,18 @@
 import type { LocalizedText, ProjectCategory } from '../types/project';
 import type { Side } from '../side/sideContext';
+import { t } from './localized';
 
-const t = (es: string, en: string): LocalizedText => ({ es, en });
+/** What belongs to the page as a whole and to no section. */
+export const pageCopy = {
+  skip: t('Saltar al contenido', 'Skip to content'),
+  rights: t('Todos los derechos reservados.', 'All rights reserved.'),
+  madeWith: t(
+    'Hecho con React, TypeScript y Sass.',
+    'Made with React, TypeScript and Sass.',
+  ),
+  /** What the scrollbar of Beyond code says when its ball is in. */
+  goal: t('¡gol!', 'goal!'),
+};
 
 export const navCopy = {
   home: t('Ir al inicio', 'Go to the top'),
@@ -21,7 +32,10 @@ export const projectsCopy = {
   eyebrow: t('Proyectos', 'Projects'),
   title: {
     code: t('Lo que construí', 'What I have built'),
-    beyond: t('Lo que hago cuando no programo', 'What I do when I am not coding'),
+    beyond: t(
+      'Lo que hago cuando no programo',
+      'What I do when I am not coding',
+    ),
   } satisfies Record<Side, LocalizedText>,
   filters: t('Filtrar proyectos', 'Filter projects'),
   categories: {

@@ -44,7 +44,8 @@ const page = () =>
       <Probe />
     </SideProvider>,
   );
-const split = () => document.documentElement.style.getPropertyValue('--split-x');
+const split = () =>
+  document.documentElement.style.getPropertyValue('--split-x');
 
 describe('SideProvider', () => {
   it('opens on Code', () => {

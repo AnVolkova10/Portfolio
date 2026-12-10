@@ -96,7 +96,7 @@
     gap: 14px 26px;
   }
 
-  .hero__switch {
+  &__switch {
     padding: 6px 0;
     // A quiet underline, and a red one that draws itself over it from the
     // left, like the links of the nav. The letters never move.
@@ -109,11 +109,11 @@
     letter-spacing: 0.06em;
     transition:
       color 0.4s,
-      background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      background-size 0.45s $ease-out;
   }
 
-  button.hero__switch:hover,
-  button.hero__switch:focus-visible {
+  &__switch:hover,
+  &__switch:focus-visible {
     background-size:
       100% 1.5px,
       100% 1.5px;
@@ -141,7 +141,7 @@
     height: 0;
   }
 
-  img.hero__cat {
+  &__cat {
     width: min(100%, 340px);
     animation: hero-float 5s ease-in-out infinite;
   }
@@ -194,7 +194,7 @@
       height: 150px;
     }
 
-    img.hero__cat {
+    &__cat {
       width: auto;
       height: 140px;
     }
@@ -210,7 +210,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  img.hero__cat {
+  .hero__cat {
     animation: none;
   }
 }

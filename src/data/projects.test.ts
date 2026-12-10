@@ -46,7 +46,7 @@ describe('the published projects', () => {
 
   it('each lists a core that is part of its stack', () => {
     const stray = cards('es').filter((card) =>
-      card.coreStack.some((item) => !card.stackList.includes(item)),
+      card.coreStack.some((item) => !card.stack.includes(item)),
     );
 
     expect(stray.map((card) => card.id)).toEqual([]);
@@ -54,10 +54,24 @@ describe('the published projects', () => {
 
   it('none shows the version of a technology', () => {
     const versioned = cards('en')
-      .flatMap((card) => card.stackList)
+      .flatMap((card) => card.stack)
       .filter((item) => /^(React|TypeScript|Vite|Next\.js) \d/.test(item));
 
     expect(versioned).toEqual([]);
+  });
+
+  it('each word of a stack that is not a technology has its English', () => {
+    const spanish = (locale: 'es' | 'en') =>
+      cards(locale)
+        .filter((card) => card.side === 'beyond')
+        .flatMap((card) => card.stack.map((item) => `${card.id}: ${item}`));
+    // Names (a game, a football format) read the same in both languages.
+    const names = /VALORANT|Dungeons & Dragons/;
+    const untranslated = spanish('en').filter(
+      (item, index) => item === spanish('es')[index] && !names.test(item),
+    );
+
+    expect(untranslated).toEqual([]);
   });
 
   it('the featured ones come first in their category', () => {
@@ -66,7 +80,9 @@ describe('the published projects', () => {
         .filter((project) => project.category === category)
         .map((project) => project.featured);
 
-      expect(featured).toEqual([...featured].sort((a, b) => Number(b) - Number(a)));
+      expect(featured).toEqual(
+        [...featured].sort((a, b) => Number(b) - Number(a)),
+      );
     }
   });
 });

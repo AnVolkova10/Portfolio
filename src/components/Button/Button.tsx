@@ -28,8 +28,8 @@ export type ButtonProps = LinkProps | ActionProps;
  * Its hover is a curtain that crosses it the way the line crosses the page.
  * Links that leave the site are told apart: a frame draws itself around them.
  * Colours come from the custom properties of where the button stands
- * (`--fg`, `--bg`), and can be set for one place with `--button-fill`,
- * `--button-text` and `--button-edge`.
+ * (`--fg`, `--bg`), and can be set for one place with `--curtain-fill`,
+ * `--curtain-text` and `--curtain-edge`.
  */
 export const Button = ({
   children,
@@ -67,7 +67,7 @@ export const Button = ({
 
   return (
     <a {...anchor} className={classes} target='_blank' rel='noreferrer'>
-      {children} ↗
+      {children} <span aria-hidden='true'>↗</span>
       <svg className='button__frame' aria-hidden='true'>
         <rect pathLength='1' />
       </svg>

@@ -9,7 +9,9 @@ const END_ROOM = 150;
  * begins. This tells the handle how far that section has come into the
  * window (`--cut`), and when there is no room left for the line at all.
  */
-export const useContactCut = (handleRef: RefObject<HTMLElement | null>): void => {
+export const useContactCut = (
+  handleRef: RefObject<HTMLElement | null>,
+): void => {
   useScrollFrame(() => {
     const handle = handleRef.current;
     const contact = document.getElementById('connect');

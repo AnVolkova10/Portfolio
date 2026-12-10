@@ -1,16 +1,6 @@
 @use '../../styles/theme' as *;
 
 .about {
-  padding: 0 0 clamp(80px, 10vw, 140px);
-
-  .divider {
-    margin-bottom: clamp(64px, 8vw, 116px);
-  }
-
-  &__inner {
-    @include content-width;
-  }
-
   &__points {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -139,7 +129,7 @@
   }
 }
 
-@media (max-width: 1020px) {
+@media (max-width: $grid-narrows) {
   .about__points,
   .about__facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -168,4 +158,11 @@
       flex-wrap: wrap;
     }
   }
+}
+
+// Eased in as the page reaches them.
+.about__points > li,
+.about__facts > div,
+.about__bio {
+  @include reveal;
 }

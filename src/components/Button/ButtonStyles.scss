@@ -1,7 +1,5 @@
 @use '../../styles/theme' as *;
 
-$cross: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-
 .button {
   position: relative;
   display: inline-block;
@@ -30,46 +28,12 @@ $cross: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     outline-offset: 4px;
   }
 
-  // The curtain: a fill crosses the button behind a red edge, like the line
-  // crosses the page, and the label changes colour exactly where it passes.
-  // For that the label is drawn again on the fill, from `data-label`.
   &--curtain {
-    overflow: hidden;
+    @include curtain;
 
-    &::after {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      background-color: var(--button-fill, var(--fg));
-      color: var(--button-text, var(--bg));
-      // The second form gives the copy an empty spoken name where supported.
-      content: attr(data-label);
-      content: attr(data-label) / '';
-      clip-path: inset(0 100% 0 0);
-      transition: clip-path $cross;
-    }
-
-    &::before {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: -3px;
-      z-index: 1;
-      width: 3px;
-      background-color: var(--button-edge, #{$red});
-      content: '';
-      transition: left $cross;
-    }
-
-    &:hover:not(:disabled)::after,
-    &:focus-visible::after {
-      clip-path: inset(0);
-    }
-
-    &:hover:not(:disabled)::before,
-    &:focus-visible::before {
-      left: 100%;
+    &:hover:not(:disabled),
+    &:focus-visible {
+      @include curtain-drawn;
     }
   }
 
@@ -103,7 +67,7 @@ $cross: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       stroke-width: 2.5;
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
-      transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: stroke-dashoffset 0.75s $ease-out;
     }
   }
 
@@ -115,8 +79,6 @@ $cross: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 
 @media (prefers-reduced-motion: reduce) {
   .button,
-  .button::before,
-  .button::after,
   .button__frame rect {
     transition: none;
   }

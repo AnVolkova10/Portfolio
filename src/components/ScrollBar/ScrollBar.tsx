@@ -1,14 +1,12 @@
 import './ScrollBarStyles.scss';
 import { useLayoutEffect, useRef } from 'react';
 import type { PointerEvent } from 'react';
+import { pageCopy } from '../../data/copy';
 import { useScrollFrame } from '../../hooks/useScrollFrame';
 import { useLanguage } from '../../i18n/useLanguage';
 import { useSide } from '../../side/sideContext';
-import type { Locale } from '../../types/project';
 import { prefersReducedMotion } from '../../utils/prefersReducedMotion';
 
-/** What is said when the ball reaches the goal. */
-const SHOUT: Record<Locale, string> = { es: '¡gol!', en: 'goal!' };
 /** The thumb has arrived once this share of the page has been scrolled. */
 const GOAL_AT = 0.985;
 /** Radius of the ball, in pixels: it turns one radian for each of them. */
@@ -76,8 +74,7 @@ export const ScrollBar = () => {
   const scrollPerPixel = () => {
     const track = trackRef.current;
     const thumb = thumbRef.current;
-    const travel =
-      track && thumb ? track.clientHeight - thumb.offsetHeight : 0;
+    const travel = track && thumb ? track.clientHeight - thumb.offsetHeight : 0;
     const distance = document.documentElement.scrollHeight - window.innerHeight;
 
     return travel > 0 && distance > 0 ? distance / travel : 0;
@@ -104,7 +101,8 @@ export const ScrollBar = () => {
     if (grab) {
       // At once: the thumb stays under the pointer.
       window.scrollTo({
-        top: grab.startScroll + (event.clientY - grab.startY) * scrollPerPixel(),
+        top:
+          grab.startScroll + (event.clientY - grab.startY) * scrollPerPixel(),
         behavior: 'instant',
       });
     }
@@ -155,7 +153,7 @@ export const ScrollBar = () => {
           />
           <path d='M3 4v23h26V4' />
         </svg>
-        <span className='scroll-bar__shout'>{SHOUT[locale]}</span>
+        <span className='scroll-bar__shout'>{pageCopy.goal[locale]}</span>
       </div>
       <div
         className='scroll-bar__track'

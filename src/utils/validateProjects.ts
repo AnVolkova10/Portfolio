@@ -33,7 +33,7 @@ const requireRecord = (
   path: string,
 ): Record<string, unknown> => {
   if (!isRecord(value)) {
-    return validationError(path, 'debe ser un objeto.');
+    return validationError(path, 'must be an object.');
   }
 
   return value;
@@ -41,18 +41,21 @@ const requireRecord = (
 
 const requireString = (value: unknown, path: string): string => {
   if (typeof value !== 'string' || value.trim() === '') {
-    return validationError(path, 'debe ser un texto no vacío.');
+    return validationError(path, 'must be a non-empty text.');
   }
 
   return value;
 };
 
-const requireOptionalString = (value: unknown, path: string): string | undefined =>
+const requireOptionalString = (
+  value: unknown,
+  path: string,
+): string | undefined =>
   value === undefined ? undefined : requireString(value, path);
 
 const requireBoolean = (value: unknown, path: string): boolean => {
   if (typeof value !== 'boolean') {
-    return validationError(path, 'debe ser booleano.');
+    return validationError(path, 'must be a boolean.');
   }
 
   return value;
@@ -60,7 +63,7 @@ const requireBoolean = (value: unknown, path: string): boolean => {
 
 const requirePositiveInteger = (value: unknown, path: string): number => {
   if (typeof value !== 'number' || !Number.isInteger(value) || value <= 0) {
-    return validationError(path, 'debe ser un número entero positivo.');
+    return validationError(path, 'must be a positive whole number.');
   }
 
   return value;
@@ -68,7 +71,7 @@ const requirePositiveInteger = (value: unknown, path: string): number => {
 
 const requireNonNegativeInteger = (value: unknown, path: string): number => {
   if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
-    return validationError(path, 'debe ser un número entero mayor o igual a cero.');
+    return validationError(path, 'must be a whole number, zero or more.');
   }
 
   return value;
@@ -76,7 +79,7 @@ const requireNonNegativeInteger = (value: unknown, path: string): number => {
 
 const requireStringArray = (value: unknown, path: string): string[] => {
   if (!Array.isArray(value) || value.length === 0) {
-    return validationError(path, 'debe ser una lista con al menos un elemento.');
+    return validationError(path, 'must be a list with at least one item.');
   }
 
   return value.map((item, index) => requireString(item, `${path}[${index}]`));
@@ -108,16 +111,19 @@ const requireUrl = (value: unknown, path: string): string => {
     const parsedUrl = new URL(url);
 
     if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
-      return validationError(path, 'debe usar el protocolo http o https.');
+      return validationError(path, 'must use http or https.');
     }
   } catch {
-    return validationError(path, 'debe ser una URL válida.');
+    return validationError(path, 'must be a valid URL.');
   }
 
   return url;
 };
 
-const requireOptionalUrl = (value: unknown, path: string): string | undefined =>
+const requireOptionalUrl = (
+  value: unknown,
+  path: string,
+): string | undefined =>
   value === undefined ? undefined : requireUrl(value, path);
 
 const requireImage = (value: unknown, path: string): ProjectImage => {
@@ -142,15 +148,17 @@ const requireVideo = (value: unknown, path: string): ProjectVideo => {
 
 const requireMedia = (value: unknown, path: string): ProjectMedia => {
   const media = requireRecord(value, path);
-  const image = media.image === undefined
-    ? undefined
-    : requireImage(media.image, `${path}.image`);
-  const video = media.video === undefined
-    ? undefined
-    : requireVideo(media.video, `${path}.video`);
+  const image =
+    media.image === undefined
+      ? undefined
+      : requireImage(media.image, `${path}.image`);
+  const video =
+    media.video === undefined
+      ? undefined
+      : requireVideo(media.video, `${path}.video`);
 
   if (!image && !video) {
-    return validationError(path, 'debe incluir una imagen o un video.');
+    return validationError(path, 'must have an image or a video.');
   }
 
   return { image, video };
@@ -167,13 +175,14 @@ const requireReference = (value: unknown, path: string): ProjectReference => {
 
 const requireLinks = (value: unknown, path: string): ProjectLinks => {
   const links = requireRecord(value, path);
-  const references = links.references === undefined
-    ? undefined
-    : Array.isArray(links.references)
-      ? links.references.map((reference, index) =>
-          requireReference(reference, `${path}.references[${index}]`),
-        )
-      : validationError(`${path}.references`, 'debe ser una lista.');
+  const references =
+    links.references === undefined
+      ? undefined
+      : Array.isArray(links.references)
+        ? links.references.map((reference, index) =>
+            requireReference(reference, `${path}.references[${index}]`),
+          )
+        : validationError(`${path}.references`, 'must be a list.');
 
   return {
     live: requireOptionalUrl(links.live, `${path}.live`),
@@ -193,50 +202,50 @@ const requireProject = (value: unknown, path: string): Project => {
   if (!projectStatuses.includes(status as ProjectStatus)) {
     return validationError(
       `${path}.status`,
-      `debe ser uno de: ${projectStatuses.join(', ')}.`,
+      `must be one of: ${projectStatuses.join(', ')}.`,
     );
   }
 
   if (!projectCategories.includes(category as ProjectCategory)) {
     return validationError(
       `${path}.category`,
-      `debe ser una de: ${projectCategories.join(', ')}.`,
+      `must be one of: ${projectCategories.join(', ')}.`,
     );
   }
 
   const date = requireString(project.date, `${path}.date`);
 
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(date)) {
-    return validationError(`${path}.date`, 'debe usar el formato YYYY-MM.');
+    return validationError(`${path}.date`, 'must be written as YYYY-MM.');
   }
 
   const card = requireRecord(project.card, `${path}.card`);
   const media = requireMedia(project.media, `${path}.media`);
-  const links = project.links === undefined
-    ? undefined
-    : requireLinks(project.links, `${path}.links`);
-  const aiUsage = project.aiUsage === undefined
-    ? undefined
-    : requireAiUsage(project.aiUsage, `${path}.aiUsage`);
-  const aiAssisted = requireBoolean(
-    project.aiAssisted,
-    `${path}.aiAssisted`,
-  );
-  const workInProgress = project.workInProgress === undefined
-    ? false
-    : requireBoolean(project.workInProgress, `${path}.workInProgress`);
+  const links =
+    project.links === undefined
+      ? undefined
+      : requireLinks(project.links, `${path}.links`);
+  const aiUsage =
+    project.aiUsage === undefined
+      ? undefined
+      : requireAiUsage(project.aiUsage, `${path}.aiUsage`);
+  const aiAssisted = requireBoolean(project.aiAssisted, `${path}.aiAssisted`);
+  const workInProgress =
+    project.workInProgress === undefined
+      ? false
+      : requireBoolean(project.workInProgress, `${path}.workInProgress`);
 
   if (status === 'published' && !media.image) {
     return validationError(
       `${path}.media.image`,
-      'es obligatoria para un proyecto publicado en la grilla actual.',
+      'is required for a published project: the grid shows a cover.',
     );
   }
 
   if (aiAssisted && !aiUsage) {
     return validationError(
       `${path}.aiUsage`,
-      'es obligatorio cuando aiAssisted es true.',
+      'is required when aiAssisted is true.',
     );
   }
 
@@ -250,7 +259,7 @@ const requireProject = (value: unknown, path: string): Project => {
   if (stray) {
     return validationError(
       `${path}.card.stack`,
-      `incluye "${stray}", que no está en stack.`,
+      `lists "${stray}", which is not in stack.`,
     );
   }
 
@@ -295,7 +304,7 @@ const requireUniqueValue = (
   seenValues: Set<string>,
 ): void => {
   if (seenValues.has(value)) {
-    validationError(path, `el valor "${value}" está repetido.`);
+    validationError(path, `the value "${value}" is used twice.`);
   }
 
   seenValues.add(value);
@@ -303,7 +312,7 @@ const requireUniqueValue = (
 
 export const validateProjects = (value: unknown): Project[] => {
   if (!Array.isArray(value)) {
-    return validationError('root', 'debe ser una lista de proyectos.');
+    return validationError('root', 'must be a list of projects.');
   }
 
   const projects = value.map((project, index) =>

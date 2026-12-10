@@ -1,15 +1,12 @@
 import './ProjectCardStyles.scss';
 import { projectsCopy } from '../../data/copy';
 import { useLanguage } from '../../i18n/useLanguage';
-import type { ProjectCardViewModel } from '../../types/project';
+import type { ProjectView } from '../../types/project';
 
 interface ProjectCardProps {
-  project: ProjectCardViewModel;
-  onOpen: (project: ProjectCardViewModel) => void;
+  project: ProjectView;
+  onOpen: (project: ProjectView) => void;
 }
-
-/** How many of the core stack items fit under the title before the card gets noisy. */
-const STACK_PREVIEW = 3;
 
 export const ProjectCard = ({ project, onOpen }: ProjectCardProps) => {
   const { locale } = useLanguage();
@@ -23,10 +20,10 @@ export const ProjectCard = ({ project, onOpen }: ProjectCardProps) => {
     >
       <span className='project-card__cover'>
         <img
-          src={project.imgUrl}
-          alt={project.imgAlt ?? ''}
-          width={project.imgWidth}
-          height={project.imgHeight}
+          src={project.cover.url}
+          alt={project.cover.alt}
+          width={project.cover.width}
+          height={project.cover.height}
           loading='lazy'
           decoding='async'
         />
@@ -44,9 +41,9 @@ export const ProjectCard = ({ project, onOpen }: ProjectCardProps) => {
         <span>{project.title}</span>
       </span>
       <span className='project-card__description'>{project.description}</span>
-      {project.category !== 'audiovisual' && (
+      {project.cardStack.length > 0 && (
         <span className='project-card__stack'>
-          {project.coreStack.slice(0, STACK_PREVIEW).join(' · ')}
+          {project.cardStack.join(' · ')}
         </span>
       )}
     </button>

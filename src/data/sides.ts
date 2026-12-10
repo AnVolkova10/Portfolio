@@ -1,5 +1,6 @@
 import type { Locale, LocalizedText } from '../types/project';
 import type { Side } from '../side/sideContext';
+import { t } from './localized';
 import { projects } from './projects';
 
 export interface SideCopy {
@@ -16,23 +17,21 @@ export interface SideCopy {
   switchCta: LocalizedText;
 }
 
-const same = (text: string): LocalizedText => ({ es: text, en: text });
-
 export const sideCopy: Record<Side, SideCopy> = {
   code: {
     persona: 'Volkova',
     name: { es: 'Código', en: 'Code' },
     shortName: { es: 'Código', en: 'Code' },
-    title: same('Creative Developer'),
+    title: t('Creative Developer'),
     lead: {
       es: 'Construyo activaciones de marca, experiencias en tiempo real e instalaciones interactivas, del diseño al evento en vivo.',
       en: 'I build brand activations, real-time experiences and interactive installations, from the design to the live event.',
     },
     tags: [
-      same('React'),
-      same('TypeScript'),
-      same('Node.js'),
-      same('Three.js'),
+      t('React'),
+      t('TypeScript'),
+      t('Node.js'),
+      t('Three.js'),
       { es: 'Tiempo real', en: 'Real time' },
     ],
     primaryCta: { es: 'Ver proyectos', en: 'See projects' },
@@ -53,7 +52,7 @@ export const sideCopy: Record<Side, SideCopy> = {
     tags: [
       { es: 'Fútbol', en: 'Football' },
       { es: 'Juegos de mesa', en: 'Board games' },
-      same('D&D'),
+      t('D&D'),
       { es: 'Videojuegos', en: 'Videogames' },
       { es: 'Cine', en: 'Film' },
     ],
@@ -95,7 +94,7 @@ export const beyondStills = [
   const image = projects.find((project) => project.id === id)?.media.image;
 
   if (!image) {
-    throw new Error(`[sides] No hay portada para "${id}".`);
+    throw new Error(`[sides] No cover for "${id}".`);
   }
 
   return image.file;

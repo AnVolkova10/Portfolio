@@ -1,0 +1,35 @@
+@use '../../styles/theme' as *;
+
+.section {
+  padding-bottom: clamp(80px, 10vw, 140px);
+
+  .divider {
+    margin-bottom: clamp(64px, 8vw, 116px);
+  }
+
+  &__inner {
+    @include content-width;
+  }
+
+  &__eyebrow,
+  &__title {
+    @include reveal;
+  }
+
+  &__eyebrow {
+    @include label;
+
+    color: var(--accent);
+  }
+
+  &__title {
+    margin-top: 14px;
+    font-family: var(--title-font);
+    font-size: clamp(2rem, 4.6vw, 3.8rem);
+    font-style: var(--title-style);
+    font-weight: var(--title-weight);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+}

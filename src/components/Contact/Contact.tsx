@@ -1,37 +1,42 @@
 import './ContactStyles.scss';
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import emailjs from 'emailjs-com';
-import { contactCopy } from '../../data/about';
+import { contactCopy } from '../../data/contact';
 import { email, socialLinks } from '../../data/site';
 import { useLanguage } from '../../i18n/useLanguage';
 import { Button } from '../Button/Button';
 
-type SubmissionState = 'idle' | 'sending' | 'sent';
-type ContactStatus = 'success' | 'error' | null;
+/** Where a submission is. `sent` goes back to `idle` after a moment. */
+type Submission = 'idle' | 'sending' | 'sent' | 'failed';
+
+/** How long the button keeps saying that the message was sent. */
+const SENT_FOR = 3000;
 
 /**
  * One contact section for both sides: the form exists once, so it is the same
- * whichever side is showing. `data-pair` only marks it as a place the reader
- * can be when the side changes.
+ * whichever side is showing. `data-section` only marks it as a place the
+ * reader can be when the side changes.
  */
 export const Contact = () => {
-  const { locale, messages } = useLanguage();
-  const [submissionState, setSubmissionState] =
-    useState<SubmissionState>('idle');
-  const [status, setStatus] = useState<ContactStatus>(null);
+  const { locale } = useLanguage();
+  const [submission, setSubmission] = useState<Submission>('idle');
   const form = useRef<HTMLFormElement>(null);
-  const buttonText =
-    submissionState === 'sending'
-      ? messages.contact.sending
-      : submissionState === 'sent'
-        ? messages.contact.sent
-        : messages.contact.send;
+
+  useEffect(() => {
+    if (submission !== 'sent') {
+      return;
+    }
+
+    const timer = window.setTimeout(() => setSubmission('idle'), SENT_FOR);
+
+    return () => window.clearTimeout(timer);
+  }, [submission]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmissionState('sending');
-    setStatus(null);
 
+    // The second set of names is the one the first version of the site was
+    // deployed with: it stays until the deployment is renamed.
     const serviceId =
       import.meta.env.VITE_EMAILJS_SERVICE_ID ??
       import.meta.env.REACT_APP_EMAILJS_SERVICE_ID;
@@ -43,28 +48,31 @@ export const Contact = () => {
       import.meta.env.REACT_APP_EMAILJS_PUBLIC_KEY;
 
     if (!form.current || !serviceId || !templateId || !publicKey) {
-      setSubmissionState('idle');
-      setStatus('error');
+      setSubmission('failed');
 
       return;
     }
 
+    setSubmission('sending');
     emailjs
       .sendForm(serviceId, templateId, form.current, publicKey)
       .then(() => {
-        setSubmissionState('sent');
-        setTimeout(() => setSubmissionState('idle'), 3000);
-        setStatus('success');
+        setSubmission('sent');
         form.current?.reset();
       })
-      .catch(() => {
-        setSubmissionState('idle');
-        setStatus('error');
-      });
+      .catch(() => setSubmission('failed'));
   };
 
+  const fields = contactCopy.fields;
+  const outcome =
+    submission === 'sent'
+      ? contactCopy.success[locale]
+      : submission === 'failed'
+        ? contactCopy.error[locale]
+        : '';
+
   return (
-    <section className='contact' id='connect' data-pair>
+    <section className='contact' id='connect' data-section>
       <div className='contact__inner'>
         <div className='contact__intro'>
           <p className='contact__eyebrow'>{contactCopy.eyebrow[locale]}</p>
@@ -78,7 +86,7 @@ export const Contact = () => {
             {socialLinks.map((link) => (
               <li key={link.href}>
                 <a href={link.href} target='_blank' rel='noreferrer'>
-                  {link.label} ↗
+                  {link.label} <span aria-hidden='true'>↗</span>
                 </a>
               </li>
             ))}
@@ -86,38 +94,43 @@ export const Contact = () => {
         </div>
         <form className='contact__form' ref={form} onSubmit={handleSubmit}>
           <label>
-            <span>{messages.contact.firstName}</span>
-            <input type='text' name='firstName' autoComplete='given-name' required />
+            <span>{fields.firstName[locale]}</span>
+            <input
+              type='text'
+              name='firstName'
+              autoComplete='given-name'
+              required
+            />
           </label>
           <label>
-            <span>{messages.contact.lastName}</span>
+            <span>{fields.lastName[locale]}</span>
             <input type='text' name='lastName' autoComplete='family-name' />
           </label>
           <label>
-            <span>{messages.contact.email}</span>
+            <span>{fields.email[locale]}</span>
             <input type='email' name='email' autoComplete='email' required />
           </label>
           <label>
             <span>
-              {messages.contact.phone}{' '}
+              {fields.phone[locale]}{' '}
               <small>({contactCopy.optional[locale]})</small>
             </span>
             <input type='tel' name='phone' autoComplete='tel' />
           </label>
           <label className='contact__message'>
-            <span>{messages.contact.message}</span>
+            <span>{fields.message[locale]}</span>
             <textarea name='message' rows={5} required />
           </label>
           <div className='contact__submit'>
-            <Button disabled={submissionState === 'sending'} type='submit'>
-              {buttonText}
+            <Button disabled={submission === 'sending'} type='submit'>
+              {contactCopy.submit[submission][locale]}
             </Button>
             <p
-              className={status === 'error' ? 'is-error' : undefined}
+              className={submission === 'failed' ? 'is-error' : undefined}
               role='status'
               aria-live='polite'
             >
-              {status ? messages.contact[status] : ''}
+              {outcome}
             </p>
           </div>
         </form>

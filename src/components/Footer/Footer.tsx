@@ -1,18 +1,18 @@
 import './FooterStyles.scss';
-import { contactCopy } from '../../data/about';
+import { pageCopy } from '../../data/copy';
 import { useLanguage } from '../../i18n/useLanguage';
 
 export const Footer = () => {
-  const { locale, messages } = useLanguage();
+  const { locale } = useLanguage();
   const year = new Date().getFullYear();
 
   return (
     <footer className='footer'>
       <div className='footer__inner'>
         <p>
-          © {year} Ángela Curzi. {messages.footer.rights}
+          © {year} Ángela Curzi. {pageCopy.rights[locale]}
         </p>
-        <p>{contactCopy.madeWith[locale]}</p>
+        <p>{pageCopy.madeWith[locale]}</p>
       </div>
     </footer>
   );

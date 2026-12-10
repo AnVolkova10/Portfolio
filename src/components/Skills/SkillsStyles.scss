@@ -1,16 +1,6 @@
 @use '../../styles/theme' as *;
 
 .skills {
-  padding: 0 0 clamp(80px, 10vw, 140px);
-
-  .divider {
-    margin-bottom: clamp(64px, 8vw, 116px);
-  }
-
-  &__inner {
-    @include content-width;
-  }
-
   &__list {
     margin: 48px 0 0;
   }
@@ -62,4 +52,9 @@
   .skills__row {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+// Eased in as the page reaches them.
+.skills__row {
+  @include reveal;
 }

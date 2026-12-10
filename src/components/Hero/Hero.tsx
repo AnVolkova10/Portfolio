@@ -60,9 +60,9 @@ const renderBlock = (
     case 'actions':
       return ghost ? (
         <div className='hero__actions'>
-          <span className='button button--regular'>
+          <Button href='#projects' tabIndex={-1}>
             {copy.primaryCta[locale]}
-          </span>
+          </Button>
           <span className='hero__switch'>{copy.switchCta[locale]}</span>
         </div>
       ) : (

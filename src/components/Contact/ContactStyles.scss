@@ -6,7 +6,7 @@
   // The section is the same on both sides and stands outside them: it names
   // its own colours for what it holds.
   --fg: #{$night-text};
-  --bg: #17171a;
+  --bg: #{$night-raised};
 
   background-color: var(--bg);
   color: var(--fg);
@@ -149,4 +149,10 @@
   .contact__form {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+// Eased in as the page reaches them.
+.contact__title,
+.contact__form {
+  @include reveal;
 }

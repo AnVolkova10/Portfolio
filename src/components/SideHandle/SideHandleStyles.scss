@@ -12,7 +12,7 @@
   bottom: var(--cut, 0px);
   left: var(--split-x);
   // Above the nav, so the line runs the whole height of the window.
-  z-index: 900;
+  z-index: $z-handle;
   width: 44px;
   margin-left: -22px;
   cursor: ew-resize;
@@ -250,7 +250,7 @@
   }
 
   // On a narrow page the words go next to the picture, at the top, where
-  // there is no text under them. Must match SMALL_WIDTH in `SideHandle.tsx`.
+  // there is no text under them (`useInvitation.ts` reads the same width).
   @media (max-width: $tablet) {
     &__call {
       top: 138px;

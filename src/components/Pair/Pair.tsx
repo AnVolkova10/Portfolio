@@ -23,7 +23,7 @@ export const Pair = ({ id, className, code, beyond }: PairProps) => {
     <section
       className={`pair pair--flow-${layoutSide}${className ? ` ${className}` : ''}`}
       id={id}
-      data-pair
+      data-section
     >
       <div
         className='pair__panel pair__panel--code'

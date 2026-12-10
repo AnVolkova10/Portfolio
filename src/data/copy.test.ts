@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { messages } from '../i18n/messages';
 import * as about from './about';
+import * as contact from './contact';
 import * as copy from './copy';
 import * as sides from './sides';
 import * as skills from './skills';
@@ -33,18 +33,9 @@ const isWritten = (value: unknown): boolean =>
       ? value.trim().length > 0
       : typeof value === 'object' && value !== null;
 
-const shape = (value: unknown): unknown =>
-  Array.isArray(value)
-    ? value.map(shape)
-    : typeof value === 'object' && value !== null
-      ? Object.fromEntries(
-          Object.entries(value).map(([key, item]) => [key, shape(item)]),
-        )
-      : typeof value;
-
 describe('the copy of the page', () => {
   it('is written in Spanish and in English, everywhere', () => {
-    const all = pairs({ about, copy, sides, skills }, 'data');
+    const all = pairs({ about, contact, copy, sides, skills }, 'data');
     const missing = all
       .filter(([, es, en]) => !isWritten(es) || !isWritten(en))
       .map(([path]) => path);
@@ -54,7 +45,7 @@ describe('the copy of the page', () => {
   });
 
   it('lists the same number of things in both languages', () => {
-    const uneven = pairs({ about, copy, sides, skills }, 'data')
+    const uneven = pairs({ about, contact, copy, sides, skills }, 'data')
       .filter(
         ([, es, en]) =>
           Array.isArray(es) && Array.isArray(en) && es.length !== en.length,
@@ -62,9 +53,5 @@ describe('the copy of the page', () => {
       .map(([path]) => path);
 
     expect(uneven).toEqual([]);
-  });
-
-  it('has the same messages in both languages', () => {
-    expect(shape(messages.es)).toEqual(shape(messages.en));
   });
 });

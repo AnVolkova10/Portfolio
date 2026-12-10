@@ -1,0 +1,4 @@
+dist
+package-lock.json
+public
+src/data/projects.json

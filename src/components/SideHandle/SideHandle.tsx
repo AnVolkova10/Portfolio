@@ -54,10 +54,7 @@ export const SideHandle = () => {
 
   // Updated straight on the elements: a drag must not re-render the page.
   const showPosition = (clientX: number) => {
-    const fraction = Math.min(
-      Math.max(clientX / pageWidth(), 0),
-      1,
-    );
+    const fraction = Math.min(Math.max(clientX / pageWidth(), 0), 1);
 
     if (columnRef.current) {
       columnRef.current.textContent = `Col ${pad(Math.round(fraction * COLUMNS), 3)}`;
@@ -94,10 +91,7 @@ export const SideHandle = () => {
       return;
     }
 
-    if (
-      !drag.moved &&
-      Math.abs(event.clientX - drag.startX) < DRAG_THRESHOLD
-    ) {
+    if (!drag.moved && Math.abs(event.clientX - drag.startX) < DRAG_THRESHOLD) {
       return;
     }
 
@@ -142,10 +136,7 @@ export const SideHandle = () => {
     if (Math.abs(drag.velocity) > FLICK_SPEED) {
       target = drag.velocity < 0 ? 'beyond' : 'code';
     } else {
-      target =
-        event.clientX < pageWidth() / 2
-          ? 'beyond'
-          : 'code';
+      target = event.clientX < pageWidth() / 2 ? 'beyond' : 'code';
     }
 
     settle(target);
@@ -192,10 +183,16 @@ export const SideHandle = () => {
     >
       <span className='side-handle__line' aria-hidden='true' />
       <span className='side-handle__playhead' aria-hidden='true' />
-      <span className='side-handle__readout side-handle__readout--code' aria-hidden='true'>
+      <span
+        className='side-handle__readout side-handle__readout--code'
+        aria-hidden='true'
+      >
         <span ref={columnRef}>Col 120</span>
       </span>
-      <span className='side-handle__readout side-handle__readout--beyond' aria-hidden='true'>
+      <span
+        className='side-handle__readout side-handle__readout--beyond'
+        aria-hidden='true'
+      >
         <span ref={timeRef}>00:00:00:00</span>
       </span>
       <span className='side-handle__label' aria-hidden='true'>

@@ -16,15 +16,16 @@ No CSS framework and no animation library. Fonts are self-hosted through
 
 ## Scripts
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Starts the dev server |
-| `npm run build` | Type-checks and builds into `dist/` |
-| `npm run lint` | Runs ESLint |
-| `npm test` | Runs the tests once (`npm run test:watch` to keep them running) |
-| `npm run preview` | Serves the built site |
+| Command           | What it does                                                    |
+| ----------------- | --------------------------------------------------------------- |
+| `npm run dev`     | Starts the dev server                                           |
+| `npm run build`   | Type-checks and builds into `dist/`                             |
+| `npm run lint`    | Runs ESLint                                                     |
+| `npm run format`  | Formats the code with Prettier                                  |
+| `npm test`        | Runs the tests once (`npm run test:watch` to keep them running) |
+| `npm run preview` | Serves the built site                                           |
 
-Lint, tests and build run on every push to `main` and on every pull request
+Formatting, lint, tests and build are checked on every push to `main` and on every pull request
 (`.github/workflows/ci.yml`).
 
 ## How the two sides work
@@ -33,9 +34,9 @@ Lint, tests and build run on every push to `main` and on every pull request
   The position lives in the `--split-x` custom property on the root element,
   registered as a length so it can be animated.
 - `src/components/Pair/` renders one section in its two versions, stacked.
-  The Beyond code panel is clipped at `--split-x`. The side that is showing
-  gives the section its height; after a switch, the section being read keeps
-  its place on screen.
+  Each panel is clipped at `--split-x`, on its own side of the line. The side
+  that is showing gives the section its height; after a switch, the section
+  being read keeps its place on screen.
 - `src/components/SideHandle/` is the line: a text cursor on Code, a timeline
   playhead on Beyond code.
 - `src/components/ScrollBar/` draws the scrollbar where there is a mouse: a
@@ -68,8 +69,9 @@ visual or end-to-end tests.
   shown, and an invalid entry fails at startup with a clear error.
 - Categories `professional`, `own` and `lab` appear on Code; `beyond-code` and
   `audiovisual` appear on Beyond code.
-- `src/data/sides.ts`, `skills.ts`, `about.ts` and `copy.ts` hold the texts of
-  each section. Every text exists in both languages.
+- `src/data/sides.ts`, `skills.ts`, `about.ts`, `contact.ts` and `copy.ts`
+  hold the texts of each section, and `stackLabels.ts` the stack items that
+  are words and need both languages. Every text exists in Spanish and English.
 - The CVs are `public/cvs/cv-es-angela-curzi.pdf` and `cv-en-angela-curzi.pdf`.
   Keep those file names: they are linked from outside the site.
 

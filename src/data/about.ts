@@ -1,6 +1,6 @@
 import type { Locale, LocalizedText } from '../types/project';
-
-const t = (es: string, en: string): LocalizedText => ({ es, en });
+import type { Side } from '../side/sideContext';
+import { t } from './localized';
 
 export interface AboutPoint {
   id: string;
@@ -115,29 +115,9 @@ export const bio: Record<Locale, BioPart[]> = {
 
 export const aboutCopy = {
   eyebrow: t('Sobre mí', 'About'),
-  codeTitle: t('Cómo trabajo', 'How I work'),
-  beyondTitle: t('Quién soy', 'Who I am'),
+  title: {
+    code: t('Cómo trabajo', 'How I work'),
+    beyond: t('Quién soy', 'Who I am'),
+  } satisfies Record<Side, LocalizedText>,
   clients: t('Trabajé para', 'I have worked for'),
-};
-
-export const skillsCopy = {
-  eyebrow: t('Habilidades', 'Skills'),
-  codeTitle: t('Con qué trabajo', 'What I work with'),
-  beyondTitle: t('En qué ando', 'What I am into'),
-};
-
-export const contactCopy = {
-  eyebrow: t('Contacto', 'Contact'),
-  title: t('Hablemos', "Let's talk"),
-  lead: t(
-    'Escribime por acá o por donde te quede más cómodo.',
-    'Write to me here or wherever suits you best.',
-  ),
-  directLabel: t('Directo', 'Direct'),
-  optional: t('opcional', 'optional'),
-  skip: t('Saltar al contenido', 'Skip to content'),
-  madeWith: t(
-    'Hecho con React, TypeScript y Sass.',
-    'Made with React, TypeScript and Sass.',
-  ),
 };

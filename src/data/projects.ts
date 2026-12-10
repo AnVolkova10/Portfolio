@@ -1,14 +1,16 @@
+import type { Side } from '../side/sideContext';
+import { projectsCopy } from './copy';
 import rawProjects from './projects.json';
+import { stackLabel } from './stackLabels';
 import type {
   Locale,
   Project,
   ProjectCategory,
-  ProjectCardViewModel,
+  ProjectView,
 } from '../types/project';
 import { resolvePublicAsset } from '../utils/resolvePublicAsset';
 import { withoutVersion } from '../utils/stackNames';
 import { validateProjects } from '../utils/validateProjects';
-import { translateStackItem } from '../i18n/messages';
 
 const compareProjects = (first: Project, second: Project): number => {
   if (first.featured !== second.featured) {
@@ -52,51 +54,63 @@ const formatAiUsage = (
     return undefined;
   }
 
-  const label = locale === 'es' ? 'Asistido con IA' : 'AI assisted';
-
-  return `${label}: ${project.aiUsage.tool} · ${project.aiUsage.model}`;
+  return `${projectsCopy.aiAssisted[locale]}: ${project.aiUsage.tool} · ${project.aiUsage.model}`;
 };
 
 /** Stack names as the page shows them: translated and without versions. */
 const stackNames = (stack: string[], locale: Locale): string[] => [
-  ...new Set(
-    stack.map((item) => translateStackItem(withoutVersion(item), locale)),
-  ),
+  ...new Set(stack.map((item) => stackLabel(withoutVersion(item), locale))),
 ];
 
-const toProjectCard = (
-  project: Project,
-  locale: Locale,
-): ProjectCardViewModel => {
+/** Which groups of the catalogue live on each side, in the order they show. */
+export const sideCategories: Record<Side, ProjectCategory[]> = {
+  code: ['professional', 'own', 'lab'],
+  beyond: ['beyond-code', 'audiovisual'],
+};
+
+/** How many of the core stack items fit on a card before it gets noisy. */
+const CARD_STACK = 3;
+
+const toProjectView = (project: Project, locale: Locale): ProjectView => {
   const image = project.media.image;
 
   if (!image) {
     throw new Error(
-      `[projects.json] El proyecto publicado "${project.id}" no tiene portada.`,
+      `[projects.json] The published project "${project.id}" has no cover.`,
     );
   }
 
+  const coreStack = stackNames(project.card.stack, locale);
+
   return {
     id: project.id,
+    category: project.category,
+    side: sideCategories.code.includes(project.category) ? 'code' : 'beyond',
     title: project.card.title[locale],
     description: project.card.description[locale],
-    workInProgress: project.workInProgress,
-    aiUsage: formatAiUsage(project, locale),
-    imgUrl: resolvePublicAsset(image.file),
-    imgAlt: image.alt[locale],
-    imgWidth: image.width,
-    imgHeight: image.height,
-    liveUrl: project.links?.live,
-    demoUrl: project.links?.demo,
-    caseStudyUrl: project.links?.caseStudy,
-    link: project.links?.repository,
     date: formatDate(project.date),
     summary: project.summary[locale],
     role: project.role[locale],
     client: project.client,
-    stackList: stackNames(project.stack, locale),
-    coreStack: stackNames(project.card.stack, locale),
-    category: project.category,
+    workInProgress: project.workInProgress,
+    aiUsage: formatAiUsage(project, locale),
+    cover: {
+      url: resolvePublicAsset(image.file),
+      alt: image.alt[locale],
+      width: image.width,
+      height: image.height,
+    },
+    links: {
+      live: project.links?.live,
+      demo: project.links?.demo,
+      caseStudy: project.links?.caseStudy,
+      repository: project.links?.repository,
+    },
+    stack: stackNames(project.stack, locale),
+    coreStack,
+    // Film entries list crafts, and the card already says them in words.
+    cardStack:
+      project.category === 'audiovisual' ? [] : coreStack.slice(0, CARD_STACK),
   };
 };
 
@@ -109,7 +123,7 @@ export const publishedProjects = projects
 export const getProjectsByCategory = (
   category: ProjectCategory,
   locale: Locale = 'en',
-): ProjectCardViewModel[] =>
+): ProjectView[] =>
   publishedProjects
     .filter((project) => project.category === category)
-    .map((project) => toProjectCard(project, locale));
+    .map((project) => toProjectView(project, locale));

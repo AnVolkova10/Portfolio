@@ -1,5 +1,5 @@
 import './NavStyles.scss';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import logo from '../../assets/img/logo.svg';
 import { navCopy } from '../../data/copy';
 import { sideCopy } from '../../data/sides';
@@ -29,6 +29,23 @@ export const Nav = () => {
   const cvDownloadName =
     locale === 'es' ? 'Angela-Curzi-CV-ES.pdf' : 'Angela-Curzi-CV-EN.pdf';
   const close = () => setOpen(false);
+
+  // Escape closes the menu, like it closes anything that was opened.
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open]);
 
   return (
     <header className={`nav${open ? ' is-open' : ''}`}>
@@ -80,7 +97,11 @@ export const Nav = () => {
             >
               {navCopy.resume[locale]}
               {/* An arrow into a tray: this link downloads a file. */}
-              <svg className='nav__download' viewBox='0 0 12 14' aria-hidden='true'>
+              <svg
+                className='nav__download'
+                viewBox='0 0 12 14'
+                aria-hidden='true'
+              >
                 <path d='M6 1v8.5M2.5 6L6 9.5 9.5 6' />
                 <path d='M1.5 12.5h9' />
               </svg>

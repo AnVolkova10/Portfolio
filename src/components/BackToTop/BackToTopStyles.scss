@@ -3,11 +3,8 @@
 // The length of the ring: 2π × its radius of 25.75.
 $ring: 161.8px;
 
-button.back-to-top {
-  --disc: #{$night};
-  --arrow: #{$night-text};
-  --track: rgb(255 255 255 / 22%);
-  --ring: #{$red-on-night};
+.back-to-top {
+  @include night-palette;
 
   position: fixed;
   // Clear of the strip of the other side, which rests on this edge on Code,
@@ -16,7 +13,7 @@ button.back-to-top {
   // Higher where the page draws its scrollbar: what that says at the end of
   // the page is written below this button.
   bottom: calc(24px + var(--bar-width, 0px));
-  z-index: 700;
+  z-index: $z-back-to-top;
   display: grid;
   place-items: center;
   width: 54px;
@@ -24,14 +21,14 @@ button.back-to-top {
   border-radius: 50%;
   // A disc of the colour of the side, so the arrow reads over anything: the
   // page, the other side mid-wipe, or the contact section.
-  background-color: var(--disc);
-  color: var(--arrow);
+  background-color: var(--bg);
+  color: var(--fg);
   visibility: hidden;
   opacity: 0;
   transform: translateY(10px);
   transition:
     opacity 0.3s,
-    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s $ease-out,
     visibility 0s 0.3s,
     background-color $settle,
     color $settle;
@@ -54,7 +51,7 @@ button.back-to-top {
   path {
     stroke: currentColor;
     stroke-width: 2;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.25s $ease-out;
   }
 
   &:hover path,
@@ -75,11 +72,11 @@ button.back-to-top {
   }
 
   &__track {
-    stroke: var(--track);
+    stroke: color-mix(in srgb, var(--fg) 22%, transparent);
   }
 
   &__progress {
-    stroke: var(--ring);
+    stroke: var(--accent);
     stroke-dasharray: $ring;
     stroke-dashoffset: calc(#{$ring} * (1 - var(--progress, 0)));
     // The ring starts at the top, like a clock.
@@ -88,15 +85,12 @@ button.back-to-top {
   }
 }
 
-html[data-side='beyond'] button.back-to-top {
-  --disc: #{$paper};
-  --arrow: #{$ink};
-  --track: rgb(28 24 21 / 20%);
-  --ring: #{$red-on-paper};
+.back-to-top--beyond {
+  @include paper-palette;
 }
 
 @media (max-width: $phone) {
-  button.back-to-top {
+  .back-to-top {
     right: calc(30px + var(--bar-width, 0px));
     bottom: 18px;
     width: 48px;
@@ -105,8 +99,8 @@ html[data-side='beyond'] button.back-to-top {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  button.back-to-top,
-  button.back-to-top path {
+  .back-to-top,
+  .back-to-top path {
     transition: none;
   }
 }

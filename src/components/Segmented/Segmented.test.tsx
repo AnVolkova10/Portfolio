@@ -11,7 +11,12 @@ const OPTIONS = [
 describe('Segmented', () => {
   it('marks the chosen option, and only that one', () => {
     render(
-      <Segmented label='Side' options={OPTIONS} value='code' onChange={vi.fn()} />,
+      <Segmented
+        label='Side'
+        options={OPTIONS}
+        value='code'
+        onChange={vi.fn()}
+      />,
     );
 
     expect(screen.getByRole('button', { name: 'Code' })).toHaveAttribute(
@@ -28,7 +33,12 @@ describe('Segmented', () => {
     const onChange = vi.fn();
 
     render(
-      <Segmented label='Side' options={OPTIONS} value='code' onChange={onChange} />,
+      <Segmented
+        label='Side'
+        options={OPTIONS}
+        value='code'
+        onChange={onChange}
+      />,
     );
     await userEvent.click(screen.getByRole('button', { name: 'Beyond code' }));
 
@@ -37,12 +47,17 @@ describe('Segmented', () => {
 
   it('names the group and reads a short label in full', () => {
     render(
-      <Segmented label='Side' options={OPTIONS} value='code' onChange={vi.fn()} />,
+      <Segmented
+        label='Side'
+        options={OPTIONS}
+        value='code'
+        onChange={vi.fn()}
+      />,
     );
 
     expect(screen.getByRole('group', { name: 'Side' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Beyond code' })).toHaveTextContent(
-      'Beyond',
-    );
+    expect(
+      screen.getByRole('button', { name: 'Beyond code' }),
+    ).toHaveTextContent('Beyond');
   });
 });
