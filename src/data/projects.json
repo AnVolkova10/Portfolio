@@ -1737,8 +1737,8 @@
       "en": "Nitrofert — ARIA 360"
     },
     "summary": {
-      "es": "Integración frontend de ARIA 360, asistente conversacional por voz de Nitrosoil/Nitrofert para el programa Santander Agro360. Desarrollo asistido mediante Replit de una experiencia web tipo kiosco conectada con ElevenLabs, con acceso seguro mediante signed URL, captura de micrófono, audio en tiempo real, wake word, subtítulos animados, estados de escucha y procesamiento, cierre mediante QR y recuperación ante errores. El agente conversacional y su experiencia UX fueron desarrollados por los especialistas de IA y UX; mi responsabilidad se concentró en su integración dentro de la aplicación web.",
-      "en": "Frontend integration of ARIA 360, Nitrosoil/Nitrofert's voice-based conversational assistant for the Santander Agro360 program. AI-assisted development in Replit of a kiosk-style web experience connected to ElevenLabs, with signed URL access, microphone capture, real-time audio, wake-word detection, animated subtitles, listening and processing states, QR-based session closure, and error recovery. The conversational agent and its UX were developed by the AI and UX specialists; my responsibility focused on integrating them into the web application."
+      "es": "ARIA 360 es el asistente por voz de Nitrosoil para el programa Santander Agro360, en Colombia: una pantalla tipo kiosco con la que se conversa hablando. Integré el agente de voz de ElevenLabs en la aplicación web: el micrófono y el audio en tiempo real, la palabra que lo despierta, los subtítulos que se escriben mientras habla, los estados de escuchar y pensar, el cierre con un QR y la recuperación cuando algo falla.",
+      "en": "ARIA 360 is Nitrosoil's voice assistant for the Santander Agro360 programme, in Colombia: a kiosk screen you talk to. I integrated the ElevenLabs voice agent into the web application: the microphone and real-time audio, the wake word, the captions typed out while it speaks, the listening and thinking states, the QR code that closes the conversation and the recovery when something fails."
     },
     "role": {
       "es": "Desarrolladora Frontend — Integración de IA por voz",
@@ -1759,28 +1759,65 @@
     ],
     "card": {
       "title": {
-        "es": "ARIA 360",
-        "en": "ARIA 360"
+        "es": "Nitrofert: ARIA 360",
+        "en": "Nitrofert: ARIA 360"
       },
       "description": {
-        "es": "Integración frontend de asistente rural por voz",
-        "en": "Voice AI Assistant Frontend Integration"
+        "es": "Asistente rural por voz, en un kiosco",
+        "en": "Rural voice assistant on a kiosk"
       },
       "stack": ["React", "TypeScript", "ElevenLabs", "Web Audio API", "Replit"]
     },
     "media": {
       "image": {
-        "file": "images/projects/nitrofert-aria-360.png",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/nitrofert-aria-360-speaking.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Interfaz de ARIA 360 con orbe de voz y acceso a la conversación",
-          "en": "ARIA 360 interface with voice orb and conversation access"
+          "es": "El kiosco de ARIA 360 hablando: los subtítulos se escriben mientras el asistente se presenta",
+          "en": "The ARIA 360 kiosk speaking: the captions are typed out while the assistant introduces itself"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/nitrofert-aria-360.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El kiosco de ARIA 360 en reposo: la hoja del asistente y el aviso «Listo para conversar»",
+            "en": "The ARIA 360 kiosk at rest: the assistant's leaf and the note «Listo para conversar»"
+          }
+        },
+        {
+          "file": "images/projects/nitrofert-aria-360-speaking.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El kiosco de ARIA 360 hablando: los subtítulos se escriben mientras el asistente se presenta",
+            "en": "The ARIA 360 kiosk speaking: the captions are typed out while the assistant introduces itself"
+          }
+        },
+        {
+          "file": "images/projects/nitrofert-aria-360-listening.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El kiosco de ARIA 360 escuchando a la persona",
+            "en": "The ARIA 360 kiosk listening to the person"
+          }
+        },
+        {
+          "file": "images/projects/nitrofert-aria-360-qr.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El kiosco de ARIA 360 al cerrar la conversación, con el código QR para llevarse la información",
+            "en": "The ARIA 360 kiosk as the conversation closes, with the QR code to take the information away"
+          }
+        }
+      ]
     },
     "links": {
-      "live": "https://aria360.replit.app/",
       "references": [
         {
           "title": {
