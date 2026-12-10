@@ -1776,6 +1776,103 @@
     }
   },
   {
+    "id": "plim-plim-especial-navidad",
+    "slug": "plim-plim-especial-navidad-live-experience",
+    "status": "published",
+    "category": "professional",
+    "featured": true,
+    "order": 0,
+    "date": "2026-12",
+    "client": "Plim Plim / Spiritum",
+    "company": "Genosha",
+    "aiAssisted": true,
+    "aiUsage": {
+      "agents": [{ "tool": "Claude Code", "model": "Opus 5.5" }],
+      "purpose": {
+        "es": "Desarrollo full stack asistido bajo mi dirección: decisiones y reglas escritas en el repo, pruebas automáticas, pruebas de carga y revisión de cada cambio antes de publicarlo.",
+        "en": "AI-assisted full-stack development under my direction: decisions and rules written in the repo, automated tests, load tests and a review of every change before it was published."
+      }
+    },
+    "title": {
+      "es": "Plim Plim — Especial Navidad: experiencia en vivo para teatro",
+      "en": "Plim Plim — Christmas Special: live theatre experience"
+    },
+    "summary": {
+      "es": "La experiencia en vivo de Plim Plim · Especial Navidad en el Teatro Broadway: antes de la función, cada familia se suma desde el celular y el avatar navideño de su hijo o hija aparece en la pantalla gigante. Desarrollé la aplicación completa: el registro y la foto desde el celular, la sala en vivo de la pantalla gigante y la consola con la que se opera el show, del ingreso al sorteo. Todo se sincroniza en tiempo real con Node.js, Express, Socket.IO y PostgreSQL. Integré la generación y la animación de los avatares, que hizo el equipo, y probé la sala con 500 familias simuladas a la vez antes del estreno.",
+      "en": "The live experience of Plim Plim's Christmas Special at Teatro Broadway: before the show, each family joins from a phone and their child's Christmas avatar appears on the giant screen. I built the whole application: sign-up and photo on the phone, the live room on the giant screen and the console that runs the show, from doors to the raffle. Everything stays in sync in real time with Node.js, Express, Socket.IO and PostgreSQL. I integrated the avatar generation and animation built by the team, and tested the room with 500 simulated families at once before opening night."
+    },
+    "role": {
+      "es": "Desarrolladora Full Stack — Celular, pantalla gigante y consola del show",
+      "en": "Full Stack Developer — Phone, Giant Screen & Show Console"
+    },
+    "stack": [
+      "Vite 7",
+      "React 19",
+      "TypeScript 5.9",
+      "CSS Modules",
+      "PixiJS 8",
+      "Node.js",
+      "Express 5",
+      "Socket.IO",
+      "PostgreSQL",
+      "PGlite",
+      "Gemini API",
+      "Node test runner",
+      "Replit"
+    ],
+    "card": {
+      "title": {
+        "es": "Plim Plim: Especial Navidad",
+        "en": "Plim Plim: Christmas Special"
+      },
+      "description": {
+        "es": "Celular, pantalla gigante y consola en vivo",
+        "en": "Phone, giant screen and live console"
+      },
+      "stack": ["React", "TypeScript", "Node.js", "Socket.IO", "PostgreSQL"]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/plim-plim-especial-navidad.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "La pantalla gigante con los avatares navideños de las familias y, adelante, un celular con el avatar listo para deslizarlo hacia la pantalla",
+          "en": "The giant screen with the families' Christmas avatars and, in front, a phone with the avatar ready to be swiped up to the screen"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/plim-plim-especial-navidad.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La pantalla gigante con los avatares navideños de las familias y, adelante, un celular con el avatar listo para deslizarlo hacia la pantalla",
+            "en": "The giant screen with the families' Christmas avatars and, in front, a phone with the avatar ready to be swiped up to the screen"
+          }
+        },
+        {
+          "file": "images/projects/plim-plim-especial-navidad-live.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La pantalla gigante con los avatares de las familias y, adelante, un celular con los poderes y el botón para brillar cuando la cámara llega a su sector",
+            "en": "The giant screen with the families' avatars and, in front, a phone with the powers and the button to shine when the camera reaches its sector"
+          }
+        },
+        {
+          "file": "images/projects/plim-plim-especial-navidad-console.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La pantalla gigante con los avatares de las familias y, adelante, una notebook con la consola que opera el show, de la espera al sorteo",
+            "en": "The giant screen with the families' avatars and, in front, a laptop with the console that runs the show, from the wait to the raffle"
+          }
+        }
+      ]
+    }
+  },
+  {
     "id": "belo-mastercard-labitconf",
     "slug": "belo-mastercard-agent-arena-labitconf-2026",
     "status": "published",
