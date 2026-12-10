@@ -1971,6 +1971,115 @@
     }
   },
   {
+    "id": "open-syllabus",
+    "slug": "open-syllabus-analytics-course-matcher",
+    "status": "published",
+    "category": "professional",
+    "featured": false,
+    "order": 19,
+    "date": "2025-04",
+    "client": "Open Syllabus",
+    "company": "Genosha",
+    "aiAssisted": false,
+    "title": {
+      "es": "Open Syllabus — Analytics y Course Matcher",
+      "en": "Open Syllabus — Analytics & Course Matcher"
+    },
+    "summary": {
+      "es": "Open Syllabus reúne millones de programas de estudio de universidades de todo el mundo. De 2023 a 2025 trabajé, dentro del equipo frontend, en dos de sus productos: Course Matcher, que compara cursos entre universidades para quien se cambia de una a otra, y Analytics, que explora ese archivo. En Course Matcher implementé el rediseño de la página principal con su mapa, la página de detalle de cada coincidencia y la sección «About», con su versión para celular. En Analytics, el inicio nuevo, las páginas de universidades, autores y programas con sus widgets, el registro y la página de precios. El cliente es de Estados Unidos: participé de las reuniones en inglés y presenté mi trabajo.",
+      "en": "Open Syllabus gathers millions of course syllabi from universities around the world. From 2023 to 2025 I worked, within the frontend team, on two of its products: Course Matcher, which compares courses between universities for students who transfer, and Analytics, which explores that archive. On Course Matcher I implemented the redesign of the main page with its map, the detail page of each match and the About section, with its phone version. On Analytics, the new home page, the pages of schools, authors and syllabi with their widgets, sign-up and the pricing page. The client is in the United States: I took part in the meetings in English and presented my work."
+    },
+    "role": {
+      "es": "Desarrolladora Frontend — En el equipo, con reuniones en inglés con el cliente",
+      "en": "Frontend Developer — Within the Team, with Client Meetings in English"
+    },
+    "stack": [
+      "Next.js 13",
+      "React 18",
+      "TypeScript",
+      "Tailwind CSS",
+      "Stitches",
+      "Radix UI",
+      "Mapbox GL",
+      "React Hook Form",
+      "SWR",
+      "Framer Motion",
+      "Docusaurus"
+    ],
+    "card": {
+      "title": {
+        "es": "Open Syllabus",
+        "en": "Open Syllabus"
+      },
+      "description": {
+        "es": "Dos productos para un cliente de EE. UU.",
+        "en": "Two web products for a US client"
+      },
+      "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Mapbox GL"]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/open-syllabus.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "Course Matcher en el navegador, con el mapa de universidades y la tabla de cursos que coinciden, y adelante un celular con su sección de preguntas",
+          "en": "Course Matcher in the browser, with the map of schools and the table of matching courses, and in front a phone with its questions section"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/open-syllabus.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Course Matcher en el navegador, con el mapa de universidades y la tabla de cursos que coinciden, y adelante un celular con su sección de preguntas",
+            "en": "Course Matcher in the browser, with the map of schools and the table of matching courses, and in front a phone with its questions section"
+          }
+        },
+        {
+          "file": "images/projects/open-syllabus-match.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La página de detalle de Course Matcher, que compara un curso de dos universidades, y adelante un celular con su sección de preguntas",
+            "en": "The detail page of Course Matcher, comparing one course at two universities, and in front a phone with its questions section"
+          }
+        },
+        {
+          "file": "images/projects/open-syllabus-analytics.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El inicio de Open Syllabus Analytics en el navegador y, adelante, el mismo inicio en un celular",
+            "en": "The home page of Open Syllabus Analytics in the browser and, in front, the same page on a phone"
+          }
+        },
+        {
+          "file": "images/projects/open-syllabus-school.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La página de una universidad en Open Syllabus Analytics, con sus programas por área y por año, y adelante el inicio en un celular",
+            "en": "The page of a university in Open Syllabus Analytics, with its syllabi by field and by year, and in front the home page on a phone"
+          }
+        }
+      ]
+    },
+    "links": {
+      "live": "https://coursematcher.opensyllabus.org/",
+      "references": [
+        {
+          "title": {
+            "es": "Open Syllabus Analytics",
+            "en": "Open Syllabus Analytics"
+          },
+          "url": "https://analytics.opensyllabus.org/"
+        }
+      ]
+    }
+  },
+  {
     "id": "mastercard-pedile-una-vez-mas",
     "slug": "mastercard-banco-ciudad-pedile-una-vez-mas",
     "status": "published",
