@@ -1,0 +1,83 @@
+import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
+import { getProjectsByCategory } from '../../data/projects';
+import { renderOnPage } from '../../test/render';
+import { Projects } from './Projects';
+
+const professional = getProjectsByCategory('professional', 'en');
+const own = getProjectsByCategory('own', 'en');
+
+/** The Code side of the section: the one that is showing. */
+const codePanel = () =>
+  within(
+    document.querySelector<HTMLElement>('.pair__panel--code') ?? document.body,
+  );
+
+describe('Projects', () => {
+  it('shows the first projects and tells how many there are', () => {
+    renderOnPage(<Projects />);
+
+    expect(codePanel().getAllByRole('button', { name: /^See details of/ })).toHaveLength(6);
+    expect(
+      codePanel().getByRole('button', { name: `Show all ${professional.length}` }),
+    ).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('opens the whole list and folds it again', async () => {
+    renderOnPage(<Projects />);
+
+    await userEvent.click(codePanel().getByRole('button', { name: /^Show all/ }));
+    expect(codePanel().getAllByRole('button', { name: /^See details of/ })).toHaveLength(
+      professional.length,
+    );
+
+    await userEvent.click(codePanel().getByRole('button', { name: 'Show fewer' }));
+    expect(
+      await codePanel().findByRole('button', { name: /^Show all/ }),
+    ).toBeInTheDocument();
+    expect(codePanel().getAllByRole('button', { name: /^See details of/ })).toHaveLength(6);
+  });
+
+  it('changes group with its filter', async () => {
+    renderOnPage(<Projects />);
+
+    const filter = codePanel().getByRole('button', { name: /^My own/ });
+
+    await userEvent.click(filter);
+
+    expect(filter).toHaveAttribute('aria-pressed', 'true');
+    expect(codePanel().getAllByRole('button', { name: /^See details of/ })).toHaveLength(
+      Math.min(own.length, 6),
+    );
+    expect(
+      codePanel().getByRole('button', { name: `See details of ${own[0].title}` }),
+    ).toBeInTheDocument();
+  });
+
+  it('opens the detail of a project, with its links leaving the site', async () => {
+    renderOnPage(<Projects />);
+
+    const first = professional[0];
+
+    await userEvent.click(
+      codePanel().getByRole('button', { name: `See details of ${first.title}` }),
+    );
+
+    const dialog = screen.getByRole('dialog', { name: first.title });
+
+    expect(dialog).toHaveTextContent(first.role);
+
+    for (const link of within(dialog).queryAllByRole('link')) {
+      expect(link).toHaveAttribute('target', '_blank');
+    }
+  });
+
+  it('writes the section in Spanish too', () => {
+    renderOnPage(<Projects />, 'es');
+
+    expect(
+      codePanel().getByRole('button', { name: `Ver los ${professional.length}` }),
+    ).toBeInTheDocument();
+  });
+});

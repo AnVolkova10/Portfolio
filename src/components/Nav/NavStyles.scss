@@ -18,7 +18,10 @@
     $card 100%
   );
 
-  &::before {
+  // The grain goes over what the bar holds, not under it: under, the blend
+  // would turn it into light specks inside the dark pill of the toggles and
+  // their letters would be hard to read.
+  &::after {
     position: absolute;
     top: 0;
     right: 0;
@@ -27,6 +30,7 @@
     background-image: $grain;
     box-shadow: 0 1px 0 rgb(28 24 21 / 10%);
     content: '';
+    pointer-events: none;
   }
 
   // Everything in the bar is white and blended with that background: it reads
@@ -67,74 +71,12 @@
     outline-offset: 4px;
   }
 
+  // The toggles are blended like the rest of the bar: white is the pill,
+  // black the letters on it.
   &__side,
   &__lang {
-    position: relative;
-    display: flex;
-    flex: none;
-    font-family: $mono;
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-
-    // The pill under the chosen button. It slides to the other one in step
-    // with the page, which is changing sides at the same moment.
-    &::before {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: var(--pill-width, 0);
-      background-color: #fff;
-      content: '';
-      transform: translateX(var(--pill-x, 0));
-      transition:
-        transform $settle,
-        width $settle;
-    }
-
-    button {
-      position: relative;
-      padding: 8px 10px;
-      border: 1px solid rgb(255 255 255 / 35%);
-      opacity: 0.6;
-      transition:
-        color 0.35s,
-        opacity 0.35s;
-
-      & + button {
-        border-left: 0;
-      }
-
-      &:hover {
-        opacity: 1;
-      }
-
-      &[aria-pressed='true'] {
-        color: #000;
-        opacity: 1;
-      }
-    }
-  }
-
-  // The short name of each side takes over where the bar gets tight.
-  &__short-name {
-    display: none;
-  }
-
-  @media (max-width: 1180px) {
-    &__name {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-
-    &__short-name {
-      display: inline;
-    }
+    --segmented-pill: #fff;
+    --segmented-on: #000;
   }
 
   &__panel {
@@ -271,9 +213,9 @@
 }
 
 @media (max-width: $phone) {
-  .nav__side button {
-    padding: 8px 7px;
-    font-size: 0.68rem;
-    letter-spacing: 0.04em;
+  .nav__side {
+    --segmented-pad: 8px 7px;
+    --segmented-size: 0.68rem;
+    --segmented-spacing: 0.04em;
   }
 }

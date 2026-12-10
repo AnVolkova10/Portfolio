@@ -21,7 +21,11 @@ No CSS framework and no animation library. Fonts are self-hosted through
 | `npm run dev` | Starts the dev server |
 | `npm run build` | Type-checks and builds into `dist/` |
 | `npm run lint` | Runs ESLint |
+| `npm test` | Runs the tests once (`npm run test:watch` to keep them running) |
 | `npm run preview` | Serves the built site |
+
+Lint, tests and build run on every push to `main` and on every pull request
+(`.github/workflows/ci.yml`).
 
 ## How the two sides work
 
@@ -34,9 +38,27 @@ No CSS framework and no animation library. Fonts are self-hosted through
   its place on screen.
 - `src/components/SideHandle/` is the line: a text cursor on Code, a timeline
   playhead on Beyond code.
+- `src/components/ScrollBar/` draws the scrollbar where there is a mouse: a
+  cursor going down to a closing brace on Code, a ball rolling to its goal on
+  Beyond code. Scrolling itself is the browser's.
 - The contact section exists once and is the same on both sides.
 
 Add `?side=beyond` to the URL to open the page on that side.
+
+## Tests
+
+Vitest with Testing Library, in a simulated browser. Each test file sits next
+to what it tests.
+
+- The catalogue: every published project has its cover among the public
+  files, is written in both languages and lists a core stack that belongs to
+  its stack.
+- The copy: every text of the page exists in Spanish and in English.
+- The parts with behaviour: the button, the toggle of the nav, the state of
+  the two sides and the projects section (open, fold, filter, detail).
+
+How things look and move is checked by hand in a browser; there are no
+visual or end-to-end tests.
 
 ## Content
 

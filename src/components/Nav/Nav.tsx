@@ -1,57 +1,27 @@
 import './NavStyles.scss';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import logo from '../../assets/img/logo.svg';
 import { navCopy } from '../../data/copy';
 import { sideCopy } from '../../data/sides';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useLanguage } from '../../i18n/useLanguage';
 import { useSide, type Side } from '../../side/sideContext';
 import type { Locale } from '../../types/project';
 import { resolvePublicAsset } from '../../utils/resolvePublicAsset';
 import { Button } from '../Button/Button';
+import { Segmented } from '../Segmented/Segmented';
 
 const SIDES: Side[] = ['code', 'beyond'];
 const LOCALES: Locale[] = ['es', 'en'];
 
-/**
- * A pair of buttons where one is on. A pill sits under that one and slides to
- * the other when the choice changes; this measures where it has to be.
- */
-const usePill = (chosen: string) => {
-  const groupRef = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const group = groupRef.current;
-
-    if (!group) {
-      return;
-    }
-
-    const place = () => {
-      const pressed = group.querySelector<HTMLElement>('[aria-pressed="true"]');
-
-      if (pressed) {
-        group.style.setProperty('--pill-x', `${pressed.offsetLeft}px`);
-        group.style.setProperty('--pill-width', `${pressed.offsetWidth}px`);
-      }
-    };
-    // Fonts arriving and the menu opening both change the measures.
-    const observer = new ResizeObserver(place);
-
-    place();
-    observer.observe(group);
-
-    return () => observer.disconnect();
-  }, [chosen]);
-
-  return groupRef;
-};
+/** Below this width the full names of the sides do not fit in the bar. */
+const TIGHT = '(max-width: 1180px)';
 
 export const Nav = () => {
   const { locale, setLocale } = useLanguage();
   const { side, settle } = useSide();
   const [open, setOpen] = useState(false);
-  const sidePill = usePill(side);
-  const localePill = usePill(locale);
+  const tight = useMediaQuery(TIGHT);
   // The URL stays stable because it is linked from outside the site; the
   // download attribute gives the saved file a readable name.
   const cvFile =
@@ -71,27 +41,18 @@ export const Nav = () => {
         >
           <img src={logo} alt='' />
         </a>
-        <div
+        <Segmented
           className='nav__side'
-          role='group'
-          aria-label={navCopy.side[locale]}
-          ref={sidePill}
-        >
-          {SIDES.map((id) => (
-            <button
-              key={id}
-              type='button'
-              aria-pressed={side === id}
-              onClick={() => settle(id)}
-            >
-              {/* The full name where it fits; read out in full everywhere. */}
-              <span className='nav__name'>{sideCopy[id].name[locale]}</span>
-              <span className='nav__short-name' aria-hidden='true'>
-                {sideCopy[id].shortName[locale]}
-              </span>
-            </button>
-          ))}
-        </div>
+          label={navCopy.side[locale]}
+          options={SIDES.map((id) => ({
+            id,
+            // The short name where the bar is tight; the full one is read out.
+            label: sideCopy[id][tight ? 'shortName' : 'name'][locale],
+            name: sideCopy[id].name[locale],
+          }))}
+          value={side}
+          onChange={settle}
+        />
         <button
           className='nav__menu'
           type='button'
@@ -125,24 +86,17 @@ export const Nav = () => {
               </svg>
             </a>
           </nav>
-          <div
+          <Segmented
             className='nav__lang'
-            role='group'
-            aria-label={navCopy.language[locale]}
-            ref={localePill}
-          >
-            {LOCALES.map((id) => (
-              <button
-                key={id}
-                type='button'
-                aria-pressed={locale === id}
-                lang={id}
-                onClick={() => setLocale(id)}
-              >
-                {id.toUpperCase()}
-              </button>
-            ))}
-          </div>
+            label={navCopy.language[locale]}
+            options={LOCALES.map((id) => ({
+              id,
+              label: id.toUpperCase(),
+              lang: id,
+            }))}
+            value={locale}
+            onChange={setLocale}
+          />
           <Button
             className='nav__contact'
             href='#connect'

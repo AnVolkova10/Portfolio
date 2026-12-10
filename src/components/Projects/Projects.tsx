@@ -1,5 +1,5 @@
 import './ProjectsStyles.scss';
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { projectsCopy } from '../../data/copy';
 import { getProjectsByCategory } from '../../data/projects';
@@ -14,7 +14,7 @@ import { Divider } from '../Divider/Divider';
 import { Pair } from '../Pair/Pair';
 import { ProjectCard } from '../ProjectCard/ProjectCard';
 import { ProjectDialog } from '../ProjectDialog/ProjectDialog';
-import { prefersReducedMotion } from '../../utils/prefersReducedMotion';
+import { useFoldingList } from './useFoldingList';
 
 /** Which groups of the catalogue live on each side, in the order they show. */
 const GROUPS: Record<Side, ProjectCategory[]> = {
@@ -25,34 +25,6 @@ const GROUPS: Record<Side, ProjectCategory[]> = {
 /** Cards shown before "show all": two rows on a wide screen. */
 const FIRST_CARDS = 6;
 
-/**
- * Eases the height of the grid from one size to another. It leaves no style
- * behind: when it ends, the grid is as tall as its cards again.
- */
-const easeHeight = (
-  grid: HTMLElement,
-  from: number,
-  to: number,
-  fill: FillMode = 'none',
-) =>
-  grid.animate(
-    [
-      { height: `${from}px`, overflow: 'clip' },
-      { height: `${to}px`, overflow: 'clip' },
-    ],
-    {
-      duration: Math.min(Math.max(Math.abs(to - from) * 0.4, 450), 950),
-      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-      fill,
-    },
-  );
-
-/** A list that is folding away: its animation, and what keeps the button still. */
-interface Folding {
-  animation: Animation;
-  hold: () => void;
-}
-
 interface ProjectsPanelProps {
   side: Side;
   onOpen: (project: ProjectCardViewModel) => void;
@@ -61,15 +33,8 @@ interface ProjectsPanelProps {
 const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
   const { locale } = useLanguage();
   const [category, setCategory] = useState<ProjectCategory>(GROUPS[side][0]);
-  // `expanded` is what was asked for; `open` is whether the cards past the
-  // first ones are on the page. They differ while the list folds away.
-  const [expanded, setExpanded] = useState(false);
-  const [open, setOpen] = useState(false);
-  const gridRef = useRef<HTMLUListElement>(null);
-  const moreRef = useRef<HTMLDivElement>(null);
-  /** The height the grid had before the change that is being shown. */
-  const heightBefore = useRef<number | null>(null);
-  const folding = useRef<Folding | null>(null);
+  const { listRef, anchorRef, expanded, open, showAll, showFewer, reset } =
+    useFoldingList<HTMLUListElement, HTMLDivElement>(FIRST_CARDS, category);
   const groups = useMemo(
     () =>
       GROUPS[side].map((id) => ({
@@ -80,100 +45,6 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
   );
   const projects = groups.find((group) => group.id === category)?.projects ?? [];
   const shown = open ? projects : projects.slice(0, FIRST_CARDS);
-
-  // After the cards change (more of them, or another group), the grid grows
-  // or shrinks to its new height instead of jumping to it.
-  useLayoutEffect(() => {
-    const grid = gridRef.current;
-    const from = heightBefore.current;
-    const fold = folding.current;
-
-    heightBefore.current = null;
-    folding.current = null;
-
-    // The folded list held its last height until its cards were gone. Now
-    // they are: let go of it, with the button still in its place.
-    if (fold) {
-      fold.animation.cancel();
-      fold.hold();
-    }
-
-    if (!grid || from === null || prefersReducedMotion()) {
-      return;
-    }
-
-    const to = grid.offsetHeight;
-
-    if (Math.abs(to - from) > 1) {
-      easeHeight(grid, from, to);
-    }
-  }, [open, category]);
-
-  const remember = () => {
-    heightBefore.current = gridRef.current?.offsetHeight ?? null;
-  };
-
-  const showAll = () => {
-    remember();
-    setExpanded(true);
-    setOpen(true);
-  };
-
-  // The list folds up towards its first cards while the button stays where
-  // it is on the screen; only then do the other cards leave the page.
-  const showFewer = () => {
-    const grid = gridRef.current;
-    const more = moreRef.current;
-    const last = grid?.children[FIRST_CARDS - 1];
-
-    setExpanded(false);
-
-    if (!grid || !more || !last) {
-      setOpen(false);
-
-      return;
-    }
-
-    const from = grid.offsetHeight;
-    const to =
-      last.getBoundingClientRect().bottom - grid.getBoundingClientRect().top;
-    const buttonTop = more.getBoundingClientRect().top;
-    const hold = () => {
-      const drift = more.getBoundingClientRect().top - buttonTop;
-
-      if (Math.abs(drift) > 0.5) {
-        window.scrollBy({ top: drift, behavior: 'instant' });
-      }
-    };
-
-    const animation = easeHeight(
-      grid,
-      from,
-      to,
-      'forwards',
-    );
-
-    folding.current = { animation, hold };
-
-    if (prefersReducedMotion()) {
-      animation.finish();
-      setOpen(false);
-
-      return;
-    }
-
-    let frame = requestAnimationFrame(function follow() {
-      hold();
-      frame = requestAnimationFrame(follow);
-    });
-
-    animation.finished
-      .catch(() => undefined)
-      .then(() => {
-        cancelAnimationFrame(frame);
-        setOpen(false);
-      });
-  };
 
   return (
     <div className='projects'>
@@ -194,13 +65,8 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
               type='button'
               aria-pressed={category === group.id}
               onClick={() => {
-                // A list caught folding is dropped where it is.
-                folding.current?.animation.cancel();
-                folding.current = null;
-                remember();
+                reset();
                 setCategory(group.id);
-                setExpanded(false);
-                setOpen(false);
               }}
             >
               {projectsCopy.categories[group.id][locale]}
@@ -208,7 +74,7 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
             </button>
           ))}
         </div>
-        <ul className='projects__grid' ref={gridRef}>
+        <ul className='projects__grid' ref={listRef}>
           {shown.map((project, index) => (
             <li
               key={project.id}
@@ -220,7 +86,7 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
           ))}
         </ul>
         {projects.length > FIRST_CARDS && (
-          <div className='projects__more' ref={moreRef}>
+          <div className='projects__more' ref={anchorRef}>
             <Button
               aria-expanded={expanded}
               onClick={expanded ? showFewer : showAll}

@@ -1,0 +1,67 @@
+@use '../../styles/theme' as *;
+
+// Colours and measures can be set from where the group stands:
+// `--segmented-pill` and `--segmented-on` for the chosen button, and
+// `--segmented-pad`, `--segmented-size` and `--segmented-spacing` for all.
+.segmented {
+  position: relative;
+  display: flex;
+  flex: none;
+  font-family: $mono;
+  font-size: var(--segmented-size, 0.78rem);
+  letter-spacing: var(--segmented-spacing, 0.1em);
+  text-transform: uppercase;
+
+  // The pill under the chosen button.
+  &::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--pill-width, 0);
+    background-color: var(--segmented-pill, currentColor);
+    content: '';
+    transform: translateX(var(--pill-x, 0));
+    transition:
+      transform $settle,
+      width $settle;
+  }
+
+  button {
+    position: relative;
+    padding: var(--segmented-pad, 8px 10px);
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    color: inherit;
+    font-weight: 500;
+    // Not much lower: these are small letters.
+    opacity: 0.82;
+    transition:
+      color 0.35s,
+      opacity 0.35s;
+
+    & + button {
+      border-left: 0;
+    }
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &[aria-pressed='true'] {
+      color: var(--segmented-on, inherit);
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segmented::before,
+  .segmented button {
+    transition: none;
+  }
+}

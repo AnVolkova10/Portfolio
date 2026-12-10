@@ -1,0 +1,73 @@
+import { describe, expect, it } from 'vitest';
+import { validateProjects } from './validateProjects';
+
+const text = (value: string) => ({ es: value, en: value });
+
+const project = (changes: Record<string, unknown> = {}) => ({
+  id: 'sample',
+  slug: 'sample-project',
+  status: 'published',
+  category: 'professional',
+  featured: false,
+  order: 1,
+  date: '2026-05',
+  aiAssisted: false,
+  title: text('Sample'),
+  summary: text('A sample project.'),
+  role: text('Frontend Developer'),
+  stack: ['React 18', 'TypeScript 5', 'Sass'],
+  card: {
+    title: text('Sample'),
+    description: text('A sample'),
+    stack: ['React', 'TypeScript'],
+  },
+  media: {
+    image: {
+      file: 'images/sample.webp',
+      width: 519,
+      height: 380,
+      alt: text('A sample cover'),
+    },
+  },
+  ...changes,
+});
+
+describe('validateProjects', () => {
+  it('accepts a complete project', () => {
+    expect(validateProjects([project()])).toHaveLength(1);
+  });
+
+  it('asks for every core technology to be in the stack', () => {
+    const card = { ...project().card, stack: ['React', 'Three.js'] };
+
+    expect(() => validateProjects([project({ card })])).toThrow(/Three\.js/);
+  });
+
+  it('asks a published project for its cover', () => {
+    const media = {
+      video: { url: 'https://example.com/video', title: text('A video') },
+    };
+
+    expect(() => validateProjects([project({ media })])).toThrow(
+      /media\.image/,
+    );
+  });
+
+  it('asks for the year and month of the project', () => {
+    expect(() => validateProjects([project({ date: '05/2026' })])).toThrow(
+      /YYYY-MM/,
+    );
+  });
+
+  it('asks an AI assisted project to say how', () => {
+    expect(() => validateProjects([project({ aiAssisted: true })])).toThrow(
+      /aiUsage/,
+    );
+  });
+
+  it('refuses two projects with the same id', () => {
+    expect(() =>
+      validateProjects([project(), project({ slug: 'another-slug' })]),
+    ).toThrow(/sample/);
+  });
+});
