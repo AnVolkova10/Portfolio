@@ -1573,8 +1573,8 @@
       "en": "Media Party 2025 — Tarjeta Inteligente"
     },
     "summary": {
-      "es": "Desarrollo integral de Tarjeta Inteligente, una activación de networking creada por Genosha para la Media Feria de Media Party 2025. Mediante un flujo mobile-first, las personas completaban su información y redes, tomaban una selfie y obtenían un perfil digital único. La aplicación mejoraba las bios con GPT-4o mini, generaba retratos con Gemini 2.5 Flash Image Preview, persistía los perfiles mediante Google Sheets y Apps Script y transmitía nuevas tarjetas en tiempo real a una pantalla interactiva del evento. Implementación end-to-end en Replit con Replit Agent 3, incluyendo frontend, backend, cámara, validaciones, descarga de tarjetas, QR de acceso, búsqueda y visualización en vivo.",
-      "en": "End-to-end development of Tarjeta Inteligente, a networking activation created by Genosha for the Media Party 2025 Media Fair. Through a mobile-first flow, attendees entered their information and social profiles, captured a selfie, and received a unique digital profile. The application enhanced bios with GPT-4o mini, generated portraits with Gemini 2.5 Flash Image Preview, persisted profiles through Google Sheets and Apps Script, and streamed new cards in real time to an interactive event display. Built end-to-end in Replit with Replit Agent 3, including frontend, backend, camera capture, validation, card downloads, access QR, search, and live visualization."
+      "es": "Tarjeta Inteligente es la activación de networking de Genosha para la Media Feria de Media Party 2025. Desde el celular, cada persona carga sus datos y sus redes, se saca una selfie y recibe una tarjeta de presentación con su bio mejorada por IA y un retrato profesional generado a partir de su foto; al instante la tarjeta aparece en la pantalla del stand. La construí de punta a punta en Replit, dirigiendo a Replit Agent 3 sobre los diseños del equipo: el flujo móvil, el backend en Flask, la cámara, la descarga de la tarjeta y la pantalla en vivo con buscador y QR. Las bios usan GPT-4o mini, los retratos Gemini 2.5 Flash Image Preview y los perfiles se guardan en Google Sheets.",
+      "en": "Tarjeta Inteligente is Genosha's networking activation for the Media Fair of Media Party 2025. On their phone, each person enters their details and socials, takes a selfie and gets a business card with their bio improved by AI and a professional portrait generated from their photo; the card shows up at once on the screen of the stand. I built it end to end in Replit, directing Replit Agent 3 over the team's designs: the mobile flow, the Flask backend, the camera, the card download and the live screen with search and a QR. Bios use GPT-4o mini, portraits Gemini 2.5 Flash Image Preview, and profiles are kept in Google Sheets."
     },
     "role": {
       "es": "Desarrolladora Full Stack — Desarrollo asistido con IA",
@@ -1600,21 +1600,59 @@
         "en": "Tarjeta Inteligente"
       },
       "description": {
-        "es": "Activación Full Stack de networking con IA",
-        "en": "AI-Powered Full Stack Networking Activation"
+        "es": "Tarjetas con retrato de IA en Media Party",
+        "en": "Cards with an AI portrait at Media Party"
       },
       "stack": ["Python", "Flask", "JavaScript", "Flask-SocketIO", "Gemini 2.5 Flash Image Preview"]
     },
     "media": {
       "image": {
-        "file": "images/projects/media-party-tarjeta-inteligente.png",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/media-party-tarjeta-inteligente.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Pantalla de bienvenida de Tarjeta Inteligente para Media Party 2025",
-          "en": "Tarjeta Inteligente welcome screen for Media Party 2025"
+          "es": "La pantalla del stand con una tarjeta recién llegada al feed y, adelante, el celular con esa misma tarjeta: retrato, nombre, red y bio",
+          "en": "The screen of the stand with a card that just reached the feed and, in front, the phone with that same card: portrait, name, social handle and bio"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/media-party-tarjeta-inteligente-start.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La pantalla del stand esperando perfiles y, adelante, un celular con la bienvenida de Tarjeta Inteligente",
+            "en": "The screen of the stand waiting for profiles and, in front, a phone with the welcome of Tarjeta Inteligente"
+          }
+        },
+        {
+          "file": "images/projects/media-party-tarjeta-inteligente-form.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La pantalla del stand esperando perfiles y, adelante, un celular con el formulario de datos y bio completo",
+            "en": "The screen of the stand waiting for profiles and, in front, a phone with the details and bio form filled in"
+          }
+        },
+        {
+          "file": "images/projects/media-party-tarjeta-inteligente.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La pantalla del stand con una tarjeta recién llegada al feed y, adelante, el celular con esa misma tarjeta: retrato, nombre, red y bio",
+            "en": "The screen of the stand with a card that just reached the feed and, in front, the phone with that same card: portrait, name, social handle and bio"
+          }
+        },
+        {
+          "file": "images/projects/media-party-tarjeta-inteligente-detail.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La pantalla del stand con el detalle de un perfil abierto y, adelante, el celular con la tarjeta lista para descargar",
+            "en": "The screen of the stand with the detail of a profile open and, in front, the phone with the card ready to download"
+          }
+        }
+      ]
     },
     "references": [
       {
