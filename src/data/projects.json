@@ -1762,8 +1762,8 @@
       "en": "Nitrofert — ARIA 360"
     },
     "summary": {
-      "es": "ARIA 360 es el asistente por voz de Nitrosoil para el programa Santander Agro360, en Colombia: una pantalla tipo kiosco con la que se conversa hablando. Integré el agente de voz de ElevenLabs en la aplicación web: el micrófono y el audio en tiempo real, la palabra que lo despierta, los subtítulos que se escriben mientras habla, los estados de escuchar y pensar, el cierre con un QR y la recuperación cuando algo falla.",
-      "en": "ARIA 360 is Nitrosoil's voice assistant for the Santander Agro360 programme, in Colombia: a kiosk screen you talk to. I integrated the ElevenLabs voice agent into the web application: the microphone and real-time audio, the wake word, the captions typed out while it speaks, the listening and thinking states, the QR code that closes the conversation and the recovery when something fails."
+      "es": "ARIA 360 es el asistente por voz de Nitrosoil para el programa Santander Agro360, en Colombia: una pantalla tipo kiosco con la que se conversa hablando. Su primera versión se llamó IngeDATI. Integré el agente de voz de ElevenLabs en la aplicación web: el micrófono y el audio en tiempo real, la palabra que lo despierta, los subtítulos que se escriben mientras habla, los estados de escuchar y pensar, el cierre con un QR y la recuperación cuando algo falla.",
+      "en": "ARIA 360 is Nitrosoil's voice assistant for the Santander Agro360 programme, in Colombia: a kiosk screen you talk to. Its first version was called IngeDATI. I integrated the ElevenLabs voice agent into the web application: the microphone and real-time audio, the wake word, the captions typed out while it speaks, the listening and thinking states, the QR code that closes the conversation and the recovery when something fails."
     },
     "role": {
       "es": "Desarrolladora Frontend — Integración de IA por voz",
