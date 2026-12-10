@@ -110,6 +110,9 @@
     font-size: clamp(1.3rem, 2.3vw, 1.95rem);
     font-style: italic;
     line-height: 1.5;
+    // A squared block, like the story of a project in its detail view.
+    text-align: justify;
+    text-wrap: pretty;
 
     b {
       font-weight: 700;
