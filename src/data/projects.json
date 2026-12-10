@@ -1822,8 +1822,8 @@
       "en": "Conexión YPF — WebLens"
     },
     "summary": {
-      "es": "Desarrollo principal del frontend mobile-first de Conexión YPF — WebLens, una experiencia que utiliza la cámara del teléfono para detectar objetos y revelar sus conexiones con la energía, la logística y la innovación de YPF. Construcción de la arquitectura React, flujos de permisos y cámara, lens en tiempo real, bounding boxes, estados de validación, colección de Conexiones, detalles enriquecidos mediante una API de IA, exportación de resúmenes en PNG, soporte ES/EN, analytics y estados de error. Integración en navegador del pipeline TensorFlow.js y MediaPipe desarrollado por el equipo especializado de Computer Vision, junto con un trabajo intensivo de rendimiento, memoria, estabilidad y recuperación del runtime en iPhone.",
-      "en": "Primary frontend development of Conexión YPF — WebLens, a mobile-first experience that uses the phone camera to detect objects and reveal their connections to YPF's energy, logistics, and innovation ecosystem. Built the React architecture, camera and permission flows, real-time lens, bounding boxes, validation states, Connections collection, AI-enriched details, PNG summary exports, Spanish and English support, analytics, and error states. Integrated the TensorFlow.js and MediaPipe pipeline developed by the specialized Computer Vision team into the browser, alongside extensive work on iPhone performance, memory management, runtime stability, and recovery."
+      "es": "Conexión YPF WebLens: apuntás la cámara del celular a un objeto y la web te muestra cuánto de YPF hay en él, en materiales, logística, energía e innovación. Desarrollé el frontend móvil completo: la cámara y sus permisos, el visor en tiempo real con el recuadro sobre cada objeto, la colección de conexiones y sus fichas, en español y en inglés. Integré en el navegador la detección de objetos que hizo el equipo de visión por computadora, con TensorFlow.js y MediaPipe, y trabajé a fondo el rendimiento, la memoria y la estabilidad en iPhone.",
+      "en": "Conexión YPF WebLens: point your phone camera at an object and the web page shows how much of YPF is in it, in materials, logistics, energy and innovation. I built the whole mobile frontend: the camera and its permissions, the real-time viewfinder with the box around each object, the collection of connections and their cards, in Spanish and in English. I integrated in the browser the object detection built by the computer vision team, with TensorFlow.js and MediaPipe, and worked in depth on performance, memory and stability on iPhone."
     },
     "role": {
       "es": "Desarrolladora Frontend — Experiencia móvil e integración de Computer Vision",
@@ -1851,21 +1851,59 @@
         "en": "Conexión YPF: WebLens"
       },
       "description": {
-        "es": "Frontend móvil, Computer Vision e integración con IA",
-        "en": "Mobile Frontend, Computer Vision & AI Integration"
+        "es": "Tu cámara encuentra a YPF en cada objeto",
+        "en": "Your camera finds YPF in every object"
       },
       "stack": ["React", "TypeScript", "TensorFlow.js", "Zustand", "MediaPipe Tasks Vision"]
     },
     "media": {
       "image": {
         "file": "images/projects/ypf-conexion-weblens.jpg",
-        "width": 519,
-        "height": 380,
+        "width": 1230,
+        "height": 900,
         "alt": {
           "es": "Conexión YPF WebLens detectando anteojos desde la cámara de un teléfono",
           "en": "Conexión YPF WebLens detecting glasses through a phone camera"
         }
       },
+      "gallery": [
+        {
+          "file": "images/projects/ypf-conexion-weblens.jpg",
+          "width": 1230,
+          "height": 900,
+          "alt": {
+            "es": "Conexión YPF WebLens detectando anteojos desde la cámara de un teléfono",
+            "en": "Conexión YPF WebLens detecting glasses through a phone camera"
+          }
+        },
+        {
+          "file": "images/projects/ypf-conexion-weblens-start.jpg",
+          "width": 1230,
+          "height": 900,
+          "alt": {
+            "es": "Dos celulares con el inicio de Conexión YPF: la invitación a descubrir conexiones y el aviso de que YPF está en 8 de cada 10 objetos",
+            "en": "Two phones with the start of Conexión YPF: the invitation to discover connections and the note that YPF is in 8 of every 10 objects"
+          }
+        },
+        {
+          "file": "images/projects/ypf-conexion-weblens-mate.jpg",
+          "width": 1230,
+          "height": 900,
+          "alt": {
+            "es": "Un mate sobre un escritorio y dos celulares: uno lo está detectando con la cámara y el otro muestra su conexión con YPF",
+            "en": "A mate on a desk and two phones: one is detecting it with the camera and the other shows its connection with YPF"
+          }
+        },
+        {
+          "file": "images/projects/ypf-conexion-weblens-found.jpg",
+          "width": 1230,
+          "height": 900,
+          "alt": {
+            "es": "Tres celulares con conexiones encontradas: Franco Colapinto reconocido por la cámara, su ficha y la de la camiseta argentina",
+            "en": "Three phones with connections found: Franco Colapinto recognised by the camera, his card and the card of the Argentina jersey"
+          }
+        }
+      ],
       "video": {
         "url": "https://drive.google.com/file/d/1kPd7-TB_2lVbRnbm9zCqABI0Ewa_jhal/view?usp=sharing",
         "title": {
