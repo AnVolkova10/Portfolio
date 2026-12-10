@@ -23,8 +23,8 @@
       "en": "CONMEBOL Museum — Interactive Experiences"
     },
     "summary": {
-      "es": "Desarrollo principal del frontend de Content Wall para el Museo CONMEBOL, una instalación táctil multipantalla con contenido administrado desde CMS, soporte en español, inglés y portugués, integración con pulseras NFC y una experiencia «Momento WOW» personalizada por país. Desarrollo adicional de la galería operativa de Magic Mirror Shirts y trabajo transversal sobre las demás experiencias. Durante aproximadamente nueve días en Luque, Paraguay, representación técnica frontend onsite para la puesta en marcha digital de las seis experiencias, con despliegues, integraciones y resolución de incidencias críticas para la reinauguración.",
-      "en": "Primary frontend development of the CONMEBOL Museum Content Wall, a multi-screen touch installation featuring CMS-managed content, Spanish, English, and Portuguese support, NFC wristband integration, and a country-specific ‘WOW Moment’. Additional development of the Magic Mirror Shirts operational gallery and cross-project work across the remaining experiences. Approximately nine days in Luque, Paraguay, as the on-site frontend technical representative for the digital launch of all six experiences, handling deployments, integrations, and critical issue resolution ahead of the museum reopening."
+      "es": "El Museo CONMEBOL, en Paraguay, reabrió con seis experiencias interactivas que cada visitante activa con una pulsera NFC. Desarrollé el Content Wall: un muro táctil de varias pantallas con la historia del fútbol sudamericano, en español, inglés y portugués, con un «Momento WOW» según el país de cada visitante. Después estuve unos nueve días en el museo representando al equipo frontend: integré, corregí y pulí las demás experiencias (la trivia, el VAR, los espejos de poses y de camisetas, los tótems de entrada y de despedida) hasta la reinauguración. También trabajé en el mail que cada persona recibe con el resumen de su visita.",
+      "en": "The CONMEBOL Museum, in Paraguay, reopened with six interactive experiences that each visitor starts with an NFC wristband. I built the Content Wall: a multi-screen touch wall with the history of South American football, in Spanish, English and Portuguese, with a «WOW moment» that depends on each visitor's country. Then I spent about nine days at the museum representing the frontend team: I integrated, fixed and polished the other experiences (the trivia, the VAR, the pose and jersey mirrors, the welcome and farewell totems) until the reopening. I also worked on the email each person receives with the summary of their visit."
     },
     "role": {
       "es": "Desarrolladora Frontend y referente técnica onsite",
@@ -53,21 +53,86 @@
         "en": "CONMEBOL Museum"
       },
       "description": {
-        "es": "Content Wall y soporte onsite para seis experiencias",
-        "en": "Content Wall & On-site Support for Six Experiences"
+        "es": "Muro táctil y seis experiencias, en el museo",
+        "en": "Touch wall and six experiences, on site"
       },
       "stack": ["React", "TypeScript", "Sass", "NFC", "REST APIs"]
     },
     "media": {
       "image": {
-        "file": "images/projects/conmebol-museum-content-wall.webp",
-        "width": 800,
-        "height": 453,
+        "file": "images/projects/conmebol-museum.jpg",
+        "width": 1230,
+        "height": 900,
         "alt": {
-          "es": "Content Wall y trofeos exhibidos en el Museo CONMEBOL",
-          "en": "Content Wall and trophies displayed at the CONMEBOL Museum"
+          "es": "El Content Wall del Museo CONMEBOL detrás de la copa de la CONMEBOL Copa América",
+          "en": "The Content Wall of the CONMEBOL Museum behind the CONMEBOL Copa América trophy"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/conmebol-museum.jpg",
+          "width": 1230,
+          "height": 900,
+          "alt": {
+            "es": "El Content Wall del Museo CONMEBOL detrás de la copa de la CONMEBOL Copa América",
+            "en": "The Content Wall of the CONMEBOL Museum behind the CONMEBOL Copa América trophy"
+          }
+        },
+        {
+          "file": "images/projects/conmebol-museum-trivia.jpg",
+          "width": 1230,
+          "height": 900,
+          "alt": {
+            "es": "Ángela jugando la trivia del museo en una pantalla táctil, después de activarla con su pulsera",
+            "en": "Ángela playing the museum trivia on a touch screen, after starting it with her wristband"
+          }
+        },
+        {
+          "file": "images/projects/conmebol-museum-var.jpg",
+          "width": 1230,
+          "height": 900,
+          "alt": {
+            "es": "La experiencia del VAR en una mesa táctil: una jugada en pausa y la pregunta sobre qué decidió el equipo arbitral",
+            "en": "The VAR experience on a touch table: a paused play and the question about what the refereeing team decided"
+          }
+        },
+        {
+          "file": "images/projects/conmebol-museum-mirror.jpg",
+          "width": 1230,
+          "height": 900,
+          "alt": {
+            "es": "Una persona imitando la pose de una futbolista frente al espejo de poses del museo",
+            "en": "A person copying a footballer's pose in front of the museum's pose mirror"
+          }
+        },
+        {
+          "file": "images/projects/conmebol-museum-jerseys.jpg",
+          "width": 1230,
+          "height": 900,
+          "alt": {
+            "es": "La tablet del espejo de camisetas, con las camisetas de la selección para elegir",
+            "en": "The tablet of the jersey mirror, with the national team jerseys to choose from"
+          }
+        },
+        {
+          "file": "images/projects/conmebol-museum-mail.jpg",
+          "width": 1230,
+          "height": 900,
+          "alt": {
+            "es": "El mail con el resumen de la visita en dos celulares: la tarjeta del visitante y sus resultados en la trivia y el VAR",
+            "en": "The email with the summary of the visit on two phones: the visitor's card and their results in the trivia and the VAR"
+          }
+        },
+        {
+          "file": "images/projects/conmebol-museum-bye.jpg",
+          "width": 1230,
+          "height": 900,
+          "alt": {
+            "es": "El tótem de despedida diciendo «¡Hasta la próxima, Ángela Curzi!», con la bandera de Paraguay afuera",
+            "en": "The farewell totem saying «¡Hasta la próxima, Ángela Curzi!», with the flag of Paraguay outside"
+          }
+        }
+      ]
     },
     "links": {
       "demo": "https://www.youtube.com/watch?v=esPBrjt4BNc",

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { prefersReducedMotion } from '../../utils/prefersReducedMotion';
 
 /** How long each picture stays before the next one comes in. */
-export const TURN_MS = 3200;
+export const TURN_MS = 2000;
 
 interface Turn {
   current: number;
