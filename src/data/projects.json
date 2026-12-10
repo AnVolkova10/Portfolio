@@ -5,7 +5,7 @@
     "status": "published",
     "category": "professional",
     "featured": true,
-    "order": 2,
+    "order": 3,
     "date": "2024-03",
     "client": "CONMEBOL",
     "productionCompany": "MUDE Museos Deportivos",
@@ -102,8 +102,8 @@
     "slug": "river-museum-interactive-content-wall",
     "status": "published",
     "category": "professional",
-    "featured": true,
-    "order": 3,
+    "featured": false,
+    "order": 7,
     "date": "2024-10",
     "client": "Club Atlético River Plate / Museo River",
     "productionCompany": "MUDE Museos Deportivos",
@@ -393,8 +393,8 @@
     "slug": "genosha-web-gen-3-interactive-website",
     "status": "published",
     "category": "professional",
-    "featured": false,
-    "order": 13,
+    "featured": true,
+    "order": 6,
     "date": "2022-11",
     "client": "Genosha",
     "company": "Genosha",
@@ -404,8 +404,8 @@
       "en": "Web Gen 3.0 — Genosha Interactive Website"
     },
     "summary": {
-      "es": "Desarrollo colaborativo del sitio institucional interactivo de Genosha. Implementación de la primera secuencia 3D protagonizada por Genoshi, trabajando sobre sus animaciones, salida de la caja, desplazamiento, cámara y navegación mediante scroll, además de tótems, botones, paneles de proyectos, contenido desde API, traducciones y adaptación desktop/mobile. Participación central en el frontend y la lógica interactiva inicial, seguida por mantenimiento evolutivo transversal: actualización del catálogo de proyectos y resolución de bugs de animación, audio, responsive, accesibilidad, analytics, contacto, cookies y navegación. En 2024, integración de una renovación importante de las escenas 3D, tótems, palabras, pirámides, videos y rendimiento; último mantenimiento registrado en marzo de 2025.",
-      "en": "Collaborative development of Genosha's interactive corporate website. Implementation of the first 3D sequence starring Genoshi, working on the cat's animations, emergence from the box, movement, camera, and scroll-driven navigation, as well as totems, buttons, project panels, API-driven content, translations, and desktop/mobile adaptations. A central contribution to the initial frontend and interaction logic, followed by cross-cutting evolutionary maintenance: updating the project catalogue and fixing animation, audio, responsive, accessibility, analytics, contact, cookie, and navigation issues. In 2024, integration of a major update to the 3D scenes, totems, words, pyramids, videos, and performance, with the latest recorded maintenance completed in March 2025."
+      "es": "El sitio de Genosha es un mundo 3D que se recorre con el scroll, con Genoshi, el gato de la agencia, como guía. Dentro del equipo frontend, desarrollé su primera secuencia: la salida de la caja, el andar del personaje, la cámara y la navegación, con Three.js y React Three Fiber. También trabajé en los tótems y los paneles de proyectos, en el contenido que llega de la API y en la versión para celular. Después lo mantuve hasta 2025: sumé proyectos, corregí errores y, en 2024, integré la renovación de sus escenas 3D.",
+      "en": "The Genosha site is a 3D world explored by scrolling, with Genoshi, the agency's cat, as its guide. Within the frontend team, I built its first sequence: the jump out of the box, the character's walk, the camera and the navigation, with Three.js and React Three Fiber. I also worked on the totems and the project panels, on the content that comes from the API and on the phone version. Then I maintained it until 2025: I added projects, fixed bugs and, in 2024, integrated the renewal of its 3D scenes."
     },
     "role": {
       "es": "Desarrolladora Frontend — Interacción 3D y mantenimiento evolutivo",
@@ -431,25 +431,54 @@
     ],
     "card": {
       "title": {
-        "es": "Web Gen 3.0",
-        "en": "Web Gen 3.0"
+        "es": "Genosha: sitio 3D",
+        "en": "Genosha: 3D website"
       },
       "description": {
-        "es": "Frontend, WebGL e interacción 3D",
-        "en": "Frontend, WebGL & 3D Interaction"
+        "es": "Un mundo 3D que se recorre con el scroll",
+        "en": "A 3D world explored by scrolling"
       },
       "stack": ["Next.js", "React", "Three.js", "React Three Fiber", "Styled Components"]
     },
     "media": {
       "image": {
-        "file": "images/projects/web-gen-3.jpg",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/web-gen-3-world.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Escena tridimensional del sitio Web Gen 3.0 de Genosha con Genoshi y los proyectos de la agencia",
-          "en": "Three-dimensional scene from Genosha's Web Gen 3.0 website featuring Genoshi and the agency's projects"
+          "es": "El sitio de Genosha en el navegador: el mundo 3D con sus tótems y portales, y Genoshi caminando hacia ellos",
+          "en": "The Genosha site in the browser: the 3D world with its totems and portals, and Genoshi walking towards them"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/web-gen-3-box.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El sitio de Genosha en el navegador: Genoshi, el gato de la agencia, salta de su caja al empezar el recorrido",
+            "en": "The Genosha site in the browser: Genoshi, the agency's cat, jumps out of its box as the journey starts"
+          }
+        },
+        {
+          "file": "images/projects/web-gen-3-world.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El sitio de Genosha en el navegador: el mundo 3D con sus tótems y portales, y Genoshi caminando hacia ellos",
+            "en": "The Genosha site in the browser: the 3D world with its totems and portals, and Genoshi walking towards them"
+          }
+        },
+        {
+          "file": "images/projects/web-gen-3-portal.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El sitio de Genosha en el navegador: el portal de un proyecto, con su botón para ver más",
+            "en": "The Genosha site in the browser: the portal of a project, with its button to see more"
+          }
+        }
+      ]
     },
     "links": {
       "live": "https://www.genosha.com/",
@@ -1693,7 +1722,7 @@
     "status": "published",
     "category": "professional",
     "featured": true,
-    "order": 1,
+    "order": 4,
     "date": "2026-05",
     "client": "YPF",
     "company": "Genosha",
@@ -1781,7 +1810,7 @@
     "status": "published",
     "category": "professional",
     "featured": true,
-    "order": 0,
+    "order": 1,
     "date": "2026-12",
     "client": "Plim Plim / Spiritum",
     "company": "Genosha",
@@ -1878,7 +1907,7 @@
     "status": "published",
     "category": "professional",
     "featured": true,
-    "order": 0,
+    "order": 2,
     "date": "2026-10",
     "client": "belo / Mastercard",
     "company": "Genosha",
@@ -2084,8 +2113,8 @@
     "slug": "mastercard-banco-ciudad-pedile-una-vez-mas",
     "status": "published",
     "category": "professional",
-    "featured": false,
-    "order": 17,
+    "featured": true,
+    "order": 5,
     "date": "2026-06",
     "client": "Mastercard / Banco Ciudad / Buepp",
     "company": "Genosha",
@@ -2102,8 +2131,8 @@
       "en": "Mastercard + Banco Ciudad — Pedile una vez más"
     },
     "summary": {
-      "es": "Desarrollo integral del frontend de las dos aplicaciones de la activación phygital Pedile una vez más para Mastercard y Banco Ciudad/Buepp. La experiencia web mobile, iniciada mediante un QR dinámico del tótem, permitía validar la participación, ingresar un CBU, dejar un mensaje para Lionel Messi, registrar el nombre y completar un flujo separado para reclamar estampitas doradas, con validaciones locales, integración REST, estados de moderación, métricas GA4 y recuperación ante errores. La aplicación vertical del tótem coordinaba el QR, el feed de mensajes, promociones dinámicas, estados y tiempos de participación, animaciones, Socket.IO y la comunicación con el servidor local del dispenser para confirmar o rechazar la entrega física. El trabajo propio abarcó los dos frontends y sus integraciones; no incluyó backend, Arduino, hardware ni soporte onsite.",
-      "en": "End-to-end frontend development of both applications for Mastercard and Banco Ciudad/Buepp's Pedile una vez más phygital activation. The mobile web experience, launched through a dynamic QR code on the totem, handled participation validation, CBU entry, messages for Lionel Messi, participant names, and a separate golden-stamp claim flow, with local validation, REST integration, moderation states, GA4 analytics, and error recovery. The vertical totem application coordinated the QR code, message feed, dynamic promotions, participation states and timing, animations, Socket.IO, and communication with the local dispenser server to confirm or reject physical delivery. My work covered both frontends and their integrations; it did not include the backend, Arduino, hardware, or on-site support."
+      "es": "La activación «Pedile una vez más» de Mastercard y Banco Ciudad: el QR del tótem abre una web en el celular, cada persona deja ahí su mensaje para Messi y, cuando el tótem lo confirma, el dispenser le entrega una estampita de edición limitada. Desarrollé los dos frontends completos. La web móvil, con sus validaciones, la integración con la API y las métricas. Y la aplicación vertical del tótem, que maneja el QR, el muro de mensajes, los tiempos de cada participación y la comunicación en tiempo real con el servidor y con el dispenser.",
+      "en": "The «Pedile una vez más» activation for Mastercard and Banco Ciudad: the QR code on the totem opens a web page on the phone, each person leaves a message for Messi there and, once the totem confirms it, the dispenser hands over a limited-edition stamp. I built both frontends end to end. The mobile web, with its validations, the API integration and the metrics. And the portrait totem application, which runs the QR code, the wall of messages, the timing of each turn and the real-time communication with the server and with the dispenser."
     },
     "role": {
       "es": "Desarrolladora Frontend principal — Web mobile y tótem interactivo",
@@ -2130,21 +2159,50 @@
         "en": "Pedile una vez más"
       },
       "description": {
-        "es": "Frontend integral de web mobile y tótem interactivo",
-        "en": "End-to-end Mobile Web & Interactive Totem Frontend"
+        "es": "Tótem con dispenser y web móvil, en vivo",
+        "en": "Totem with dispenser and mobile web, live"
       },
       "stack": ["React", "TypeScript", "Socket.IO", "Zustand", "Framer Motion"]
     },
     "media": {
       "image": {
-        "file": "images/projects/mastercard-pedile-una-vez-mas.jpg",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/mastercard-pedile-una-vez-mas-totem.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Tótem de la activación Pedile una vez más mostrando la confirmación de un mensaje y la web mobile en un teléfono",
-          "en": "Pedile una vez más activation totem showing a message confirmation and the mobile web experience on a phone"
+          "es": "El tótem de pie de la activación, con el QR y el muro de mensajes, y adelante un celular con la web móvil",
+          "en": "The standing totem of the activation, with the QR code and the wall of messages, and in front a phone with the mobile web"
         }
       },
+      "gallery": [
+        {
+          "file": "images/projects/mastercard-pedile-una-vez-mas-totem.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El tótem de pie de la activación, con el QR y el muro de mensajes, y adelante un celular con la web móvil",
+            "en": "The standing totem of the activation, with the QR code and the wall of messages, and in front a phone with the mobile web"
+          }
+        },
+        {
+          "file": "images/projects/mastercard-pedile-una-vez-mas-message.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El tótem en uso, con el tiempo que queda para participar, y adelante un celular con el mensaje para Messi ya escrito",
+            "en": "The totem in use, with the time left to take part, and in front a phone with the message for Messi already written"
+          }
+        },
+        {
+          "file": "images/projects/mastercard-pedile-una-vez-mas-stamp.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El tótem confirmando que el mensaje ya es parte del homenaje y, adelante, el celular avisando que se puede retirar la estampita",
+            "en": "The totem confirming that the message is now part of the tribute and, in front, the phone saying the stamp can be collected"
+          }
+        }
+      ],
       "video": {
         "url": "https://drive.google.com/file/d/13ttWjFKMWzdTcCZQ9lHeVTNmLqHduYSE/view?usp=sharing",
         "title": {
