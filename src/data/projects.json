@@ -1788,6 +1788,73 @@
     }
   },
   {
+    "id": "belo-mastercard-labitconf",
+    "slug": "belo-mastercard-agent-arena-labitconf-2026",
+    "status": "published",
+    "category": "professional",
+    "featured": true,
+    "order": 0,
+    "date": "2026-10",
+    "client": "Belo / Mastercard",
+    "company": "Genosha",
+    "aiAssisted": true,
+    "aiUsage": {
+      "tool": "Codex + Claude Code",
+      "model": "Claude Opus 5.5",
+      "purpose": {
+        "es": "Desarrollo full stack asistido bajo mi dirección: Codex en el arranque y Claude Code en el cierre, con decisiones escritas, pruebas automáticas y revisión cruzada entre los dos agentes.",
+        "en": "AI-assisted full-stack development under my direction: Codex at the start and Claude Code at the end, with written decisions, automated tests and cross-review between the two agents."
+      }
+    },
+    "title": {
+      "es": "Belo + Mastercard — Arena de Agentes en LABITCONF 2026",
+      "en": "Belo + Mastercard — Agent Arena at LABITCONF 2026"
+    },
+    "summary": {
+      "es": "La experiencia del stand de Belo y Mastercard en LABITCONF 2026, de cero al evento en 10 días. Quien pasaba por el stand escaneaba un QR, creaba su agente desde el celular, le daba una misión con saldo ficticio, aprobaba el plan y lo mandaba a la Arena de Agentes: la pantalla gigante donde todos los agentes trabajaban a la vista, en tiempo real. Mientras tanto se tomaba un café, y al volver veía el resultado y votaba las ideas de otros visitantes. Estuve a cargo del frontend, el backend, los datos y la publicación: web móvil y arena en React y TypeScript, servidor en Node.js con Express y Socket.IO, y Google Sheets como única base de datos. La arena está hecha con CSS y SVG, sin motor 3D. El texto libre pasa por una moderación automática, sin IA, y antes del evento probé el recorrido con cargas simuladas. Trabajé sobre el diseño y la UX que definió el equipo.",
+      "en": "The Belo and Mastercard stand experience at LABITCONF 2026, from zero to the event in 10 days. Visitors scanned a QR code, created their agent on their phone, gave it a mission with play money, approved its plan and sent it to the Agent Arena: the big screen where every agent worked in plain sight, in real time. Meanwhile they had a coffee, and when they came back they saw the result and voted on other visitors' ideas. I owned the frontend, the backend, the data and the deployment: mobile web and arena in React and TypeScript, a Node.js server with Express and Socket.IO, and Google Sheets as the only database. The arena is built with CSS and SVG, with no 3D engine. Free text goes through automatic moderation, with no AI, and before the event I tested the journey under simulated load. I worked from the design and UX defined by the team."
+    },
+    "role": {
+      "es": "Desarrolladora Full Stack — Frontend, backend, datos y publicación",
+      "en": "Full Stack Developer — Frontend, Backend, Data & Deployment"
+    },
+    "stack": [
+      "Vite 7",
+      "React 19",
+      "TypeScript 5.9",
+      "CSS Modules",
+      "SVG",
+      "Node.js",
+      "Express 5",
+      "Socket.IO",
+      "Google Sheets",
+      "Node test runner",
+      "Replit"
+    ],
+    "card": {
+      "title": {
+        "es": "Arena de Agentes",
+        "en": "Agent Arena"
+      },
+      "description": {
+        "es": "Web móvil y pantalla gigante sincronizadas en tiempo real",
+        "en": "Mobile web and big screen in sync, in real time"
+      },
+      "stack": ["React", "TypeScript", "Node.js", "Socket.IO", "Google Sheets"]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/belo-mastercard-labitconf.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "La Arena de Agentes en la pantalla del stand, con agentes trabajando, y la web móvil en un teléfono mostrando el plan que espera aprobación",
+          "en": "The Agent Arena on the stand screen, with agents at work, and the mobile web on a phone showing the plan awaiting approval"
+        }
+      }
+    }
+  },
+  {
     "id": "mastercard-pedile-una-vez-mas",
     "slug": "mastercard-banco-ciudad-pedile-una-vez-mas",
     "status": "published",
