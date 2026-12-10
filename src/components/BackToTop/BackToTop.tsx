@@ -1,6 +1,7 @@
 import './BackToTopStyles.scss';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { navCopy } from '../../data/copy';
+import { useScrollFrame } from '../../hooks/useScrollFrame';
 import { useLanguage } from '../../i18n/useLanguage';
 
 /** The button appears once this share of a window has been scrolled. */
@@ -15,42 +16,18 @@ export const BackToTop = () => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [shown, setShown] = useState(false);
 
-  useEffect(() => {
-    let frame = 0;
+  useScrollFrame(() => {
+    const root = document.documentElement;
+    const distance = root.scrollHeight - window.innerHeight;
+    const progress = distance > 0 ? window.scrollY / distance : 0;
 
-    const update = () => {
-      frame = 0;
-
-      const root = document.documentElement;
-      const distance = root.scrollHeight - window.innerHeight;
-      const progress = distance > 0 ? window.scrollY / distance : 0;
-
-      // Straight on the element: scrolling must not re-render anything.
-      buttonRef.current?.style.setProperty(
-        '--progress',
-        Math.min(Math.max(progress, 0), 1).toFixed(4),
-      );
-      setShown(window.scrollY > window.innerHeight * SHOW_AFTER);
-    };
-    const schedule = () => {
-      if (!frame) {
-        frame = requestAnimationFrame(update);
-      }
-    };
-    const observer = new ResizeObserver(schedule);
-
-    schedule();
-    observer.observe(document.body);
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-    };
-  }, []);
+    // Straight on the element: scrolling must not re-render anything.
+    buttonRef.current?.style.setProperty(
+      '--progress',
+      Math.min(Math.max(progress, 0), 1).toFixed(4),
+    );
+    setShown(window.scrollY > window.innerHeight * SHOW_AFTER);
+  });
 
   return (
     <button

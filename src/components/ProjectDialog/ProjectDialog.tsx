@@ -5,6 +5,7 @@ import { projectsCopy } from '../../data/copy';
 import { useLanguage } from '../../i18n/useLanguage';
 import { useSide } from '../../side/sideContext';
 import type { ProjectCardViewModel } from '../../types/project';
+import { Button } from '../Button/Button';
 
 interface ProjectDialogProps {
   project: ProjectCardViewModel | null;
@@ -148,17 +149,9 @@ export const ProjectDialog = ({ project: open, onClose }: ProjectDialogProps) =>
           {links.length > 0 && (
             <div className='project-dialog__links'>
               {links.map((link) => (
-                <a
-                  key={link.url}
-                  href={link.url}
-                  target='_blank'
-                  rel='noreferrer'
-                >
-                  {link.label[locale]} ↗
-                  <svg className='frame' aria-hidden='true'>
-                    <rect pathLength='1' />
-                  </svg>
-                </a>
+                <Button key={link.url} href={link.url} size='small' external>
+                  {link.label[locale]}
+                </Button>
               ))}
             </div>
           )}

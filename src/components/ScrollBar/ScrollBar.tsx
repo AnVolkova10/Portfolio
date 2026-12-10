@@ -1,40 +1,21 @@
 import './ScrollBarStyles.scss';
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import type { PointerEvent } from 'react';
+import { useScrollFrame } from '../../hooks/useScrollFrame';
 import { useLanguage } from '../../i18n/useLanguage';
 import { useSide } from '../../side/sideContext';
 import type { Locale } from '../../types/project';
+import { prefersReducedMotion } from '../../utils/prefersReducedMotion';
 
-/** What is shouted when the ball reaches the goal. */
-const SHOUT: Record<Locale, string> = { es: '¡GOL!', en: 'GOAL!' };
-/** The ball is in once this share of the page has been scrolled. */
+/** What is said when the ball reaches the goal. */
+const SHOUT: Record<Locale, string> = { es: '¡gol!', en: 'goal!' };
+/** The thumb has arrived once this share of the page has been scrolled. */
 const GOAL_AT = 0.985;
 /** Radius of the ball, in pixels: it turns one radian for each of them. */
 const BALL_RADIUS = 9;
 
-// Where the wave of Code is at a given height: pixels from the left of its
-// tile, until each of these heights. Must match the tile in the styles.
-const WAVE_PERIOD = 40;
-const WAVE_STEPS = [
-  [3, 10],
-  [7, 7],
-  [13, 5],
-  [17, 7],
-  [23, 10],
-  [27, 13],
-  [33, 15],
-  [37, 13],
-  [40, 10],
-];
-
-const waveAt = (y: number) => {
-  const at = ((y % WAVE_PERIOD) + WAVE_PERIOD) % WAVE_PERIOD;
-
-  return (WAVE_STEPS.find(([until]) => at < until) ?? WAVE_STEPS[0])[1];
-};
-
-const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** On Code the cursor moves like one: a whole step at a time. */
+const CURSOR_STEP = 4;
 
 interface Grab {
   startY: number;
@@ -42,9 +23,10 @@ interface Grab {
 }
 
 /**
- * The scrollbar of the page, drawn by the page: the wave of the dividers on
- * Code, with a bead that rides it and paints it as the page is read; a ball
- * that rolls down the touchline to the goal on Beyond code.
+ * The scrollbar of the page, drawn by the page. Both sides tell the same
+ * small story in their own hand: something goes down a line to where it
+ * belongs. On Code a text cursor steps down to the brace that closes the
+ * block; on Beyond code a ball rolls down the touchline to the goal.
  *
  * The page still scrolls on its own, by wheel, keys or touchpad: this only
  * shows where that scroll is, and lets the pointer take it there. It is for
@@ -57,66 +39,38 @@ export const ScrollBar = () => {
   const trackRef = useRef<HTMLDivElement>(null);
   const thumbRef = useRef<HTMLDivElement>(null);
   const grabRef = useRef<Grab | null>(null);
-  const scheduleRef = useRef<() => void>(() => {});
 
-  useEffect(() => {
-    let frame = 0;
+  const place = () => {
+    const bar = barRef.current;
+    const track = trackRef.current;
+    const thumb = thumbRef.current;
 
-    const update = () => {
-      frame = 0;
+    if (!bar || !track || !thumb) {
+      return;
+    }
 
-      const bar = barRef.current;
-      const track = trackRef.current;
-      const thumb = thumbRef.current;
+    const distance = document.documentElement.scrollHeight - window.innerHeight;
+    const progress =
+      distance > 0 ? Math.min(Math.max(window.scrollY / distance, 0), 1) : 0;
+    const top = progress * (track.clientHeight - thumb.offsetHeight);
+    const turn = prefersReducedMotion()
+      ? 0
+      : (top / BALL_RADIUS) * (180 / Math.PI);
 
-      if (!bar || !track || !thumb) {
-        return;
-      }
+    // Straight on the element: scrolling must not re-render anything.
+    bar.style.setProperty('--thumb-y', `${top.toFixed(1)}px`);
+    bar.style.setProperty(
+      '--thumb-step',
+      `${Math.round(top / CURSOR_STEP) * CURSOR_STEP}px`,
+    );
+    bar.style.setProperty('--turn', `${turn.toFixed(1)}deg`);
+    bar.dataset.goal = String(distance > 0 && progress > GOAL_AT);
+  };
 
-      const distance =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const progress =
-        distance > 0 ? Math.min(Math.max(window.scrollY / distance, 0), 1) : 0;
-      const top = progress * (track.clientHeight - thumb.offsetHeight);
-      // The middle of the thumb, from the top of the bar.
-      const middle = track.offsetTop + top + thumb.offsetHeight / 2;
-      const turn = prefersReducedMotion()
-        ? 0
-        : (top / BALL_RADIUS) * (180 / Math.PI);
-
-      // Straight on the element: scrolling must not re-render anything.
-      bar.style.setProperty('--thumb-y', `${top.toFixed(1)}px`);
-      bar.style.setProperty('--done', `${middle.toFixed(1)}px`);
-      bar.style.setProperty('--bead-x', `${waveAt(middle)}px`);
-      bar.style.setProperty('--turn', `${turn.toFixed(1)}deg`);
-      bar.dataset.goal = String(distance > 0 && progress > GOAL_AT);
-    };
-    const schedule = () => {
-      if (!frame) {
-        frame = requestAnimationFrame(update);
-      }
-    };
-    // The page changes height when the side does, without a scroll.
-    const observer = new ResizeObserver(schedule);
-
-    scheduleRef.current = schedule;
-    schedule();
-    observer.observe(document.body);
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-    };
-  }, []);
+  useScrollFrame(place);
 
   // Each side has its own track: place the thumb again when it changes.
-  useEffect(() => {
-    scheduleRef.current();
-  }, [side]);
+  useLayoutEffect(place, [side]);
 
   /** How far the page scrolls for each pixel the thumb travels. */
   const scrollPerPixel = () => {
@@ -186,8 +140,11 @@ export const ScrollBar = () => {
       aria-hidden='true'
     >
       <div className='scroll-bar__layer scroll-bar__layer--code'>
-        <span className='scroll-bar__wave scroll-bar__wave--rest' />
-        <span className='scroll-bar__wave scroll-bar__wave--done' />
+        <span className='scroll-bar__gutter' />
+        {/* A closing brace, in pixels: where the block ends. */}
+        <svg className='scroll-bar__brace' viewBox='0 0 12 18'>
+          <path d='M2 0h4v2h-4zM6 2h2v6h-2zM8 8h2v2h-2zM6 10h2v6h-2zM2 16h4v2h-4z' />
+        </svg>
       </div>
       <div className='scroll-bar__layer scroll-bar__layer--beyond'>
         <span className='scroll-bar__touchline' />
@@ -213,7 +170,7 @@ export const ScrollBar = () => {
           onPointerUp={onThumbUp}
           onPointerCancel={onThumbUp}
         >
-          <span className='scroll-bar__bead' />
+          <span className='scroll-bar__cursor' />
           <svg className='scroll-bar__ball' viewBox='-12 -12 24 24'>
             <circle r='11' />
             <polygon points='0,-4.6 4.4,-1.4 2.7,3.7 -2.7,3.7 -4.4,-1.4' />

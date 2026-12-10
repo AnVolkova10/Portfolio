@@ -8,17 +8,16 @@
   left: 0;
   z-index: 800;
   height: $nav-height;
-  // The bar is split at the line, like the page under it.
+  // The bar is split at the line, like the page under it. On the paper side
+  // it is a strip of card laid on the sheet: the same grain, one tone down.
   background: linear-gradient(
     90deg,
     $night 0,
     $night var(--split-x),
-    $paper var(--split-x),
-    $paper 100%
+    $card var(--split-x),
+    $card 100%
   );
 
-  // On the paper side the bar is the same sheet as the page: same grain, no
-  // edge between the two.
   &::before {
     position: absolute;
     top: 0;
@@ -26,6 +25,7 @@
     bottom: 0;
     left: var(--split-x);
     background-image: $grain;
+    box-shadow: 0 1px 0 rgb(28 24 21 / 10%);
     content: '';
   }
 
@@ -185,15 +185,19 @@
     transform: translateY(1.5px);
   }
 
+  // Everything in the bar is blended with what is behind it, and a plain red
+  // would come out as another colour. These are the colours that come out
+  // red: one over the night, one over the card.
   &__contact {
-    flex: none;
-    padding: 9px 16px;
-    border: 1px solid currentColor;
-    font-weight: 700;
+    --button-fill: #fff;
+    --button-text: #000;
+    --button-edge: rgb(228 68 92);
 
-    // No red edge here: the bar blends its colours with the page, and the
-    // red would come out as another colour.
-    @include curtain(#fff, #000, transparent);
+    flex: none;
+  }
+
+  [data-side='beyond'] &__contact {
+    --button-edge: rgb(15 164 123);
   }
 
   button.nav__menu {

@@ -1,15 +1,12 @@
 import './SideHandleStyles.scss';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { handleCall, sideCopy, sideUi } from '../../data/sides';
 import { useLanguage } from '../../i18n/useLanguage';
 import { pageWidth } from '../../utils/pageWidth';
-import {
-  otherSide,
-  SWAY_MS,
-  useSide,
-  type Side,
-} from '../../side/sideContext';
+import { otherSide, useSide, type Side } from '../../side/sideContext';
+import { useContactCut } from './useContactCut';
+import { useInvitation } from './useInvitation';
 
 /** Pixels the pointer must travel before a press counts as a drag. */
 const DRAG_THRESHOLD = 6;
@@ -19,20 +16,6 @@ const FLICK_SPEED = 0.6;
 const COLUMNS = 120;
 /** The timeline on the Beyond side lasts this many frames, at 24 a second. */
 const FRAMES = 240;
-/** Below this much room above the contact section, the line is gone. */
-const END_ROOM = 150;
-/** The invitation: how often the line sways, and how long its words stay. */
-const CALL_EVERY = 9500;
-const CALL_FIRST = 1400;
-const CALL_HOLD = 3800;
-/** Up to this width the words sit next to the picture, at the top of the page. */
-const SMALL_WIDTH = 860;
-/** There they are clear of the text only until the page moves this much. */
-const SMALL_TOP = 40;
-
-const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 interface DragState {
   startX: number;
   moved: boolean;
@@ -53,118 +36,21 @@ const timecode = (frames: number) =>
  */
 export const SideHandle = () => {
   const { locale } = useLanguage();
-  const { side, dragging, startDrag, dragTo, settle, sway, stopSway } =
-    useSide();
+  const { side, dragging, startDrag, dragTo, settle } = useSide();
   const rootRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<DragState | null>(null);
   const columnRef = useRef<HTMLSpanElement>(null);
   const timeRef = useRef<HTMLSpanElement>(null);
   const [used, setUsed] = useState(false);
-  const [atTop, setAtTop] = useState(true);
-  const [calling, setCalling] = useState(false);
 
   // Whoever has been to the other side, by any road, needs no invitation.
   if (side === 'beyond' && !used) {
     setUsed(true);
   }
 
-  const inviting = !used && side === 'code' && !dragging && atTop;
+  const calling = useInvitation(!used && side === 'code' && !dragging);
 
-  // The contact section is the same on both sides, so the line ends where it
-  // begins: the handle is cut at its top edge and rides it out of the window.
-  useEffect(() => {
-    const handle = rootRef.current;
-    const contact = document.getElementById('connect');
-    let frame = 0;
-
-    const update = () => {
-      frame = 0;
-
-      if (!handle) {
-        return;
-      }
-
-      const height = window.innerHeight;
-      const cut = contact
-        ? Math.min(
-            Math.max(height - contact.getBoundingClientRect().top, 0),
-            height,
-          )
-        : 0;
-
-      handle.style.setProperty('--cut', `${cut}px`);
-      handle.dataset.cut = String(cut > 0);
-      handle.dataset.ended = String(height - cut < END_ROOM);
-      setAtTop(
-        window.scrollY <
-          (window.innerWidth <= SMALL_WIDTH
-            ? SMALL_TOP
-            : height * 0.5),
-      );
-    };
-    const schedule = () => {
-      if (!frame) {
-        frame = requestAnimationFrame(update);
-      }
-    };
-    // The page changes height when the side does, without a scroll.
-    const observer = new ResizeObserver(schedule);
-
-    schedule();
-    observer.observe(document.body);
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-    };
-  }, []);
-
-  // On the first screen of Code, until the line is used, it sways now and
-  // then to show there is another side. Once it is back at rest, the
-  // invitation is written next to it.
-  useEffect(() => {
-    if (!inviting) {
-      return;
-    }
-
-    const still = prefersReducedMotion();
-    const timers: number[] = [];
-    const call = () => {
-      // With reduced motion the line stays put and the words come out once.
-      const wait = still ? 0 : SWAY_MS + 120;
-
-      if (!still) {
-        sway(Math.min(110, pageWidth() * 0.2));
-      }
-
-      timers.push(
-        window.setTimeout(() => setCalling(true), wait),
-        window.setTimeout(() => setCalling(false), wait + CALL_HOLD),
-      );
-    };
-    let loop: number | undefined;
-
-    timers.push(
-      window.setTimeout(() => {
-        call();
-
-        if (!still) {
-          loop = window.setInterval(call, CALL_EVERY);
-        }
-      }, CALL_FIRST),
-    );
-
-    return () => {
-      timers.forEach((timer) => window.clearTimeout(timer));
-      window.clearInterval(loop);
-      stopSway();
-      setCalling(false);
-    };
-  }, [inviting, sway, stopSway]);
+  useContactCut(rootRef);
 
   // Updated straight on the elements: a drag must not re-render the page.
   const showPosition = (clientX: number) => {

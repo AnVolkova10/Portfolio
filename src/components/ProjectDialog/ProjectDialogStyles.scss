@@ -333,16 +333,6 @@ html:has(.project-dialog[open]) {
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 28px;
-
-    a {
-      padding: 11px 18px;
-      border: 1.5px solid currentColor;
-      font-weight: 700;
-      text-decoration: none;
-
-      // These leave the site: they get the hover of their own.
-      @include drawn-frame;
-    }
   }
 }
 

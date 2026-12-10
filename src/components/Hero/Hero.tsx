@@ -6,6 +6,7 @@ import { useLanguage } from '../../i18n/useLanguage';
 import { otherSide, useSide, type Side } from '../../side/sideContext';
 import type { Locale } from '../../types/project';
 import { resolvePublicAsset } from '../../utils/resolvePublicAsset';
+import { Button } from '../Button/Button';
 import { Pair } from '../Pair/Pair';
 
 const BLOCKS = ['eyebrow', 'title', 'lead', 'tags', 'actions'] as const;
@@ -59,18 +60,14 @@ const renderBlock = (
     case 'actions':
       return ghost ? (
         <div className='hero__actions'>
-          <span className='hero__cta'>{copy.primaryCta[locale]}</span>
+          <span className='button button--regular'>
+            {copy.primaryCta[locale]}
+          </span>
           <span className='hero__switch'>{copy.switchCta[locale]}</span>
         </div>
       ) : (
         <div className='hero__actions'>
-          <a
-            className='hero__cta'
-            href='#projects'
-            data-label={copy.primaryCta[locale]}
-          >
-            {copy.primaryCta[locale]}
-          </a>
+          <Button href='#projects'>{copy.primaryCta[locale]}</Button>
           <button className='hero__switch' type='button' onClick={onSwitch}>
             {copy.switchCta[locale]}
           </button>

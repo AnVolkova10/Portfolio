@@ -3,8 +3,13 @@
 .contact {
   position: relative;
   padding: clamp(80px, 10vw, 140px) 0 clamp(56px, 6vw, 80px);
-  background-color: #17171a;
-  color: $night-text;
+  // The section is the same on both sides and stands outside them: it names
+  // its own colours for what it holds.
+  --fg: #{$night-text};
+  --bg: #17171a;
+
+  background-color: var(--bg);
+  color: var(--fg);
 
   &__inner {
     @include content-width;
@@ -117,20 +122,6 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 14px 22px;
-
-    button {
-      padding: 14px 30px;
-      border: 1.5px solid currentColor;
-      color: inherit;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-
-      @include curtain($night-text, #17171a);
-
-      &:disabled {
-        opacity: 0.6;
-      }
-    }
 
     p {
       font-size: 0.95rem;

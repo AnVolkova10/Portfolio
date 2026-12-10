@@ -9,10 +9,12 @@ import type {
   ProjectCardViewModel,
   ProjectCategory,
 } from '../../types/project';
+import { Button } from '../Button/Button';
 import { Divider } from '../Divider/Divider';
 import { Pair } from '../Pair/Pair';
 import { ProjectCard } from '../ProjectCard/ProjectCard';
 import { ProjectDialog } from '../ProjectDialog/ProjectDialog';
+import { prefersReducedMotion } from '../../utils/prefersReducedMotion';
 
 /** Which groups of the catalogue live on each side, in the order they show. */
 const GROUPS: Record<Side, ProjectCategory[]> = {
@@ -22,9 +24,6 @@ const GROUPS: Record<Side, ProjectCategory[]> = {
 
 /** Cards shown before "show all": two rows on a wide screen. */
 const FIRST_CARDS = 6;
-
-const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
  * Eases the height of the grid from one size to another. It leaves no style
@@ -67,7 +66,7 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
   const [expanded, setExpanded] = useState(false);
   const [open, setOpen] = useState(false);
   const gridRef = useRef<HTMLUListElement>(null);
-  const moreRef = useRef<HTMLButtonElement>(null);
+  const moreRef = useRef<HTMLDivElement>(null);
   /** The height the grid had before the change that is being shown. */
   const heightBefore = useRef<number | null>(null);
   const folding = useRef<Folding | null>(null);
@@ -221,22 +220,16 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
           ))}
         </ul>
         {projects.length > FIRST_CARDS && (
-          <button
-            className='projects__more'
-            type='button'
-            aria-expanded={expanded}
-            ref={moreRef}
-            data-label={
-              expanded
+          <div className='projects__more' ref={moreRef}>
+            <Button
+              aria-expanded={expanded}
+              onClick={expanded ? showFewer : showAll}
+            >
+              {expanded
                 ? projectsCopy.showLess[locale]
-                : `${projectsCopy.showAll[locale]} ${projects.length}`
-            }
-            onClick={expanded ? showFewer : showAll}
-          >
-            {expanded
-              ? projectsCopy.showLess[locale]
-              : `${projectsCopy.showAll[locale]} ${projects.length}`}
-          </button>
+                : `${projectsCopy.showAll[locale]} ${projects.length}`}
+            </Button>
+          </div>
         )}
       </div>
     </div>

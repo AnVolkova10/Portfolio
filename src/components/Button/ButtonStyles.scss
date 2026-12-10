@@ -1,0 +1,123 @@
+@use '../../styles/theme' as *;
+
+$cross: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+
+.button {
+  position: relative;
+  display: inline-block;
+  border: 1.5px solid currentColor;
+  color: inherit;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &--regular {
+    padding: 13px 22px;
+  }
+
+  &--small {
+    padding: 10px 17px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $red;
+    outline-offset: 4px;
+  }
+
+  // The curtain: a fill crosses the button behind a red edge, like the line
+  // crosses the page, and the label changes colour exactly where it passes.
+  // For that the label is drawn again on the fill, from `data-label`.
+  &--curtain {
+    overflow: hidden;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background-color: var(--button-fill, var(--fg));
+      color: var(--button-text, var(--bg));
+      // The second form gives the copy an empty spoken name where supported.
+      content: attr(data-label);
+      content: attr(data-label) / '';
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path $cross;
+    }
+
+    &::before {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -3px;
+      z-index: 1;
+      width: 3px;
+      background-color: var(--button-edge, #{$red});
+      content: '';
+      transition: left $cross;
+    }
+
+    &:hover:not(:disabled)::after,
+    &:focus-visible::after {
+      clip-path: inset(0);
+    }
+
+    &:hover:not(:disabled)::before,
+    &:focus-visible::before {
+      left: 100%;
+    }
+  }
+
+  // The frame: for links that leave the site. A red frame draws itself
+  // around the button and the label takes the accent.
+  &--frame {
+    border-color: color-mix(in srgb, currentColor 38%, transparent);
+    transition: color 0.4s;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--accent);
+    }
+  }
+
+  &__frame {
+    position: absolute;
+    inset: -1.5px;
+    width: calc(100% + 3px);
+    height: calc(100% + 3px);
+    overflow: visible;
+    pointer-events: none;
+
+    rect {
+      x: 1.25px;
+      y: 1.25px;
+      width: calc(100% - 2.5px);
+      height: calc(100% - 2.5px);
+      fill: none;
+      stroke: $red;
+      stroke-width: 2.5;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  &--frame:hover &__frame rect,
+  &--frame:focus-visible &__frame rect {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button::before,
+  .button::after,
+  .button__frame rect {
+    transition: none;
+  }
+}

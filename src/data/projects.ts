@@ -44,19 +44,6 @@ const formatDate = (date: string): string => {
   return `${month}/${year}`;
 };
 
-const formatStack = (stack: string[], locale: Locale): string => {
-  const localizedStack = stack.map((item) => translateStackItem(item, locale));
-
-  if (localizedStack.length === 1) {
-    return `${localizedStack[0]}.`;
-  }
-
-  const conjunction = locale === 'es' ? ' y ' : ' & ';
-  const firstItems = localizedStack.slice(0, -1).join(', ');
-
-  return `${firstItems}${conjunction}${localizedStack.at(-1)}.`;
-};
-
 const formatAiUsage = (
   project: Project,
   locale: Locale,
@@ -93,17 +80,8 @@ const toProjectCard = (
     id: project.id,
     title: project.card.title[locale],
     description: project.card.description[locale],
-    featured: project.featured,
-    aiAssisted: project.aiAssisted,
-    aiAssistedLabel: locale === 'es' ? 'Asistido con IA' : 'AI Assisted',
     workInProgress: project.workInProgress,
-    workInProgressLabel:
-      locale === 'es' ? 'Proyecto en desarrollo' : 'Work in progress',
     aiUsage: formatAiUsage(project, locale),
-    languages:
-      project.category === 'audiovisual'
-        ? undefined
-        : formatStack(project.card.stack, locale),
     imgUrl: resolvePublicAsset(image.file),
     imgAlt: image.alt[locale],
     imgWidth: image.width,

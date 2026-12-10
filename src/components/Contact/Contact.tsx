@@ -4,6 +4,7 @@ import emailjs from 'emailjs-com';
 import { contactCopy } from '../../data/about';
 import { email, socialLinks } from '../../data/site';
 import { useLanguage } from '../../i18n/useLanguage';
+import { Button } from '../Button/Button';
 
 type SubmissionState = 'idle' | 'sending' | 'sent';
 type ContactStatus = 'success' | 'error' | null;
@@ -108,13 +109,9 @@ export const Contact = () => {
             <textarea name='message' rows={5} required />
           </label>
           <div className='contact__submit'>
-            <button
-              disabled={submissionState === 'sending'}
-              type='submit'
-              data-label={buttonText}
-            >
+            <Button disabled={submissionState === 'sending'} type='submit'>
               {buttonText}
-            </button>
+            </Button>
             <p
               className={status === 'error' ? 'is-error' : undefined}
               role='status'

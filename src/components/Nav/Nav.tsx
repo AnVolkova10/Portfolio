@@ -7,6 +7,7 @@ import { useLanguage } from '../../i18n/useLanguage';
 import { useSide, type Side } from '../../side/sideContext';
 import type { Locale } from '../../types/project';
 import { resolvePublicAsset } from '../../utils/resolvePublicAsset';
+import { Button } from '../Button/Button';
 
 const SIDES: Side[] = ['code', 'beyond'];
 const LOCALES: Locale[] = ['es', 'en'];
@@ -142,14 +143,14 @@ export const Nav = () => {
               </button>
             ))}
           </div>
-          <a
+          <Button
             className='nav__contact'
             href='#connect'
-            data-label={navCopy.contact[locale]}
+            size='small'
             onClick={close}
           >
             {navCopy.contact[locale]}
-          </a>
+          </Button>
         </div>
       </div>
     </header>

@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { pageWidth } from '../utils/pageWidth';
 import { SideContext, SWAY_MS, type Side } from './sideContext';
+import { prefersReducedMotion } from '../utils/prefersReducedMotion';
 
 /** Must match the settle transition in `styles/_theme.scss`. */
 const SETTLE_MS = 550;
@@ -53,9 +54,6 @@ const readInitialSide = (): Side =>
   new URLSearchParams(window.location.search).get('side') === 'beyond'
     ? 'beyond'
     : 'code';
-
-const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 interface ReadingAnchor {
   element: Element;

@@ -85,13 +85,8 @@ export interface ProjectCardViewModel {
   id: string;
   title: string;
   description: string;
-  featured?: boolean;
-  aiAssisted?: boolean;
-  aiAssistedLabel?: string;
   workInProgress?: boolean;
-  workInProgressLabel?: string;
   aiUsage?: string;
-  languages?: string;
   imgUrl: string;
   imgAlt?: string;
   imgWidth?: number;
