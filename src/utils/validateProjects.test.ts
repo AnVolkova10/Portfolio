@@ -65,6 +65,25 @@ describe('validateProjects', () => {
     );
   });
 
+  it('asks each AI tool for the model it ran with', () => {
+    const aiUsage = {
+      agents: [{ tool: 'Codex' }],
+      purpose: text('Assisted development'),
+    };
+
+    expect(() =>
+      validateProjects([project({ aiAssisted: true, aiUsage })]),
+    ).toThrow(/agents\[0\]\.model/);
+  });
+
+  it('asks a gallery for more than one picture', () => {
+    const media = { ...project().media, gallery: [project().media.image] };
+
+    expect(() => validateProjects([project({ media })])).toThrow(
+      /media\.gallery/,
+    );
+  });
+
   it('refuses two projects with the same id', () => {
     expect(() =>
       validateProjects([project(), project({ slug: 'another-slug' })]),

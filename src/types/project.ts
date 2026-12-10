@@ -23,7 +23,13 @@ export interface ProjectVideo {
 }
 
 export interface ProjectMedia {
+  /** The cover: what the card shows. */
   image?: ProjectImage;
+  /**
+   * What the detail view shows in turn, in its order, when one picture is not
+   * enough to tell the project. They share a size, so only what changes moves.
+   */
+  gallery?: ProjectImage[];
   video?: ProjectVideo;
 }
 
@@ -47,9 +53,15 @@ export interface ProjectCardContent {
   stack: string[];
 }
 
-export interface ProjectAiUsage {
+/** An AI tool and the model it ran with. */
+export interface ProjectAiAgent {
   tool: string;
   model: string;
+}
+
+export interface ProjectAiUsage {
+  /** Each tool with its own model, in the order they were used. */
+  agents: ProjectAiAgent[];
   purpose: LocalizedText;
 }
 
@@ -83,8 +95,8 @@ export interface Project {
   links?: ProjectLinks;
 }
 
-/** A cover as the page draws it: where it is, what it shows, how big it is. */
-export interface ProjectCover {
+/** A picture as the page draws it: where it is, what it shows, how big. */
+export interface ProjectPicture {
   url: string;
   alt: string;
   width: number;
@@ -108,9 +120,11 @@ export interface ProjectView {
   role: string;
   client?: string;
   workInProgress: boolean;
-  /** The AI tool and model the project was built with, when it was. */
+  /** The AI tools and models the project was built with, when it was. */
   aiUsage?: string;
-  cover: ProjectCover;
+  cover: ProjectPicture;
+  /** The pictures of the detail view, in turn. Empty when the cover is all. */
+  gallery: ProjectPicture[];
   links: Pick<ProjectLinks, 'live' | 'demo' | 'caseStudy' | 'repository'>;
   /** The whole stack, without versions. */
   stack: string[];

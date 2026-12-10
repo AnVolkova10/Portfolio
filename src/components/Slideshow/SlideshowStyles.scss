@@ -1,0 +1,77 @@
+@use '../../styles/theme' as *;
+
+.slideshow {
+  // Every picture in the same cell: they share a size, so the frame keeps it.
+  &__frames {
+    display: grid;
+    border: 1px solid var(--rule);
+    background-color: #000;
+  }
+
+  &__frame {
+    grid-area: 1 / 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    opacity: 0;
+
+    // The one leaving stays whole underneath while the next comes in over it:
+    // what the two share does not dim, only what differs is seen to change.
+    &.is-previous {
+      opacity: 1;
+    }
+
+    &.is-current {
+      z-index: 1;
+      opacity: 1;
+      transition: opacity 0.7s ease;
+    }
+  }
+
+  &__picker {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 6px;
+  }
+
+  // A short line for each picture, with room around it for a finger.
+  &__pick {
+    position: relative;
+    width: 36px;
+    height: 24px;
+    padding: 0;
+    background: none;
+
+    &::after {
+      position: absolute;
+      top: 11px;
+      right: 4px;
+      left: 4px;
+      height: 2px;
+      background-color: color-mix(in srgb, var(--fg) 28%, transparent);
+      content: '';
+      transition: background-color 0.3s;
+    }
+
+    &:hover::after {
+      background-color: var(--fg);
+    }
+
+    &[aria-current='true']::after {
+      background-color: var(--accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $red;
+      outline-offset: -2px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slideshow__frame.is-current,
+  .slideshow__pick::after {
+    transition: none;
+  }
+}

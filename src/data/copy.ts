@@ -49,6 +49,9 @@ export const projectsCopy = {
   showLess: t('Ver menos', 'Show fewer'),
   open: t('Ver detalle de', 'See details of'),
   close: t('Cerrar', 'Close'),
+  gallery: t('Imágenes del proyecto', 'Project pictures'),
+  // The place of a picture among all of them, filled in where it is used.
+  picture: t('Imagen {position} de {total}', 'Picture {position} of {total}'),
   role: t('Rol', 'Role'),
   client: t('Cliente', 'Client'),
   stack: t('Tecnologías', 'Stack'),

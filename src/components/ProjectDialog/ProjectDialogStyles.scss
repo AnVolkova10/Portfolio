@@ -203,6 +203,10 @@ html:has(.project-dialog[open]) {
     background-color: #000;
   }
 
+  &__gallery {
+    grid-area: cover;
+  }
+
   &__body {
     grid-area: body;
   }
@@ -282,10 +286,14 @@ html:has(.project-dialog[open]) {
     }
   }
 
+  // A squared block of text, as on a printed page. Words are not split:
+  // the names of technologies would be cut in two.
   &__summary {
     margin-top: 20px;
     font-size: 0.98rem;
     line-height: 1.65;
+    text-align: justify;
+    text-wrap: pretty;
   }
 
   &__label {

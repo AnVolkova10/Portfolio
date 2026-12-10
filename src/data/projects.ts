@@ -6,6 +6,8 @@ import type {
   Locale,
   Project,
   ProjectCategory,
+  ProjectImage,
+  ProjectPicture,
   ProjectView,
 } from '../types/project';
 import { resolvePublicAsset } from '../utils/resolvePublicAsset';
@@ -46,6 +48,9 @@ const formatDate = (date: string): string => {
   return `${month}/${year}`;
 };
 
+/** A space that keeps the words on its two sides on the same line. */
+const NO_BREAK = '\u00a0';
+
 const formatAiUsage = (
   project: Project,
   locale: Locale,
@@ -54,7 +59,13 @@ const formatAiUsage = (
     return undefined;
   }
 
-  return `${projectsCopy.aiAssisted[locale]}: ${project.aiUsage.tool} · ${project.aiUsage.model}`;
+  // Each tool next to its own model: "Codex · X / Claude Code · Y". A pair is
+  // never split between two lines: the line only breaks after a slash.
+  const agents = project.aiUsage.agents
+    .map((agent) => `${agent.tool} · ${agent.model}`.replaceAll(' ', NO_BREAK))
+    .join(' / ');
+
+  return `${projectsCopy.aiAssisted[locale]}: ${agents}`;
 };
 
 /** Stack names as the page shows them: translated and without versions. */
@@ -70,6 +81,13 @@ export const sideCategories: Record<Side, ProjectCategory[]> = {
 
 /** How many of the core stack items fit on a card before it gets noisy. */
 const CARD_STACK = 3;
+
+const toPicture = (image: ProjectImage, locale: Locale): ProjectPicture => ({
+  url: resolvePublicAsset(image.file),
+  alt: image.alt[locale],
+  width: image.width,
+  height: image.height,
+});
 
 const toProjectView = (project: Project, locale: Locale): ProjectView => {
   const image = project.media.image;
@@ -94,12 +112,10 @@ const toProjectView = (project: Project, locale: Locale): ProjectView => {
     client: project.client,
     workInProgress: project.workInProgress,
     aiUsage: formatAiUsage(project, locale),
-    cover: {
-      url: resolvePublicAsset(image.file),
-      alt: image.alt[locale],
-      width: image.width,
-      height: image.height,
-    },
+    cover: toPicture(image, locale),
+    gallery: (project.media.gallery ?? []).map((picture) =>
+      toPicture(picture, locale),
+    ),
     links: {
       live: project.links?.live,
       demo: project.links?.demo,

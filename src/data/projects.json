@@ -12,8 +12,7 @@
     "company": "Genosha",
     "aiAssisted": false,
     "aiUsage": {
-      "tool": "ChatGPT",
-      "model": "GPT-3.5",
+      "agents": [{ "tool": "ChatGPT", "model": "GPT-3.5" }],
       "purpose": {
         "es": "Consultas puntuales de apoyo para diagnosticar y corregir errores durante la puesta en marcha.",
         "en": "Occasional support for diagnosing and fixing bugs during the on-site launch."
@@ -111,8 +110,7 @@
     "company": "Genosha",
     "aiAssisted": false,
     "aiUsage": {
-      "tool": "ChatGPT",
-      "model": "GPT-4o",
+      "agents": [{ "tool": "ChatGPT", "model": "GPT-4o" }],
       "purpose": {
         "es": "Apoyo puntual para diagnosticar y resolver bugs durante el desarrollo y la puesta en marcha.",
         "en": "Occasional support for diagnosing and fixing bugs during development and launch."
@@ -306,8 +304,7 @@
     "company": "Genosha",
     "aiAssisted": false,
     "aiUsage": {
-      "tool": "ChatGPT",
-      "model": "GPT-4o",
+      "agents": [{ "tool": "ChatGPT", "model": "GPT-4o" }],
       "purpose": {
         "es": "Apoyo puntual para resolver bugs y proponer algunos fragmentos de código durante el desarrollo y la estabilización.",
         "en": "Occasional support for resolving bugs and proposing a few code snippets during development and stabilization."
@@ -471,8 +468,7 @@
     "company": "Genosha",
     "aiAssisted": false,
     "aiUsage": {
-      "tool": "ChatGPT",
-      "model": "o3-mini-high",
+      "agents": [{ "tool": "ChatGPT", "model": "o3-mini-high" }],
       "purpose": {
         "es": "Apoyo puntual para resolver bugs, proponer algunos bloques de código complejos y orientar refactorizaciones durante el desarrollo.",
         "en": "Occasional support for resolving bugs, proposing selected complex code blocks, and guiding refactors during development."
@@ -546,8 +542,7 @@
     "company": "Genosha",
     "aiAssisted": false,
     "aiUsage": {
-      "tool": "ChatGPT",
-      "model": "o1-preview",
+      "agents": [{ "tool": "ChatGPT", "model": "o1-preview" }],
       "purpose": {
         "es": "Apoyo puntual para resolver problemas y proponer fragmentos de implementación, algunos incorporados al código durante el desarrollo.",
         "en": "Occasional support for problem-solving and proposing implementation snippets, some of which were incorporated into the code during development."
@@ -652,8 +647,7 @@
     "company": "Genosha",
     "aiAssisted": false,
     "aiUsage": {
-      "tool": "ChatGPT",
-      "model": "GPT-4",
+      "agents": [{ "tool": "ChatGPT", "model": "GPT-4" }],
       "purpose": {
         "es": "Apoyo ocasional para resolver problemas y orientar algunas implementaciones durante el cierre del proyecto.",
         "en": "Occasional support for problem-solving and guidance on selected implementations during the final project stage."
@@ -1265,8 +1259,7 @@
     "company": "Genosha",
     "aiAssisted": false,
     "aiUsage": {
-      "tool": "ChatGPT",
-      "model": "o3-mini-high",
+      "agents": [{ "tool": "ChatGPT", "model": "o3-mini-high" }],
       "purpose": {
         "es": "Apoyo ocasional para resolver problemas y orientar algunas implementaciones durante el desarrollo.",
         "en": "Occasional support for problem-solving and guidance on selected implementations during development."
@@ -1343,8 +1336,7 @@
     "company": "Genosha",
     "aiAssisted": false,
     "aiUsage": {
-      "tool": "ChatGPT",
-      "model": "o3",
+      "agents": [{ "tool": "ChatGPT", "model": "o3" }],
       "purpose": {
         "es": "Apoyo parcial para resolver problemas y desarrollar algunos componentes relevantes; el modelo se registra como probable según la disponibilidad de ChatGPT durante el proyecto.",
         "en": "Partial support for problem-solving and developing selected relevant components; the model is recorded as the most likely option based on ChatGPT availability during the project."
@@ -1431,8 +1423,7 @@
     "company": "Genosha",
     "aiAssisted": true,
     "aiUsage": {
-      "tool": "Replit Agent 3",
-      "model": "Claude Sonnet 4.0",
+      "agents": [{ "tool": "Replit Agent 3", "model": "Claude Sonnet 4.0" }],
       "purpose": {
         "es": "Desarrollo end-to-end asistido por IA bajo mi dirección, incluyendo arquitectura, frontend, backend, integraciones, iteración visual y resolución de errores.",
         "en": "AI-assisted end-to-end development under my direction, including architecture, frontend, backend, integrations, visual iteration, and troubleshooting."
@@ -1518,8 +1509,7 @@
     "company": "Genosha",
     "aiAssisted": false,
     "aiUsage": {
-      "tool": "ChatGPT",
-      "model": "GPT-5 family",
+      "agents": [{ "tool": "ChatGPT", "model": "GPT-5 family" }],
       "purpose": {
         "es": "Apoyo para resolver partes concretas mediante bloques completos de código, revisados e integrados manualmente durante el desarrollo frontend.",
         "en": "Support for solving specific parts through complete code blocks that were manually reviewed and integrated during frontend development."
@@ -1624,8 +1614,7 @@
     "company": "Genosha",
     "aiAssisted": true,
     "aiUsage": {
-      "tool": "Replit Agent 3",
-      "model": "Claude Sonnet 4.0",
+      "agents": [{ "tool": "Replit Agent 3", "model": "Claude Sonnet 4.0" }],
       "purpose": {
         "es": "Construcción asistida bajo mi dirección, enfocada en integrar el agente conversacional de ElevenLabs dentro de la experiencia web tipo kiosco.",
         "en": "AI-assisted construction under my direction, focused on integrating the ElevenLabs conversational agent into the kiosk-style web experience."
@@ -1710,8 +1699,7 @@
     "company": "Genosha",
     "aiAssisted": true,
     "aiUsage": {
-      "tool": "Codex",
-      "model": "GPT-5.2-Codex",
+      "agents": [{ "tool": "Codex", "model": "GPT-5.2-Codex" }],
       "purpose": {
         "es": "Desarrollo frontend asistido bajo mi dirección, desde la arquitectura mobile-first y la implementación de interfaces hasta las integraciones de Computer Vision e IA, la estabilización en iPhone y la resolución de errores.",
         "en": "AI-assisted frontend development under my direction, from mobile-first architecture and interface implementation to Computer Vision and AI integrations, iPhone stabilization, and troubleshooting."
@@ -1795,24 +1783,26 @@
     "featured": true,
     "order": 0,
     "date": "2026-10",
-    "client": "Belo / Mastercard",
+    "client": "belo / Mastercard",
     "company": "Genosha",
     "aiAssisted": true,
     "aiUsage": {
-      "tool": "Codex + Claude Code",
-      "model": "Sol 6.1 + Claude Opus 5.5",
+      "agents": [
+        { "tool": "Codex", "model": "Sol 6.1" },
+        { "tool": "Claude Code", "model": "Opus 5.5" }
+      ],
       "purpose": {
         "es": "Desarrollo full stack asistido bajo mi dirección: Codex en el arranque y Claude Code en el cierre, con decisiones escritas, pruebas automáticas y revisión cruzada entre los dos agentes.",
         "en": "AI-assisted full-stack development under my direction: Codex at the start and Claude Code at the end, with written decisions, automated tests and cross-review between the two agents."
       }
     },
     "title": {
-      "es": "Belo + Mastercard — Arena de Agentes en LABITCONF 2026",
-      "en": "Belo + Mastercard — Agent Arena at LABITCONF 2026"
+      "es": "belo + Mastercard — Arena de Agentes en LABITCONF 2026",
+      "en": "belo + Mastercard — Agent Arena at LABITCONF 2026"
     },
     "summary": {
-      "es": "La experiencia del stand de Belo y Mastercard en LABITCONF 2026, de cero al evento en 10 días. Cada visitante creaba su agente desde el celular, le daba una misión con saldo ficticio y lo mandaba a la Arena de Agentes, la pantalla gigante donde todos trabajaban a la vista, en tiempo real. Estuve a cargo del frontend, el backend, los datos y la publicación: web móvil y arena en React y TypeScript, servidor en Node.js con Express y Socket.IO, y Google Sheets como única base de datos. La arena está hecha con CSS y SVG, sin motor 3D. El texto libre pasa por una moderación automática, sin IA, y antes del evento probé el recorrido con cargas simuladas.",
-      "en": "The Belo and Mastercard stand experience at LABITCONF 2026, from zero to the event in 10 days. Each visitor created an agent on their phone, gave it a mission with play money and sent it to the Agent Arena, the big screen where every agent worked in plain sight, in real time. I owned the frontend, the backend, the data and the deployment: mobile web and arena in React and TypeScript, a Node.js server with Express and Socket.IO, and Google Sheets as the only database. The arena is built with CSS and SVG, with no 3D engine. Free text goes through automatic moderation, with no AI, and before the event I tested the journey under simulated load."
+      "es": "La experiencia del stand de belo y Mastercard en LABITCONF 2026, de cero al evento en 10 días. Cada visitante creaba su agente desde el celular, le daba una misión con saldo ficticio y lo mandaba a la Arena de Agentes, la pantalla gigante donde todos trabajaban a la vista, en tiempo real. Estuve a cargo del frontend, el backend, los datos y la publicación: web móvil y arena en React y TypeScript, servidor en Node.js con Express y Socket.IO, y Google Sheets como única base de datos. La arena está hecha con CSS y SVG, sin motor 3D. El texto libre pasa por una moderación automática, sin IA, y antes del evento probé el recorrido con cargas simuladas.",
+      "en": "The belo and Mastercard stand experience at LABITCONF 2026, from zero to the event in 10 days. Each visitor created an agent on their phone, gave it a mission with play money and sent it to the Agent Arena, the big screen where every agent worked in plain sight, in real time. I owned the frontend, the backend, the data and the deployment: mobile web and arena in React and TypeScript, a Node.js server with Express and Socket.IO, and Google Sheets as the only database. The arena is built with CSS and SVG, with no 3D engine. Free text goes through automatic moderation, with no AI, and before the event I tested the journey under simulated load."
     },
     "role": {
       "es": "Desarrolladora Full Stack — Frontend, backend, datos y publicación",
@@ -1833,12 +1823,12 @@
     ],
     "card": {
       "title": {
-        "es": "Belo + Mastercard: Arena de Agentes",
-        "en": "Belo + Mastercard: Agent Arena"
+        "es": "belo + Mastercard: Arena de Agentes",
+        "en": "belo + Mastercard: Agent Arena"
       },
       "description": {
-        "es": "Web móvil y pantalla gigante sincronizadas en tiempo real",
-        "en": "Mobile web and big screen in sync, in real time"
+        "es": "Web móvil y pantalla gigante en tiempo real",
+        "en": "Mobile web and big screen, in real time"
       },
       "stack": ["React", "TypeScript", "Node.js", "Socket.IO", "Google Sheets"]
     },
@@ -1851,7 +1841,36 @@
           "es": "La Arena de Agentes en la pantalla del stand, con agentes trabajando, y la web móvil en un teléfono mostrando el plan que espera aprobación",
           "en": "The Agent Arena on the stand screen, with agents at work, and the mobile web on a phone showing the plan awaiting approval"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/belo-mastercard-labitconf-agent.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La Arena de Agentes en la pantalla del stand, con agentes trabajando, y la web móvil en un teléfono, en el paso de crear el agente",
+            "en": "The Agent Arena on the stand screen, with agents at work, and the mobile web on a phone, at the step of creating the agent"
+          }
+        },
+        {
+          "file": "images/projects/belo-mastercard-labitconf.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La Arena de Agentes en la pantalla del stand, con agentes trabajando, y la web móvil en un teléfono mostrando el plan que espera aprobación",
+            "en": "The Agent Arena on the stand screen, with agents at work, and the mobile web on a phone showing the plan awaiting approval"
+          }
+        },
+        {
+          "file": "images/projects/belo-mastercard-labitconf-launch.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La Arena de Agentes en la pantalla del stand, con agentes trabajando, y la web móvil en un teléfono, a punto de mandar al agente a la arena",
+            "en": "The Agent Arena on the stand screen, with agents at work, and the mobile web on a phone, about to send the agent to the arena"
+          }
+        }
+      ]
     }
   },
   {
@@ -1866,8 +1885,7 @@
     "company": "Genosha",
     "aiAssisted": true,
     "aiUsage": {
-      "tool": "Codex",
-      "model": "GPT-5.5",
+      "agents": [{ "tool": "Codex", "model": "GPT-5.5" }],
       "purpose": {
         "es": "Desarrollo frontend asistido bajo mi dirección para las aplicaciones web mobile y tótem, incluyendo arquitectura, componentes, estados, integraciones, responsive, estabilización y resolución de errores.",
         "en": "AI-assisted frontend development under my direction for the mobile web and totem applications, including architecture, components, state, integrations, responsive behavior, stabilization, and troubleshooting."
@@ -1960,8 +1978,7 @@
     "aiAssisted": true,
     "workInProgress": true,
     "aiUsage": {
-      "tool": "Codex",
-      "model": "GPT-5.5",
+      "agents": [{ "tool": "Codex", "model": "GPT-5.5" }],
       "purpose": {
         "es": "Asistencia material bajo mi dirección para definir la arquitectura, modelar los datos e implementar y refactorizar el frontend y la API en Google Apps Script.",
         "en": "Material assistance under my direction to define the architecture, model the data, and implement and refactor the frontend and Google Apps Script API."
@@ -2026,8 +2043,7 @@
     "date": "2026-02",
     "aiAssisted": true,
     "aiUsage": {
-      "tool": "Codex",
-      "model": "GPT-5.5",
+      "agents": [{ "tool": "Codex", "model": "GPT-5.5" }],
       "purpose": {
         "es": "Desarrollo full stack asistido bajo mi dirección, desde la definición del producto y la experiencia mobile-first hasta el algoritmo de generación, la interfaz, el estado, la integración con Google Sheets y el backend en Apps Script.",
         "en": "AI-assisted full-stack development under my direction, from product definition and the mobile-first experience to the generation algorithm, interface, state, Google Sheets integration, and Apps Script backend."
@@ -2254,8 +2270,7 @@
     "date": "2026-08",
     "aiAssisted": true,
     "aiUsage": {
-      "tool": "Google Antigravity",
-      "model": "Gemini 3.7 Flash",
+      "agents": [{ "tool": "Google Antigravity", "model": "Gemini 3.7 Flash" }],
       "purpose": {
         "es": "Rediseño y reconstrucción asistidos bajo mi dirección, incluyendo arquitectura, migración y modelado de datos, interfaz, navegación, filtros, búsqueda, estado persistente y despliegue.",
         "en": "AI-assisted redesign and rebuild under my direction, including architecture, data migration and modeling, interface, navigation, filters, search, persistent state, and deployment."

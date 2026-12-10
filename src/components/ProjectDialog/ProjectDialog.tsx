@@ -6,6 +6,7 @@ import { useLanguage } from '../../i18n/useLanguage';
 import { useSide } from '../../side/sideContext';
 import type { ProjectView } from '../../types/project';
 import { Button } from '../Button/Button';
+import { Slideshow } from '../Slideshow/Slideshow';
 
 interface ProjectDialogProps {
   project: ProjectView | null;
@@ -61,6 +62,10 @@ export const ProjectDialog = ({
     : [];
   // Only code projects mark the core of their stack: on the other side the
   // list is short and all of it would be marked.
+  const pictureLabel = (position: number, total: number): string =>
+    projectsCopy.picture[locale]
+      .replace('{position}', String(position))
+      .replace('{total}', String(total));
   const marksCore = project?.side === 'code';
   const core = new Set(project?.coreStack);
   // The core of the stack first, in its own order.
@@ -92,14 +97,26 @@ export const ProjectDialog = ({
               <path d='M6 6l12 12M18 6L6 18' />
             </svg>
           </button>
-          {/* The whole picture, in its own shape: covers are not all alike. */}
-          <img
-            className='project-dialog__cover'
-            src={project.cover.url}
-            alt={project.cover.alt}
-            width={project.cover.width}
-            height={project.cover.height}
-          />
+          {project.gallery.length > 0 ? (
+            // It only takes turns while the detail view is open.
+            <Slideshow
+              key={project.id}
+              className='project-dialog__gallery'
+              pictures={project.gallery}
+              playing={Boolean(open)}
+              label={projectsCopy.gallery[locale]}
+              pictureLabel={pictureLabel}
+            />
+          ) : (
+            // The whole picture, in its own shape: covers are not all alike.
+            <img
+              className='project-dialog__cover'
+              src={project.cover.url}
+              alt={project.cover.alt}
+              width={project.cover.width}
+              height={project.cover.height}
+            />
+          )}
           <div className='project-dialog__body'>
             <p className='project-dialog__meta'>
               <span>{projectsCopy.categories[project.category][locale]}</span>

@@ -56,7 +56,8 @@ to what it tests.
   its stack.
 - The copy: every text of the page exists in Spanish and in English.
 - The parts with behaviour: the button, the toggle of the nav, the state of
-  the two sides and the projects section (open, fold, filter, detail).
+  the two sides, the projects section (open, fold, filter, detail) and the
+  slideshow of the detail view (its turns, its buttons, when it waits).
 
 How things look and move is checked by hand in a browser; there are no
 visual or end-to-end tests.
@@ -67,6 +68,10 @@ visual or end-to-end tests.
   `category`, texts in Spanish and English, a stack and a cover under
   `public/images/projects/`. Only entries with `"status": "published"` are
   shown, and an invalid entry fails at startup with a clear error.
+- An entry can also have a `gallery` under `media`: pictures of one size that
+  take turns in the detail view, where only what differs between them is seen
+  to change. The card keeps showing the cover.
+- `aiUsage.agents` lists each AI tool with the model it ran with.
 - Categories `professional`, `own` and `lab` appear on Code; `beyond-code` and
   `audiovisual` appear on Beyond code.
 - `src/data/sides.ts`, `skills.ts`, `about.ts`, `contact.ts` and `copy.ts`

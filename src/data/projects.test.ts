@@ -17,9 +17,12 @@ const cards = (locale: 'es' | 'en') =>
 
 // The catalogue itself: what the page is built from.
 describe('the published projects', () => {
-  it('each has its cover among the public files', () => {
+  it('each has its cover and its gallery among the public files', () => {
     const missing = publishedProjects
-      .map((project) => project.media.image?.file ?? `${project.id}: no cover`)
+      .flatMap((project) => [
+        project.media.image?.file ?? `${project.id}: no cover`,
+        ...(project.media.gallery ?? []).map((picture) => picture.file),
+      ])
       .filter((file) => !existsSync(resolve('public', file)));
 
     expect(missing).toEqual([]);
@@ -42,6 +45,29 @@ describe('the published projects', () => {
     );
 
     expect(unfinished.map((card) => card.id)).toEqual([]);
+  });
+
+  it('each gallery keeps one size, so only what changes is seen to move', () => {
+    const uneven = publishedProjects.filter((project) => {
+      const sizes = (project.media.gallery ?? []).map(
+        (picture) => `${picture.width}x${picture.height}`,
+      );
+
+      return new Set(sizes).size > 1;
+    });
+
+    expect(uneven.map((project) => project.id)).toEqual([]);
+  });
+
+  it('names every AI tool next to its own model', () => {
+    const [arena] = getProjectsByCategory('professional', 'en').filter(
+      (card) => card.id === 'belo-mastercard-labitconf',
+    );
+
+    // Spaces inside a pair do not break, so the comparison is on the words.
+    expect(arena.aiUsage?.replaceAll('\u00a0', ' ')).toBe(
+      'AI assisted: Codex · Sol 6.1 / Claude Code · Opus 5.5',
+    );
   });
 
   it('each lists a core that is part of its stack', () => {

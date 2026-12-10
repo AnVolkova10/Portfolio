@@ -1,6 +1,7 @@
 import type {
   LocalizedText,
   Project,
+  ProjectAiAgent,
   ProjectAiUsage,
   ProjectCategory,
   ProjectImage,
@@ -94,12 +95,29 @@ const requireLocalizedText = (value: unknown, path: string): LocalizedText => {
   };
 };
 
+const requireAiAgent = (value: unknown, path: string): ProjectAiAgent => {
+  const agent = requireRecord(value, path);
+
+  return {
+    tool: requireString(agent.tool, `${path}.tool`),
+    model: requireString(agent.model, `${path}.model`),
+  };
+};
+
 const requireAiUsage = (value: unknown, path: string): ProjectAiUsage => {
   const aiUsage = requireRecord(value, path);
 
+  if (!Array.isArray(aiUsage.agents) || aiUsage.agents.length === 0) {
+    return validationError(
+      `${path}.agents`,
+      'must list at least one tool with its model.',
+    );
+  }
+
   return {
-    tool: requireString(aiUsage.tool, `${path}.tool`),
-    model: requireString(aiUsage.model, `${path}.model`),
+    agents: aiUsage.agents.map((agent, index) =>
+      requireAiAgent(agent, `${path}.agents[${index}]`),
+    ),
     purpose: requireLocalizedText(aiUsage.purpose, `${path}.purpose`),
   };
 };
@@ -161,7 +179,23 @@ const requireMedia = (value: unknown, path: string): ProjectMedia => {
     return validationError(path, 'must have an image or a video.');
   }
 
-  return { image, video };
+  if (media.gallery === undefined) {
+    return { image, video };
+  }
+
+  // One picture is a cover, not a gallery.
+  if (!Array.isArray(media.gallery) || media.gallery.length < 2) {
+    return validationError(
+      `${path}.gallery`,
+      'must list at least two pictures.',
+    );
+  }
+
+  const gallery = media.gallery.map((picture, index) =>
+    requireImage(picture, `${path}.gallery[${index}]`),
+  );
+
+  return { image, gallery, video };
 };
 
 const requireReference = (value: unknown, path: string): ProjectReference => {
