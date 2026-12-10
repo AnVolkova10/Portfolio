@@ -477,6 +477,24 @@
             "es": "El sitio de Genosha en el navegador: el portal de un proyecto, con su botón para ver más",
             "en": "The Genosha site in the browser: the portal of a project, with its button to see more"
           }
+        },
+        {
+          "file": "images/projects/web-gen-3-words.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El sitio de Genosha en el navegador: la sección «Qué hacemos», con las palabras que caen sobre el mundo 3D y la pirámide de fondo",
+            "en": "The Genosha site in the browser: the «What we do» section, with words falling onto the 3D world and the pyramid behind"
+          }
+        },
+        {
+          "file": "images/projects/web-gen-3-end.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El sitio de Genosha en el navegador: el final del recorrido, con Genoshi sentado frente a la pirámide y el contacto de la agencia",
+            "en": "The Genosha site in the browser: the end of the journey, with Genoshi sitting in front of the pyramid and the agency's contact"
+          }
         }
       ]
     },
