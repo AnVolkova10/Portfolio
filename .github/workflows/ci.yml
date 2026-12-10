@@ -14,7 +14,10 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      # Not `npm ci`: a lockfile written on Windows leaves out what the
+      # bundler's WebAssembly fallback bundles, and a clean install on Linux
+      # refuses it. `npm install` resolves the same pinned versions.
+      - run: npm install --no-audit --no-fund
       - run: npm run format:check
       - run: npm run lint
       - run: npm test
