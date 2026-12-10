@@ -154,7 +154,13 @@ export const ProjectDialog = ({
             )}
           </div>
           {links.length > 0 && (
-            <div className='project-dialog__links'>
+            <div
+              className={
+                links.length > 2
+                  ? 'project-dialog__links project-dialog__links--many'
+                  : 'project-dialog__links'
+              }
+            >
               {links.map((link) => (
                 <Button key={link.url} href={link.url} size='small' external>
                   {link.label}

@@ -339,11 +339,12 @@ html:has(.project-dialog[open]) {
       padding: 10px 12px;
       font-size: 0.875rem;
       text-align: center;
+    }
 
-      // A phone cannot hold three on a line: they share the rows and fill them.
-      @media (max-width: $phone) {
-        flex: 1 1 auto;
-      }
+    // Three or more fill the rows they share: one line beside the picture,
+    // two tidy ones where the sheet is narrow.
+    &--many > .button {
+      flex: 1 1 auto;
     }
   }
 }
