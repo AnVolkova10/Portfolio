@@ -1,6 +1,6 @@
 import './ContactStyles.scss';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import emailjs from 'emailjs-com';
+import emailjs from '@emailjs/browser';
 import { contactCopy } from '../../data/contact';
 import { email, socialLinks } from '../../data/site';
 import { useLanguage } from '../../i18n/useLanguage';
@@ -55,7 +55,7 @@ export const Contact = () => {
 
     setSubmission('sending');
     emailjs
-      .sendForm(serviceId, templateId, form.current, publicKey)
+      .sendForm(serviceId, templateId, form.current, { publicKey })
       .then(() => {
         setSubmission('sent');
         form.current?.reset();

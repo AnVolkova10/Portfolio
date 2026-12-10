@@ -14,10 +14,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@emailjs/browser": "5.0.3",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
-    "emailjs-com": "3.2.0",
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "sass": "^1.91.0"
