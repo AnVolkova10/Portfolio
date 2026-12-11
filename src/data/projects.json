@@ -1505,7 +1505,6 @@
       "PWA",
       "JWT",
       "REST APIs",
-      "GPT-4.1",
       "AWS S3",
       "Bitbucket Pipelines"
     ],
@@ -1520,7 +1519,37 @@
       },
       "stack": ["React", "TypeScript", "Tailwind CSS", "Zustand", "Socket.IO"]
     },
-    "media": {"image":{"file":"images/projects/progressive-last-qb.jpg","width":1557,"height":1140,"alt":{"es":"Una laptop con el dashboard de Last QB: tres tarjetas de resumen y seis partidos de la NFL en vivo con marcadores, logos y avisos de cambio de quarterback; adelante, un celular con la misma vista","en":"A laptop with the Last QB dashboard: three summary cards and six live NFL games with scores, logos and quarterback-change flags; in front, a phone with the same view"}},"gallery":[{"file":"images/projects/progressive-last-qb.jpg","width":1557,"height":1140,"alt":{"es":"Una laptop con el dashboard de Last QB: tres tarjetas de resumen y seis partidos de la NFL en vivo con marcadores, logos y avisos de cambio de quarterback; adelante, un celular con la misma vista","en":"A laptop with the Last QB dashboard: three summary cards and six live NFL games with scores, logos and quarterback-change flags; in front, a phone with the same view"}},{"file":"images/projects/progressive-last-qb-mail.jpg","width":1557,"height":1140,"alt":{"es":"La laptop con el dashboard y, adelante, el celular con el mail de aviso de un cambio de quarterback","en":"The laptop with the dashboard and, in front, the phone with the email alert of a quarterback change"}},{"file":"images/projects/progressive-last-qb-changes.jpg","width":1557,"height":1140,"alt":{"es":"La laptop con el historial de cambios de quarterback de esta semana y de la anterior y, adelante, el celular con el mail de aviso","en":"The laptop with the history of quarterback changes for this week and the last and, in front, the phone with the email alert"}}]},
+    "media": {
+      "image": {
+        "file": "images/projects/progressive-last-qb.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "Una laptop con el dashboard de Last QB: tres tarjetas de resumen y seis partidos de la NFL en vivo con marcadores, logos y avisos de cambio de quarterback; adelante, un celular con la misma vista",
+          "en": "A laptop with the Last QB dashboard: three summary cards and six live NFL games with scores, logos and quarterback-change flags; in front, a phone with the same view"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/progressive-last-qb.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una laptop con el dashboard de Last QB: tres tarjetas de resumen y seis partidos de la NFL en vivo con marcadores, logos y avisos de cambio de quarterback; adelante, un celular con la misma vista",
+            "en": "A laptop with the Last QB dashboard: three summary cards and six live NFL games with scores, logos and quarterback-change flags; in front, a phone with the same view"
+          }
+        },
+        {
+          "file": "images/projects/progressive-last-qb-changes.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La laptop con el historial de cambios de quarterback de esta semana y de la anterior y, adelante, el celular con el mail de aviso",
+            "en": "The laptop with the history of quarterback changes for this week and the last and, in front, the phone with the email alert"
+          }
+        }
+      ]
+    },
     "links": [],
     "references": [
       {
