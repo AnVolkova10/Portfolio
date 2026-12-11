@@ -624,8 +624,8 @@
       "en": "Mutantxs — Workplace Violence Prevention Protocol & Resources"
     },
     "summary": {
-      "es": "Desarrollo integral de Mutantxs, una plataforma pública de Genosha destinada a promover espacios de trabajo libres de violencias. Implementación end-to-end del frontend responsive, navegación, introducción animada, protocolo, juegos interactivos, casos reales, glosario, recursos y páginas informativas. Diseño e implementación de un backend liviano de contenidos mediante Google Sheets/Excel y Apps Script, organizando protocolo, juegos, casos, glosario y frases como conjuntos editables independientes, consumidos como CSV, transformados a modelos tipados con PapaParse y administrados mediante Zustand. Configuración de rutas, estados, animaciones, metadata, builds y despliegues automatizados en AWS S3.",
-      "en": "End-to-end development of Mutantxs, a public Genosha platform created to promote violence-free workplaces. Implementation of the responsive frontend, navigation, animated introduction, protocol, interactive games, real-life cases, glossary, resources, and informational pages. Design and implementation of a lightweight content backend using Google Sheets/Excel and Apps Script, organizing the protocol, games, cases, glossary, and quotes as independent editable datasets consumed as CSV, transformed into typed models with PapaParse, and managed through Zustand. Configuration of routing, state, animations, metadata, builds, and automated AWS S3 deployments."
+      "es": "Mutantxs es el sitio público de Genosha por espacios de trabajo libres de violencias: reúne su protocolo, juegos de tarjetas, casos reales y un glosario. Lo hice entero yo, del frontend al despliegue: la introducción animada, la navegación, cada sección y su versión para celular. Fue también la primera vez que resolví sola algo parecido a un backend: armé un sistema de contenidos con Google Sheets y Apps Script, donde cada sección es una hoja que se edita sin tocar el código y que el sitio lee como CSV, convierte a datos tipados y muestra.",
+      "en": "Mutantxs is Genosha's public site for violence-free workplaces: it brings together its protocol, card games, real cases and a glossary. I built all of it myself, from the frontend to deployment: the animated intro, the navigation, every section and its phone version. It was also the first time I solved something like a backend on my own: I set up a content system with Google Sheets and Apps Script, where each section is a sheet that is edited without touching the code and that the site reads as CSV, turns into typed data and displays."
     },
     "role": {
       "es": "Desarrolladora Full Stack y arquitectura de contenidos",
@@ -654,24 +654,54 @@
         "en": "Mutantxs"
       },
       "description": {
-        "es": "Desarrollo Full Stack y arquitectura de contenidos",
-        "en": "Full Stack Development & Content Architecture"
+        "es": "Un sitio contra las violencias laborales",
+        "en": "A site against workplace violence"
       },
       "stack": ["React", "TypeScript", "Zustand", "Google Sheets", "Google Apps Script"]
     },
     "media": {
       "image": {
-        "file": "images/projects/mutantxs-workplace-protocol.png",
-        "width": 602,
-        "height": 339,
+        "file": "images/projects/mutantxs-workplace-protocol.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Página principal de Mutantxs con el mensaje por un espacio de trabajo libre de violencias",
-          "en": "Mutantxs homepage displaying the message for a violence-free workplace"
+          "es": "Una laptop con el home de Mutantxs, «Por un espacio de trabajo libre de violencias» sobre una ilustración de personas abrazadas con el puño en alto, y un celular con el glosario y la definición de brecha salarial abierta",
+          "en": "A laptop with the Mutantxs home, \"Por un espacio de trabajo libre de violencias\" over an illustration of people embracing with raised fists, and a phone with the glossary and the definition of the pay gap open"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/mutantxs-workplace-protocol.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una laptop con el home de Mutantxs, «Por un espacio de trabajo libre de violencias» sobre una ilustración de personas abrazadas con el puño en alto, y un celular con el glosario y la definición de brecha salarial abierta",
+            "en": "A laptop with the Mutantxs home, \"Por un espacio de trabajo libre de violencias\" over an illustration of people embracing with raised fists, and a phone with the glossary and the definition of the pay gap open"
+          }
+        },
+        {
+          "file": "images/projects/mutantxs-workplace-protocol-games.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La laptop con la página de Juegos, con la primera tarjeta ya respondida, y el celular con los casos reales",
+            "en": "The laptop with the Games page, its first card already answered, and the phone with the real cases"
+          }
+        },
+        {
+          "file": "images/projects/mutantxs-workplace-protocol-content.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La laptop con la planilla de contenidos de los juegos, una fila por tarjeta, y el celular con esas mismas tarjetas en el sitio",
+            "en": "The laptop with the content sheet of the games, one row per card, and the phone with those same cards on the site"
+          }
+        }
+      ]
     },
     "links": [
-      { "kind": "site", "url": "https://protocolo.genosha.com/" }
+      { "kind": "site", "url": "https://protocolo.genosha.com/" },
+      { "kind": "video", "url": "https://www.youtube.com/watch?v=0oOcEEyXQBo" }
     ]
   },
   {
