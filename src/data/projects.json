@@ -761,8 +761,8 @@
       "en": "Shell Box — Collectible Cars AR Experience"
     },
     "summary": {
-      "es": "Desarrollo integral y mayormente autónomo del frontend mobile de una experiencia promocional para Shell Box que permitía visualizar y posicionar una Ferrari F1-75 en el entorno real, escalarla, rotarla, moverla y capturar el momento desde el teléfono. Implementación del flujo de bienvenida y registro, adaptación mobile y desktop, integración del modelo 3D y entornos HDR con Google Model Viewer, compatibilidad AR para iOS y Android mediante Quick Look y Scene Viewer, carga animada, ajustes de iluminación y sombras, analytics y despliegues dev/prod en AWS S3. Iteración y estabilización de múltiples versiones del modelo y de la interfaz antes del lanzamiento de Autitos Coleccionables 2024.",
-      "en": "End-to-end and largely autonomous frontend development of a mobile promotional experience for Shell Box that allowed users to visualize and place a Ferrari F1-75 in their physical environment, scale, rotate and move it, and capture the moment from their phone. Implementation of the welcome and registration flow, mobile and desktop adaptations, 3D model and HDR environment integration with Google Model Viewer, iOS and Android AR support through Quick Look and Scene Viewer, animated loading, lighting and shadow adjustments, analytics, and dev/prod deployments to AWS S3. Iteration and stabilization of multiple model and interface versions ahead of the 2024 Collectible Cars campaign launch."
+      "es": "Una experiencia de realidad aumentada para la promo de los autitos coleccionables de Shell Box: desde el celular, una Ferrari F1-75 aparece en el piso y se la puede mover, girar, agrandar, achicar y fotografiar. Hice casi todo el frontend, en buena parte sola: la bienvenida y el registro, el visor con el modelo 3D del equipo sobre Google Model Viewer y el paso a realidad aumentada en iOS (Quick Look) y Android (Scene Viewer). También ajusté la carga, la luz y las sombras del auto hasta que se vio bien en la calle.",
+      "en": "An augmented reality experience for Shell Box's collectible cars promo: on a phone, a Ferrari F1-75 appears on the ground and can be moved, turned, scaled up and down and photographed. I built almost all of the frontend, largely on my own: the welcome and sign-up, the viewer with the team's 3D model on Google Model Viewer and the step into augmented reality on iOS (Quick Look) and Android (Scene Viewer). I also tuned the loading, lighting and shadows of the car until it looked right out on the street."
     },
     "role": {
       "es": "Desarrolladora Frontend principal e integración de realidad aumentada",
@@ -791,21 +791,41 @@
         "en": "Shell Box: Collectible Cars AR"
       },
       "description": {
-        "es": "Frontend integral e integración AR para campaña mobile",
-        "en": "End-to-end Frontend & AR Integration for a Mobile Campaign"
+        "es": "Una Ferrari en realidad aumentada",
+        "en": "A Ferrari in augmented reality"
       },
       "stack": ["React", "TypeScript", "Google Model Viewer", "Three.js", "Sass"]
     },
     "media": {
       "image": {
         "file": "images/projects/shellbox-autitos-ar.jpg",
-        "width": 519,
-        "height": 469,
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Ferrari F1-75 de la experiencia de realidad aumentada de Shell Box visualizada desde un teléfono",
-          "en": "Ferrari F1-75 from the Shell Box augmented reality experience displayed on a phone"
+          "es": "Dos manos sostienen un celular en una vereda y agrandan con los dedos una Ferrari de Fórmula 1 que aparece en realidad aumentada; al lado, un celular con la bienvenida de la promo de autitos coleccionables de Shell Box",
+          "en": "Two hands hold a phone on a pavement and pinch to enlarge a Formula 1 Ferrari shown in augmented reality; beside it, a phone with the welcome of Shell Box's collectible cars promo"
         }
       },
+      "gallery": [
+        {
+          "file": "images/projects/shellbox-autitos-ar.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Dos manos sostienen un celular en una vereda y agrandan con los dedos una Ferrari de Fórmula 1 que aparece en realidad aumentada; al lado, un celular con la bienvenida de la promo de autitos coleccionables de Shell Box",
+            "en": "Two hands hold a phone on a pavement and pinch to enlarge a Formula 1 Ferrari shown in augmented reality; beside it, a phone with the welcome of Shell Box's collectible cars promo"
+          }
+        },
+        {
+          "file": "images/projects/shellbox-autitos-ar-flow.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Un celular con el formulario de registro, otro con la Ferrari en el visor 3D y el botón «Posicionar», y una foto del auto en realidad aumentada sobre una vereda",
+            "en": "A phone with the sign-up form, another with the Ferrari in the 3D viewer and the \"Posicionar\" button, and a photo of the car in augmented reality on a pavement"
+          }
+        }
+      ],
       "video": {
         "url": "https://www.youtube.com/shorts/uS-v8lm_nfQ",
         "title": {
@@ -815,7 +835,11 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://www.youtube.com/shorts/uS-v8lm_nfQ" }
+      { "kind": "video", "url": "https://www.youtube.com/shorts/uS-v8lm_nfQ" },
+      {
+        "kind": "press",
+        "url": "https://eleconomista.com.ar/autos/volvieron-autitos-shell-ahora-puede-manejar-celular-n79184"
+      }
     ],
     "references": [
       {
