@@ -1409,8 +1409,8 @@
       "en": "Newsan Creator — Internal AI Image Generation Platform"
     },
     "summary": {
-      "es": "Newsan Creator es una plataforma interna de Newsan para generar imágenes de sus productos con IA: se elige un producto, una campaña y un formato, y el sistema devuelve la foto lista para usar. Desarrollé el frontend junto a otro dev: el login, el home con productos y campañas, la pantalla de creación con sus referencias y formatos, el refinamiento, la descarga y el historial, con sus estados de carga. Lo integré con el backend y con los flujos de generación sobre Flux Kontext y Flux Dev, con polling y Socket.IO para seguir cada imagen en tiempo real.",
-      "en": "Newsan Creator is an internal Newsan platform for generating images of its products with AI: you pick a product, a campaign and a format, and the system returns the picture ready to use. I developed the frontend with another dev: login, the home with products and campaigns, the creation screen with its references and formats, refinement, download and history, with their loading states. I integrated it with the backend and with the generation flows on Flux Kontext and Flux Dev, using polling and Socket.IO to follow each image in real time."
+      "es": "Newsan Creator es una plataforma interna de Newsan para generar imágenes de sus productos con IA: se elige un producto, una campaña y un formato, y el sistema devuelve la foto lista para usar. Desarrollé la mayor parte del frontend: el login, el home con productos y campañas, la pantalla de creación con sus referencias y formatos, el refinamiento, la descarga y el historial, con sus estados de carga. Lo integré con el backend y con los flujos de generación sobre Flux Kontext y Flux Dev, con polling y Socket.IO para seguir cada imagen en tiempo real.",
+      "en": "Newsan Creator is an internal Newsan platform for generating images of its products with AI: you pick a product, a campaign and a format, and the system returns the picture ready to use. I developed most of the frontend: login, the home with products and campaigns, the creation screen with its references and formats, refinement, download and history, with their loading states. I integrated it with the backend and with the generation flows on Flux Kontext and Flux Dev, using polling and Socket.IO to follow each image in real time."
     },
     "role": {
       "es": "Desarrolladora Frontend e integración con backend e IA",
@@ -1583,7 +1583,9 @@
         }
       ]
     },
-    "links": [],
+    "links": [
+      { "kind": "press", "url": "https://brand-innovators.com/progressive-continues-its-backup-plan/" }
+    ],
     "references": [
       {
         "title": {
