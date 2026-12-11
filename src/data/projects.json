@@ -1409,8 +1409,8 @@
       "en": "Newsan Creator — Internal AI Image Generation Platform"
     },
     "summary": {
-      "es": "Desarrollo frontend de Newsan Creator, una plataforma interna para generar y refinar imágenes de productos y campañas mediante inteligencia artificial. Implementación de autenticación, navegación, gestión de productos y campañas, historial, selección de referencias, formatos de salida, descarga de imágenes, estados de carga y comportamiento responsive. Integración del frontend con el backend autenticado y con los flujos de IA, utilizando polling y Socket.IO para comunicar el progreso de las generaciones realizadas con Flux Kontext y Flux Dev.",
-      "en": "Frontend development for Newsan Creator, an internal platform for generating and refining product and campaign images using artificial intelligence. Implementation of authentication, navigation, product and campaign management, history, reference selection, output formats, image downloads, loading states, and responsive behavior. Frontend integration with the authenticated backend and AI workflows, using polling and Socket.IO to communicate generation progress for Flux Kontext and Flux Dev."
+      "es": "Newsan Creator es una plataforma interna de Newsan para generar imágenes de sus productos con IA: se elige un producto, una campaña y un formato, y el sistema devuelve la foto lista para usar. Desarrollé el frontend junto a otro dev: el login, el home con productos y campañas, la pantalla de creación con sus referencias y formatos, el refinamiento, la descarga y el historial, con sus estados de carga. Lo integré con el backend y con los flujos de generación sobre Flux Kontext y Flux Dev, con polling y Socket.IO para seguir cada imagen en tiempo real.",
+      "en": "Newsan Creator is an internal Newsan platform for generating images of its products with AI: you pick a product, a campaign and a format, and the system returns the picture ready to use. I developed the frontend with another dev: login, the home with products and campaigns, the creation screen with its references and formats, refinement, download and history, with their loading states. I integrated it with the backend and with the generation flows on Flux Kontext and Flux Dev, using polling and Socket.IO to follow each image in real time."
     },
     "role": {
       "es": "Desarrolladora Frontend e integración con backend e IA",
@@ -1436,21 +1436,50 @@
         "en": "Newsan Creator"
       },
       "description": {
-        "es": "Frontend e integración con backend e IA",
-        "en": "Frontend & Backend/AI Integrations"
+        "es": "Imágenes de producto generadas con IA",
+        "en": "AI-generated product images"
       },
       "stack": ["Next.js", "TypeScript", "Tailwind CSS", "Socket.IO", "REST APIs"]
     },
     "media": {
       "image": {
         "file": "images/projects/newsan-creator.jpg",
-        "width": 1235,
-        "height": 608,
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Modal de imagen generada en la plataforma interna Newsan Creator",
-          "en": "Generated image modal in the internal Newsan Creator platform"
+          "es": "Una laptop con el home de Newsan Creator: la fila de productos y, debajo, las campañas con sus imágenes generadas",
+          "en": "A laptop with the Newsan Creator home: the row of products and, below, the campaigns with their generated images"
         }
       },
+      "gallery": [
+        {
+          "file": "images/projects/newsan-creator.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una laptop con el home de Newsan Creator: la fila de productos y, debajo, las campañas con sus imágenes generadas",
+            "en": "A laptop with the Newsan Creator home: the row of products and, below, the campaigns with their generated images"
+          }
+        },
+        {
+          "file": "images/projects/newsan-creator-result.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La laptop con una imagen recién generada: un televisor en un living, con su prompt, producto, campaña y formato, y los botones para reutilizar, guardar como campaña y descargar",
+            "en": "The laptop with a freshly generated image: a TV in a living room, with its prompt, product, campaign and format, and the buttons to reuse, save as a campaign and download"
+          }
+        },
+        {
+          "file": "images/projects/newsan-creator-history.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La laptop con el historial: cada imagen generada con su prompt, su producto, su campaña y su formato",
+            "en": "The laptop with the history: each generated image with its prompt, product, campaign and format"
+          }
+        }
+      ],
       "video": {
         "url": "https://drive.google.com/file/d/1tvWyaqCKfj0Rhib6FF3cymJpwsi5vDz9/view?usp=sharing",
         "title": {
@@ -1460,7 +1489,11 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://drive.google.com/file/d/1tvWyaqCKfj0Rhib6FF3cymJpwsi5vDz9/view?usp=sharing" }
+      {
+        "kind": "video",
+        "url": "https://drive.google.com/file/d/1tvWyaqCKfj0Rhib6FF3cymJpwsi5vDz9/view?usp=sharing",
+        "label": { "es": "Video de la demo", "en": "Demo video" }
+      }
     ]
   },
   {
