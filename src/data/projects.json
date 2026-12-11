@@ -240,12 +240,30 @@
           }
         },
         {
-          "file": "images/projects/river-museum-content-wall-card.jpg",
+          "file": "images/projects/river-museum-content-wall-angle.jpg",
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "Una persona toca una tarjeta abierta en el muro: un video de un festejo de River y el texto «It's Ramon's team», con los botones de idioma",
-            "en": "A person touches a card open on the wall: a video of a River celebration and the text \"It's Ramon's team\", with the language buttons"
+            "es": "Las siete pantallas del muro vistas en ángulo en una sala oscura, llenas de fotos y videos de fútbol de River",
+            "en": "The seven screens of the wall seen at an angle in a dark room, full of photos and videos of River football"
+          }
+        },
+        {
+          "file": "images/projects/river-museum-content-wall-cards.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El muro visto desde la otra punta, con una tarjeta abierta adelante, «Juegos Nacionales Evita (1954)», y otra al fondo",
+            "en": "The wall seen from the other end, with a card open in front, \"Juegos Nacionales Evita (1954)\", and another further back"
+          }
+        },
+        {
+          "file": "images/projects/river-museum-content-wall-hint.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Dos recortes del muro: el cartel rojo «Probá tocar» que aparece cuando nadie lo toca y, al lado, la tarjeta que se abre, con el video, el texto y los botones de idioma",
+            "en": "Two close-ups of the wall: the red \"Try tapping\" badge that shows up when nobody touches it and, beside it, the card that opens, with its video, text and language buttons"
           }
         }
       ],
@@ -970,26 +988,6 @@
           "en": "The ATMA stand at the Newsan Store: a large screen with Pierre, the drawn chef, answering with subtitles; above, the ambient screens with his kitchen, and a visitor seen from behind"
         }
       },
-      "gallery": [
-        {
-          "file": "images/projects/atma-chatia-pierre-store.jpg",
-          "width": 1557,
-          "height": 1140,
-          "alt": {
-            "es": "El stand de ATMA en la Tienda Newsan: una pantalla grande con Pierre, el chef dibujado, respondiendo con subtítulos; arriba, las pantallas ambientales con su cocina, y una visitante de espaldas",
-            "en": "The ATMA stand at the Newsan Store: a large screen with Pierre, the drawn chef, answering with subtitles; above, the ambient screens with his kitchen, and a visitor seen from behind"
-          }
-        },
-        {
-          "file": "images/projects/atma-chatia-pierre-store-onsite.jpg",
-          "width": 1557,
-          "height": 1140,
-          "alt": {
-            "es": "Ángela y un compañero en el local, ajustando la experiencia desde la tablet de control, con el tótem al costado",
-            "en": "Ángela and a teammate in the shop, tuning the experience from the control tablet, with the totem beside them"
-          }
-        }
-      ],
       "video": {
         "url": "https://www.youtube.com/watch?v=5IJojMVnjM0",
         "title": {
