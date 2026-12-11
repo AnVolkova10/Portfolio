@@ -276,7 +276,7 @@
     },
     "summary": {
       "es": "Chat with The 4th Judge es la segunda etapa de The 4th Judge, el juez de boxeo con IA de The Ring: un sitio para elegir una pelea y conversar con el juez sobre su análisis. Me sumé en la recta final, a días de la salida, para estabilizar a mano un frontend que se había generado con el agente de IA de Replit. Arreglé lo que la IA de ese momento no lograba resolver bien: el responsive, el scroll y el paso entre pantallas, el selector de peleas, los estados del chat, los loaders, el bloqueo de los campos, los mensajes y la pantalla de error. Mi parte fue esa: corregir los bugs del frontend del chat.",
-      "en": "Chat with The 4th Judge is the second stage of The 4th Judge, The Ring's AI boxing judge: a site to pick a fight and talk with the judge about its analysis. I joined in the final stretch, days before launch, to stabilise by hand a frontend that had been generated with Replit's AI agent. I fixed what the AI of the time could not get right: the responsive layout, scrolling and the move between screens, the fight selector, the chat states, the loaders, input locking, the messages and the error screen. That was my part: fixing the bugs in the chat's frontend."
+      "en": "Chat with The 4th Judge is the second stage of The 4th Judge, The Ring's AI boxing judge: a site to pick a fight and talk with the judge about its analysis. I joined in the final stretch, days before launch, to stabilize by hand a frontend that had been generated with Replit's AI agent. I fixed what the AI of the time could not get right: the responsive layout, scrolling and the move between screens, the fight selector, the chat states, the loaders, input locking, the messages and the error screen. That was my part: fixing the bugs in the chat's frontend."
     },
     "role": {
       "es": "Desarrolladora Frontend — Bug fixing",
@@ -299,8 +299,8 @@
         "en": "The 4th Judge: Chat"
       },
       "description": {
-        "es": "Arreglé el chat de un juez de boxeo con IA",
-        "en": "I fixed the chat of an AI boxing judge"
+        "es": "Bug fixing y estabilización del frontend",
+        "en": "Frontend bug fixing and stabilization"
       },
       "stack": ["HTML", "CSS", "JavaScript", "REST API", "Replit"]
     },
