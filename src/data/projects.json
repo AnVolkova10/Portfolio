@@ -919,8 +919,8 @@
       "en": "ATMA — ChatIA with Pierre at Newsan Store"
     },
     "summary": {
-      "es": "Incorporación durante la etapa final para desarrollar y estabilizar la segunda etapa de ChatIA con Pierre, una experiencia interactiva instalada en Tienda Newsan de Unicenter. Desarrollo del frontend y las interacciones del tótem y la tablet de control, con modos de voz y teclado, reconocimiento de voz, estados de conversación, recetas, utensilios, códigos QR, descuentos, reinicio y manejo de errores. Integración con Socket.IO, el asistente conversacional, voz sintetizada, animaciones y pantallas ambientales, además del formulario y los emails de recetas y descuentos. Soporte técnico onsite durante un día de activación y resolución de incidencias de producción.",
-      "en": "Joined during the final stage to develop and stabilize the second phase of ChatIA with Pierre, an interactive experience installed at the Newsan Store in Unicenter. Frontend and interaction development for the totem and control tablet, including voice and keyboard modes, speech recognition, conversation states, recipes, utensils, QR codes, discounts, reset flows, and error handling. Integration with Socket.IO, the conversational assistant, synthesized voice, animations, and ambient screens, plus the recipe form and recipe and discount emails. One day of on-site technical support during activation and production issue resolution."
+      "es": "ChatIA con Pierre, el chef con IA de ATMA, pasó de la web a un local: en la Tienda Newsan de Unicenter se le habla a una pantalla gigante y Pierre contesta con voz, propone recetas y adivinanzas y regala descuentos por QR. Me sumé en la recta final para sacar adelante esa segunda etapa: hice el frontend del tótem y de la tablet que lo controla, con modos de voz y de teclado, las pantallas ambientales que acompañan la conversación, y el formulario y los mails de recetas y descuentos. También estuve un día en el local, ajustando todo en vivo.",
+      "en": "ChatIA con Pierre, ATMA's AI chef, moved from the web into a shop: at the Newsan Store in Unicenter you talk to a giant screen and Pierre answers aloud, suggests recipes and riddles and gives out discounts by QR. I joined in the final stretch to get that second stage over the line: I built the frontend of the totem and of the tablet that controls it, with voice and keyboard modes, the ambient screens that follow the conversation, and the form and emails for recipes and discounts. I also spent a day in the shop, tuning everything live."
     },
     "role": {
       "es": "Desarrolladora Frontend y soporte técnico onsite",
@@ -949,8 +949,8 @@
         "en": "ATMA: ChatIA with Pierre"
       },
       "description": {
-        "es": "Frontend e interacción para experiencia en tienda",
-        "en": "Frontend & Interaction for an In-store Experience"
+        "es": "Un chef con IA que atiende en la tienda",
+        "en": "An AI chef you talk to in the store"
       },
       "stack": [
         "React",
@@ -963,13 +963,33 @@
     "media": {
       "image": {
         "file": "images/projects/atma-chatia-pierre-store.jpg",
-        "width": 1913,
-        "height": 1073,
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Experiencia ChatIA con Pierre instalada en Tienda Newsan de Unicenter",
-          "en": "ChatIA with Pierre experience installed at the Newsan Store in Unicenter"
+          "es": "El stand de ATMA en la Tienda Newsan: una pantalla grande con Pierre, el chef dibujado, respondiendo con subtítulos; arriba, las pantallas ambientales con su cocina, y una visitante de espaldas",
+          "en": "The ATMA stand at the Newsan Store: a large screen with Pierre, the drawn chef, answering with subtitles; above, the ambient screens with his kitchen, and a visitor seen from behind"
         }
       },
+      "gallery": [
+        {
+          "file": "images/projects/atma-chatia-pierre-store.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El stand de ATMA en la Tienda Newsan: una pantalla grande con Pierre, el chef dibujado, respondiendo con subtítulos; arriba, las pantallas ambientales con su cocina, y una visitante de espaldas",
+            "en": "The ATMA stand at the Newsan Store: a large screen with Pierre, the drawn chef, answering with subtitles; above, the ambient screens with his kitchen, and a visitor seen from behind"
+          }
+        },
+        {
+          "file": "images/projects/atma-chatia-pierre-store-onsite.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Ángela y un compañero en el local, ajustando la experiencia desde la tablet de control, con el tótem al costado",
+            "en": "Ángela and a teammate in the shop, tuning the experience from the control tablet, with the totem beside them"
+          }
+        }
+      ],
       "video": {
         "url": "https://www.youtube.com/watch?v=5IJojMVnjM0",
         "title": {
@@ -979,8 +999,20 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://www.youtube.com/watch?v=5IJojMVnjM0" },
-      { "kind": "caseStudy", "url": "https://www.lanacion.com.ar/tecnologia/como-nacio-pierre-la-inteligencia-artificial-argentina-que-te-ayuda-a-cocinar-nid09092024/" }
+      { "kind": "video", "url": "https://www.youtube.com/watch?v=5IJojMVnjM0" },
+      {
+        "kind": "press",
+        "url": "https://www.lanacion.com.ar/tecnologia/como-nacio-pierre-la-inteligencia-artificial-argentina-que-te-ayuda-a-cocinar-nid09092024/"
+      }
+    ],
+    "awards": [
+      {
+        "festival": "Premio +Digital",
+        "short": "+Digital",
+        "year": 2024,
+        "metals": ["silver", "bronze", "bronze"],
+        "source": "https://www.adlatina.com/publicidad/interact-e-iab-argentina-entregaron-los-premios-digital"
+      }
     ],
     "references": [
       {
