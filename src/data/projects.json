@@ -404,12 +404,12 @@
       "en": "LOTBA — The Decisive Moment and Penalty Shootout"
     },
     "summary": {
-      "es": "Desarrollo frontend integral de El Momento Decisivo, una experiencia interactiva para LOTBA en la que las personas miraban videos deportivos hasta una jugada clave, anticipaban cómo terminaría y debían acertar seis respuestas consecutivas para ganar. Implementación del flujo completo, reproducción de video, preguntas y temporizadores, estados y feedback, contenido desde API, métricas, animaciones y manejo de carga y errores. Participación adicional en la etapa final de Pateando Penales, retomando un frontend iniciado por otra desarrolladora para realizar bug fixing y estabilización de la experiencia de tablet, con correcciones responsive, estados de tiros y bonus, progreso, undo, QR, reconexión Socket.IO y despliegue. Trabajo limitado al frontend y a ajustes puntuales de integración; no atribuir el sistema original de visión computacional, backend ni hardware.",
-      "en": "End-to-end frontend development of The Decisive Moment, an interactive LOTBA experience where participants watched sports clips up to a key play, predicted how it would end, and had to answer six consecutive questions correctly to win. Implementation of the complete flow, video playback, questions and timers, state and feedback, API-driven content, metrics, animations, and loading and error handling. Additional participation during the final stage of Penalty Shootout, taking over a frontend started by another developer to provide bug fixing and stabilization for the tablet experience, including responsive fixes, kick and bonus states, progress, undo, QR, Socket.IO reconnection, and deployment. Work was limited to the frontend and selected integration fixes; do not attribute the original computer-vision system, backend, or hardware."
+      "es": "Dos juegos de Loto Plus para la Lotería de la Ciudad de Buenos Aires. El Momento Decisivo lo hice entero: en una pantalla táctil se ven jugadas deportivas que se frenan en el momento clave, hay cinco segundos para adivinar cómo terminan y con seis aciertos seguidos se gana. En Pateando Números, donde cada pelotazo al arco suma un número a la jugada, terminé haciéndome cargo de la app de la tablet, que estaba recién empezada: los tiros, el bonus, el deshacer, el QR con los números y la reconexión automática.",
+      "en": "Two Loto Plus games for the Buenos Aires City Lottery. I built El Momento Decisivo end to end: on a touch screen, sports plays stop at the key moment, you have five seconds to guess how they end, and six right answers in a row win. In Pateando Números, where every kick at the goal adds a number to your ticket, I ended up taking over the tablet app, which had barely been started: the kicks, the bonus, undo, the QR with the numbers and automatic reconnection."
     },
     "role": {
-      "es": "Desarrolladora Frontend principal de El Momento Decisivo y soporte frontend en Pateando Penales",
-      "en": "Primary Frontend Developer for The Decisive Moment & Frontend Support for Penalty Shootout"
+      "es": "Desarrolladora Frontend de El Momento Decisivo y de la tablet de Pateando Números",
+      "en": "Frontend Developer of El Momento Decisivo and of the Pateando Números tablet app"
     },
     "stack": [
       "React 18",
@@ -430,25 +430,54 @@
     ],
     "card": {
       "title": {
-        "es": "LOTBA: Experiencias interactivas",
-        "en": "LOTBA: Interactive Experiences"
+        "es": "LOTBA: Juegos interactivos",
+        "en": "LOTBA: Interactive Games"
       },
       "description": {
-        "es": "Desarrollo integral y estabilización frontend",
-        "en": "End-to-end Development & Frontend Stabilization"
+        "es": "Adiviná la jugada y pateá por tus números",
+        "en": "Guess the play and kick for your numbers"
       },
       "stack": ["React", "TypeScript", "Zustand", "Socket.IO", "Sass"]
     },
     "media": {
       "image": {
         "file": "images/projects/lotba-interactive-experiences.jpg",
-        "width": 939,
-        "height": 635,
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Pantalla de El Momento Decisivo desarrollada para LOTBA",
-          "en": "The Decisive Moment screen developed for LOTBA"
+          "es": "Bajo una marquesina de luces, una pantalla sobre su pie con la bienvenida de El Momento Decisivo y una tablet con la de Pateando Números, las dos con el logo de Loto Plus",
+          "en": "Under a marquee of lights, a screen on its stand with the welcome of El Momento Decisivo and a tablet with that of Pateando Números, both with the Loto Plus logo"
         }
       },
+      "gallery": [
+        {
+          "file": "images/projects/lotba-interactive-experiences.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Bajo una marquesina de luces, una pantalla sobre su pie con la bienvenida de El Momento Decisivo y una tablet con la de Pateando Números, las dos con el logo de Loto Plus",
+            "en": "Under a marquee of lights, a screen on its stand with the welcome of El Momento Decisivo and a tablet with that of Pateando Números, both with the Loto Plus logo"
+          }
+        },
+        {
+          "file": "images/projects/lotba-interactive-experiences-play.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La pantalla de El Momento Decisivo con una jugada de rugby frenada y la pregunta «¿Es buena la patada?», con dos opciones y cuatro segundos en el reloj",
+            "en": "The El Momento Decisivo screen with a rugby play frozen and the question \"Is the kick good?\", with two options and four seconds on the clock"
+          }
+        },
+        {
+          "file": "images/projects/lotba-interactive-experiences-goal.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La tablet de Pateando Números con un cuadrante del arco marcado y tres números ya pateados; de fondo, en rojo, una foto de las pruebas: el arco, la pelota y una pierna pateando",
+            "en": "The Pateando Números tablet with one area of the goal lit and three numbers already kicked; behind it, tinted red, a photo from the tests: the goal, the ball and a leg kicking"
+          }
+        }
+      ],
       "video": {
         "url": "https://drive.google.com/drive/folders/1SbAh92kk31RcircyrEgCmOVcyvQIUzcp?usp=sharing",
         "title": {
