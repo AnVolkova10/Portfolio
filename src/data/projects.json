@@ -186,8 +186,8 @@
       "en": "River Museum — Interactive Content Wall"
     },
     "summary": {
-      "es": "Desarrollo integral del frontend de Content Wall para la renovación del Museo River, un muro interactivo de siete pantallas táctiles para explorar imágenes, videos y acontecimientos deportivos, sociales, culturales e institucionales del club. Evolución de la experiencia desarrollada previamente para CONMEBOL, replanteando la grilla dinámica, la carga desde CMS, las categorías, los popups independientes por pantalla, el contenido en español, inglés y portugués y las interacciones táctiles. Optimización de rendimiento y estabilidad mediante precarga por lotes, control del ciclo de vida y la reproducción simultánea de videos, cálculo de proporciones, layouts con Muuri y resolución de overlays y pantallas negras. Dos visitas al Museo River para realizar pruebas, instalación, configuración y resolución de errores durante la puesta en marcha.",
-      "en": "End-to-end frontend development of the Content Wall for the River Museum renovation, an interactive wall made up of seven touchscreens for exploring images, videos, and key sporting, social, cultural, and institutional moments in the club's history. Evolution of the experience previously built for CONMEBOL, redesigning the dynamic grid, CMS-driven content, categories, independent per-screen popups, Spanish, English, and Portuguese content, and touch interactions. Performance and stability improvements through batch preloading, video lifecycle and simultaneous playback control, media-ratio calculations, Muuri layouts, and fixes for overlays and black-screen artifacts. Two visits to the River Museum for testing, installation, configuration, and troubleshooting during launch."
+      "es": "El Content Wall del Museo River: un muro de siete pantallas táctiles para recorrer la historia del club en fotos, videos e hitos, en español, inglés y portugués. Hice todo el frontend. Es la evolución del muro que había hecho para el Museo CONMEBOL: con lo aprendido ahí lo rehice de cero y mejor, con una grilla dinámica nueva, contenido cargado desde un CMS, categorías, tarjetas independientes en cada pantalla y mucho trabajo para que muchos videos corran a la vez sin trabarse. Fui dos veces al museo a instalarlo, probarlo y ajustarlo para la puesta en marcha.",
+      "en": "The Content Wall of the River Museum: a wall of seven touchscreens to explore the club's history in photos, videos and milestones, in Spanish, English and Portuguese. I built the whole frontend. It is the evolution of the wall I had made for the CONMEBOL Museum: with what I learned there I rebuilt it from scratch and better, with a new dynamic grid, content loaded from a CMS, categories, independent cards on each screen and a lot of work so that many videos play at once without stuttering. I went to the museum twice to install, test and tune it for the launch."
     },
     "role": {
       "es": "Desarrolladora Frontend principal y soporte técnico onsite",
@@ -214,21 +214,41 @@
         "en": "River Museum: Content Wall"
       },
       "description": {
-        "es": "Desarrollo integral y soporte onsite de muro interactivo",
-        "en": "End-to-end Interactive Wall Development & On-site Support"
+        "es": "La historia de River en un muro táctil",
+        "en": "River's history on a touch wall"
       },
       "stack": ["React", "TypeScript", "Muuri", "Styled Components", "REST APIs"]
     },
     "media": {
       "image": {
         "file": "images/projects/river-museum-content-wall.jpg",
-        "width": 992,
-        "height": 661,
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Content Wall de siete pantallas táctiles en el Museo River",
-          "en": "Seven-touchscreen Content Wall at the River Museum"
+          "es": "El Content Wall en el Museo River: varias pantallas contiguas llenas de fotos y videos de la historia del club, con dos tarjetas abiertas, y un visitante mirándolo",
+          "en": "The Content Wall at the River Museum: several adjoining screens full of photos and videos of the club's history, with two cards open, and a visitor looking at it"
         }
       },
+      "gallery": [
+        {
+          "file": "images/projects/river-museum-content-wall.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El Content Wall en el Museo River: varias pantallas contiguas llenas de fotos y videos de la historia del club, con dos tarjetas abiertas, y un visitante mirándolo",
+            "en": "The Content Wall at the River Museum: several adjoining screens full of photos and videos of the club's history, with two cards open, and a visitor looking at it"
+          }
+        },
+        {
+          "file": "images/projects/river-museum-content-wall-card.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una persona toca una tarjeta abierta en el muro: un video de un festejo de River y el texto «It's Ramon's team», con los botones de idioma",
+            "en": "A person touches a card open on the wall: a video of a River celebration and the text \"It's Ramon's team\", with the language buttons"
+          }
+        }
+      ],
       "video": {
         "url": "https://www.youtube.com/shorts/M9ERzixQm40",
         "title": {
@@ -238,8 +258,11 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://www.youtube.com/shorts/M9ERzixQm40" },
-      { "kind": "caseStudy", "url": "https://www.riverplate.com/news/museo-river/20241009-mas-historia-mas-grandeza-el-museo-river-se-renueva" }
+      { "kind": "video", "url": "https://www.youtube.com/shorts/M9ERzixQm40" },
+      {
+        "kind": "press",
+        "url": "https://www.riverplate.com/news/museo-river/20241009-mas-historia-mas-grandeza-el-museo-river-se-renueva"
+      }
     ],
     "references": [
       {
