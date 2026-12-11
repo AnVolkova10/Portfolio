@@ -1611,8 +1611,8 @@
         "width": 1557,
         "height": 1140,
         "alt": {
-          "es": "La pantalla del stand con una tarjeta recién llegada al feed y, adelante, el celular con esa misma tarjeta: retrato, nombre, red y bio",
-          "en": "The screen of the stand with a card that just reached the feed and, in front, the phone with that same card: portrait, name, social handle and bio"
+          "es": "La pantalla del stand con una tarjeta recién llegada, primera en el feed junto a otras dos, y adelante el celular con esa misma tarjeta: retrato, nombre, red y bio",
+          "en": "The screen of the stand with a card that just arrived, first in the feed next to two others, and in front the phone with that same card: portrait, name, social handle and bio"
         }
       },
       "gallery": [
@@ -1621,8 +1621,8 @@
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "La pantalla del stand esperando perfiles y, adelante, un celular con la bienvenida de Tarjeta Inteligente",
-            "en": "The screen of the stand waiting for profiles and, in front, a phone with the welcome of Tarjeta Inteligente"
+            "es": "La pantalla del stand con tres tarjetas del feed, cada una con retrato, nombre y bio, y adelante un celular con la bienvenida de Tarjeta Inteligente",
+            "en": "The screen of the stand with three cards of the feed, each with a portrait, a name and a bio, and in front a phone with the welcome of Tarjeta Inteligente"
           }
         },
         {
@@ -1630,8 +1630,8 @@
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "La pantalla del stand esperando perfiles y, adelante, un celular con el formulario de datos y bio completo",
-            "en": "The screen of the stand waiting for profiles and, in front, a phone with the details and bio form filled in"
+            "es": "La pantalla del stand con otras tres tarjetas del feed y, adelante, un celular con el formulario de datos y bio completo",
+            "en": "The screen of the stand with three more cards of the feed and, in front, a phone with the details and bio form filled in"
           }
         },
         {
@@ -1639,8 +1639,8 @@
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "La pantalla del stand con una tarjeta recién llegada al feed y, adelante, el celular con esa misma tarjeta: retrato, nombre, red y bio",
-            "en": "The screen of the stand with a card that just reached the feed and, in front, the phone with that same card: portrait, name, social handle and bio"
+            "es": "La pantalla del stand con una tarjeta recién llegada, primera en el feed junto a otras dos, y adelante el celular con esa misma tarjeta: retrato, nombre, red y bio",
+            "en": "The screen of the stand with a card that just arrived, first in the feed next to two others, and in front the phone with that same card: portrait, name, social handle and bio"
           }
         },
         {
@@ -1648,8 +1648,8 @@
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "La pantalla del stand con el detalle de un perfil abierto y, adelante, el celular con la tarjeta lista para descargar",
-            "en": "The screen of the stand with the detail of a profile open and, in front, the phone with the card ready to download"
+            "es": "La pantalla del stand con el detalle de un perfil abierto sobre el feed y, adelante, el celular con la tarjeta lista para descargar",
+            "en": "The screen of the stand with the detail of a profile open over the feed and, in front, the phone with the card ready to download"
           }
         }
       ]
