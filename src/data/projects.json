@@ -275,8 +275,8 @@
       "en": "The 4th Judge — Conversational Experience"
     },
     "summary": {
-      "es": "Colaboración acotada de bug fixing frontend en Chat with The 4th Judge, segunda etapa conversacional del primer sistema de puntuación de boxeo impulsado por IA. Incorporación entre fines de febrero y comienzos de marzo para estabilizar contra reloj un frontend iniciado en Replit: corrección manual de problemas de responsive, scroll y navegación entre pantallas, selector de peleas, estados del chat, loaders, bloqueo de inputs, presentación de mensajes, manejo de errores y comportamiento de compartir. Trabajo limitado a la interfaz; sin participación en el desarrollo central de The 4th Judge, el motor de IA, el backend ni la primera activación en vivo.",
-      "en": "Focused frontend bug-fixing contribution to Chat with The 4th Judge, the conversational second phase of boxing's first AI-powered scoring system. Joined between late February and early March to stabilize a Replit-based frontend under a tight deadline, manually fixing responsive behavior, scrolling and screen navigation, fight selection, chat states, loaders, input locking, message presentation, error handling, and sharing behavior. Work was limited to the interface, with no involvement in the core development of The 4th Judge, its AI engine, backend, or first live activation."
+      "es": "Chat with The 4th Judge es la segunda etapa de The 4th Judge, el juez de boxeo con IA de The Ring: un sitio para elegir una pelea y conversar con el juez sobre su análisis. Me sumé en la recta final, a días de la salida, para estabilizar a mano un frontend que se había empezado en Replit: arreglé el responsive, el scroll y el paso entre pantallas, el selector de peleas, los estados del chat, los loaders, el bloqueo de los campos, los mensajes y la pantalla de error. Mi parte fue esa: corregir los bugs del frontend del chat.",
+      "en": "Chat with The 4th Judge is the second stage of The 4th Judge, The Ring's AI boxing judge: a site to pick a fight and talk with the judge about its analysis. I joined in the final stretch, days before launch, to stabilise by hand a frontend that had been started in Replit: I fixed the responsive layout, scrolling and the move between screens, the fight selector, the chat states, the loaders, input locking, the messages and the error screen. That was my part: fixing the bugs in the chat's frontend."
     },
     "role": {
       "es": "Desarrolladora Frontend — Bug fixing",
@@ -299,21 +299,50 @@
         "en": "The 4th Judge: Chat"
       },
       "description": {
-        "es": "Bug fixing frontend para experiencia conversacional",
-        "en": "Frontend Bug Fixing for a Conversational Experience"
+        "es": "Arreglé el chat de un juez de boxeo con IA",
+        "en": "I fixed the chat of an AI boxing judge"
       },
       "stack": ["HTML", "CSS", "JavaScript", "REST API", "Replit"]
     },
     "media": {
       "image": {
         "file": "images/projects/4th-judge-chat.jpg",
-        "width": 1911,
-        "height": 907,
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Pantalla principal de Chat with The 4th Judge para conversar con el juez de boxeo impulsado por IA",
-          "en": "Chat with The 4th Judge homepage for talking to the AI-powered boxing judge"
+          "es": "Junto a las cuerdas de un ring, una laptop con la portada de The 4th Judge, «The first-ever AI boxing judge», y un celular con el chat: una pregunta sobre Usyk vs Fury y la respuesta del juez",
+          "en": "By the ropes of a boxing ring, a laptop with the landing of The 4th Judge, \"The first-ever AI boxing judge\", and a phone with the chat: a question about Usyk vs Fury and the judge's answer"
         }
       },
+      "gallery": [
+        {
+          "file": "images/projects/4th-judge-chat.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Junto a las cuerdas de un ring, una laptop con la portada de The 4th Judge, «The first-ever AI boxing judge», y un celular con el chat: una pregunta sobre Usyk vs Fury y la respuesta del juez",
+            "en": "By the ropes of a boxing ring, a laptop with the landing of The 4th Judge, \"The first-ever AI boxing judge\", and a phone with the chat: a question about Usyk vs Fury and the judge's answer"
+          }
+        },
+        {
+          "file": "images/projects/4th-judge-chat-conversation.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La laptop con la conversación con el juez sobre Usyk vs Fury y el celular con el selector de peleas desplegado",
+            "en": "The laptop with the conversation with the judge about Usyk vs Fury and the phone with the fight selector open"
+          }
+        },
+        {
+          "file": "images/projects/4th-judge-chat-intro.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La laptop con la pantalla de presentación del juez y el celular con la portada del sitio y el botón para chatear",
+            "en": "The laptop with the judge's introduction screen and the phone with the site's landing and the button to chat"
+          }
+        }
+      ],
       "video": {
         "url": "https://drive.google.com/file/d/17wP5Kd1qL_kePNYpSL9DvJfaUqxsk9PX/view?usp=sharing",
         "title": {
@@ -323,8 +352,19 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://drive.google.com/file/d/17wP5Kd1qL_kePNYpSL9DvJfaUqxsk9PX/view?usp=sharing" },
-      { "kind": "caseStudy", "url": "https://www.linkedin.com/posts/genosha_ia-activity-7305608059656060931-E3DZ" }
+      {
+        "kind": "demo",
+        "url": "https://drive.google.com/file/d/17wP5Kd1qL_kePNYpSL9DvJfaUqxsk9PX/view?usp=sharing"
+      },
+      {
+        "kind": "video",
+        "url": "https://www.youtube.com/watch?v=0Y7ZAiOBSq4"
+      },
+      {
+        "kind": "post",
+        "url": "https://www.linkedin.com/posts/genosha_ia-activity-7305608059656060931-E3DZ",
+        "label": { "es": "Ver el post", "en": "See the post" }
+      }
     ],
     "references": [
       {
