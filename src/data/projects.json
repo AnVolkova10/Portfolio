@@ -343,14 +343,7 @@
       }
     },
     "links": [
-      {
-        "kind": "demo",
-        "url": "https://drive.google.com/file/d/17wP5Kd1qL_kePNYpSL9DvJfaUqxsk9PX/view?usp=sharing"
-      },
-      {
-        "kind": "video",
-        "url": "https://www.youtube.com/watch?v=0Y7ZAiOBSq4"
-      },
+      { "kind": "site", "url": "https://4th-judge.com/" },
       {
         "kind": "post",
         "url": "https://www.linkedin.com/posts/genosha_ia-activity-7305608059656060931-E3DZ",
