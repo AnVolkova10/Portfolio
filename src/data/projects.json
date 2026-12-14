@@ -1403,8 +1403,8 @@
       "en": "ISTV (Inner Space) — Subscription and Payment Platform"
     },
     "summary": {
-      "es": "Inner Space TV es una plataforma de entrenamiento on demand. Trabajé en su sitio de suscripciones y pagos: la elección de planes y programas, el registro, el checkout con sus estados de éxito y error, y el perfil con la facturación; y en el panel de administración de clientes, suscripciones, ventas, cupones, planes y programas. Hice el frontend y lo integré con las rutas, los controladores, las consultas y los servicios de Mercado Pago y Uscreen.",
-      "en": "Inner Space TV is an on-demand training platform. I worked on its subscription and payment site: choosing plans and programs, sign-up, checkout with its success and error states, and the profile with billing; and on the admin panel for customers, subscriptions, sales, coupons, plans and programs. I built the frontend and integrated it with the routes, controllers, queries and the Mercado Pago and Uscreen services."
+      "es": "Inner Space TV es una plataforma de entrenamiento on demand. Trabajé en su sitio de suscripciones y pagos: la elección de planes y programas, el registro, el checkout con sus estados de éxito y error, y el perfil con la facturación; y en el panel de administración de clientes, suscripciones, ventas, cupones, planes y programas. Mi trabajo fue de frontend y de integración con las rutas, los controladores, las consultas y los servicios de Mercado Pago y Uscreen.",
+      "en": "Inner Space TV is an on-demand training platform. I worked on its subscription and payment site: choosing plans and programs, sign-up, checkout with its success and error states, and the profile with billing; and on the admin panel for customers, subscriptions, sales, coupons, plans and programs. My work was frontend development and its integration with the routes, controllers, queries and the Mercado Pago and Uscreen services."
     },
     "role": {
       "es": "Desarrolladora Frontend e integración backend",
