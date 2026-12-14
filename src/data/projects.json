@@ -1098,8 +1098,8 @@
         "width": 1557,
         "height": 1140,
         "alt": {
-          "es": "La landing de AntiBan-Ad en un monitor, con el logo y las tarjetas «¿Cómo funciona?» y «¿Cómo lo uso?»; adelante, flotando, la imagen de un stream con el aviso de Sprite activo",
-          "en": "The AntiBan-Ad landing page on a monitor, with the logo and the cards \"¿Cómo funciona?\" and \"¿Cómo lo uso?\"; floating in front, the picture of a stream with the Sprite ad running"
+          "es": "La landing de AntiBan-Ad en un monitor, con el logo y las tarjetas «¿Cómo funciona?» y «¿Cómo lo uso?»; al lado, un celular con el aviso que recomienda entrar desde la computadora con la que se hace el stream",
+          "en": "The AntiBan-Ad landing page on a monitor, with the logo and the cards \"¿Cómo funciona?\" and \"¿Cómo lo uso?\"; beside it, a phone with the notice that recommends opening it on the computer used for streaming"
         }
       },
       "gallery": [
@@ -1108,17 +1108,17 @@
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "La landing de AntiBan-Ad en un monitor, con el logo y las tarjetas «¿Cómo funciona?» y «¿Cómo lo uso?»; adelante, flotando, la imagen de un stream con el aviso de Sprite activo",
-            "en": "The AntiBan-Ad landing page on a monitor, with the logo and the cards \"¿Cómo funciona?\" and \"¿Cómo lo uso?\"; floating in front, the picture of a stream with the Sprite ad running"
+            "es": "La landing de AntiBan-Ad en un monitor, con el logo y las tarjetas «¿Cómo funciona?» y «¿Cómo lo uso?»; al lado, un celular con el aviso que recomienda entrar desde la computadora con la que se hace el stream",
+            "en": "The AntiBan-Ad landing page on a monitor, with the logo and the cards \"¿Cómo funciona?\" and \"¿Cómo lo uso?\"; beside it, a phone with the notice that recommends opening it on the computer used for streaming"
           }
         },
         {
-          "file": "images/projects/sprite-antiban-ad-steps.jpg",
+          "file": "images/projects/sprite-antiban-ad-stream.jpg",
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "La landing más abajo, con los tres pasos para usar el plugin y el botón «Descarga y mantente fresco»; adelante, un celular con el aviso que recomienda entrar desde la computadora con la que se hace el stream",
-            "en": "The landing page further down, with the three steps to use the plugin and the button \"Descarga y mantente fresco\"; in front, a phone with the notice that recommends opening it on the computer used for streaming"
+            "es": "Un stream en el monitor con el aviso de Sprite activo: el marco verde, el cartel «AntiBan_Ad ON» y la franja con el logo; adelante, flotando, la ventana del plugin con el mensaje «Ready! The plugin is active» y el botón Stop",
+            "en": "A stream on the monitor with the Sprite ad running: the green frame, the \"AntiBan_Ad ON\" sign and the strip with the logo; floating in front, the plugin window with the message \"Ready! The plugin is active\" and the Stop button"
           }
         }
       ],
