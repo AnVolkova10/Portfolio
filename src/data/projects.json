@@ -1306,8 +1306,8 @@
       "en": "Leaf Stamp — Contractor Management Platform"
     },
     "summary": {
-      "es": "Implementación frontend y maquetación responsive de un prototipo navegable para un cliente indirecto estadounidense del sector de plomería y servicios técnicos, desarrollado a partir de diseños provistos. Construí las vistas de usuario y administración para trabajos, rebates, inventario, empresas, programas, códigos postales y carga de datos, junto con tablas, filtros, formularios, modales, firma y visualizaciones. El alcance fue exclusivamente frontend con datos simulados: no incluyó backend ni integraciones productivas.",
-      "en": "Frontend implementation and responsive markup of a navigable prototype for an indirect US client in the plumbing and contractor-services sector, built from supplied designs. I created the user and admin views for jobs, rebates, inventory, companies, programs, ZIP codes, and data uploads, along with tables, filters, forms, modals, signatures, and data visualizations. The scope was exclusively frontend with simulated data and did not include a backend or production integrations."
+      "es": "Leaf Stamp es una plataforma para que contratistas de plomería y servicios técnicos de Estados Unidos carguen sus trabajos y tramiten los reintegros (rebates) de los equipos que instalan. Hice todo el frontend responsive a partir de los diseños provistos, como prototipo navegable con datos simulados: el panel del contratista (trabajos, reintegros, inventario, carga de datos y la autorización con firma) y el de administración (programas, grupos de equipos, códigos postales y métricas con gráficos).",
+      "en": "Leaf Stamp is a platform where US plumbing and technical-service contractors log their jobs and apply for the rebates on the equipment they install. I built the whole responsive frontend from supplied designs, as a navigable prototype with simulated data: the contractor side (jobs, rebates, inventory, data upload and the signed authorization) and the admin side (programs, equipment groups, ZIP codes and metrics with charts)."
     },
     "role": {
       "es": "Desarrolladora Frontend — Implementación de markup responsive",
@@ -1331,24 +1331,60 @@
         "en": "Leaf Stamp"
       },
       "description": {
-        "es": "Maquetación frontend responsive para contratistas",
-        "en": "Responsive Frontend Markup for Contractors"
+        "es": "Trabajos y reintegros para contratistas",
+        "en": "Jobs and rebates for US contractors"
       },
       "stack": ["Handlebars", "JavaScript", "Sass", "Webpack", "Chart.js"]
     },
     "media": {
       "image": {
-        "file": "images/projects/leaf-stamp-dashboard.png",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/leaf-stamp-contractor-platform.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Dashboard de Leaf Stamp con trabajos y resumen de rebates",
-          "en": "Leaf Stamp dashboard showing jobs and a rebates summary"
+          "es": "Una notebook con el panel del contratista de Leaf Stamp: los trabajos por fecha con el estado de cada reintegro y el resumen de reintegros en un medidor; adelante, un celular con el mismo resumen",
+          "en": "A laptop with the Leaf Stamp contractor dashboard: jobs by date with the status of each rebate and the rebates summary on a gauge; in front, a phone with the same summary"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/leaf-stamp-contractor-platform.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una notebook con el panel del contratista de Leaf Stamp: los trabajos por fecha con el estado de cada reintegro y el resumen de reintegros en un medidor; adelante, un celular con el mismo resumen",
+            "en": "A laptop with the Leaf Stamp contractor dashboard: jobs by date with the status of each rebate and the rebates summary on a gauge; in front, a phone with the same summary"
+          }
+        },
+        {
+          "file": "images/projects/leaf-stamp-contractor-platform-admin.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El panel de administración en una notebook y en un celular: solicitudes nuevas, en revisión y aprobadas, fondos disponibles y pagados, y los gráficos de los diez contratistas y fabricantes principales",
+            "en": "The admin dashboard on a laptop and on a phone: new, in-review and approved applications, available and paid funding, and the charts of the top ten contractors and manufacturers"
+          }
+        },
+        {
+          "file": "images/projects/leaf-stamp-contractor-platform-job.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La carga de un trabajo en una notebook, con los datos del cliente, los equipos instalados y las fotos de evidencia; adelante, un celular con la autorización de reintegros firmada",
+            "en": "A job being loaded on a laptop, with the customer data, the installed equipment and the evidence photos; in front, a phone with the signed rebates authorization"
+          }
+        }
+      ]
     },
     "links": [
-      { "kind": "site", "url": "https://leaf-stamp-app.vercel.app/" }
+      {
+        "kind": "demo",
+        "url": "https://leaf-stamp-app.vercel.app/",
+        "label": {
+          "es": "Probar el prototipo",
+          "en": "Try the prototype"
+        }
+      }
     ]
   },
   {
