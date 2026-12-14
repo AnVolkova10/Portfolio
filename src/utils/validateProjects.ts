@@ -26,7 +26,7 @@ const projectLinkKinds: ProjectLinkKind[] = [
   'post',
   'repository',
 ];
-const projectMetals: ProjectMetal[] = ['gold', 'silver', 'bronze'];
+const projectMetals: ProjectMetal[] = ['gold', 'silver', 'bronze', 'merit'];
 const projectCategories: ProjectCategory[] = [
   'professional',
   'own',
@@ -306,6 +306,18 @@ const requireProject = (value: unknown, path: string): Project => {
     project.links === undefined
       ? []
       : requireList(project.links, `${path}.links`, requireLink);
+  // The page tells the links of a project apart by their address.
+  const repeated = links.findIndex(
+    (link, index) => links.findIndex((item) => item.url === link.url) < index,
+  );
+
+  if (repeated !== -1) {
+    return validationError(
+      `${path}.links[${repeated}].url`,
+      'repeats the address of another link.',
+    );
+  }
+
   const references =
     project.references === undefined
       ? undefined

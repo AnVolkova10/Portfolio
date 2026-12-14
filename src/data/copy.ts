@@ -65,6 +65,8 @@ export const projectsCopy = {
     gold: { one: t('Oro', 'Gold'), many: t('Oros', 'Golds') },
     silver: { one: t('Plata', 'Silver'), many: t('Platas', 'Silvers') },
     bronze: { one: t('Bronce', 'Bronze'), many: t('Bronces', 'Bronzes') },
+    // Not a metal: the name the festival gives it, in both languages.
+    merit: { one: t('Merit', 'Merit'), many: t('Merits', 'Merits') },
   } satisfies Record<ProjectMetal, { one: LocalizedText; many: LocalizedText }>,
   and: t('y', 'and'),
   stack: t('Tecnologías', 'Stack'),

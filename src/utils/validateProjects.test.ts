@@ -92,6 +92,17 @@ describe('validateProjects', () => {
     );
   });
 
+  it('refuses two links to the same address', () => {
+    const links = [
+      { kind: 'video', url: 'https://example.com/video' },
+      { kind: 'caseStudy', url: 'https://example.com/video' },
+    ];
+
+    expect(() => validateProjects([project({ links })])).toThrow(
+      /links\[1\]\.url/,
+    );
+  });
+
   it('asks every award for its metals and for where it can be read', () => {
     const award = {
       festival: 'Cannes Lions',
@@ -103,6 +114,10 @@ describe('validateProjects', () => {
       validateProjects([project({ awards: [{ ...award, ...changes }] })]);
 
     expect(withAward({})[0].awards).toEqual([award]);
+    // A merit is a level too, though not a metal.
+    expect(withAward({ metals: ['merit'] })[0].awards?.[0].metals).toEqual([
+      'merit',
+    ]);
     expect(() => withAward({ metals: [] })).toThrow(/awards\[0\]\.metals/);
     expect(() => withAward({ metals: ['platinum'] })).toThrow(
       /awards\[0\]\.metals\[0\]/,

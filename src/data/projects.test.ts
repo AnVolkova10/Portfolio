@@ -114,6 +114,22 @@ describe('the published projects', () => {
     expect(awards('en')?.[1].metals).toEqual(['Silver', '3 Bronzes']);
   });
 
+  it('names a merit as its festival does, in both languages', () => {
+    const award = (locale: 'es' | 'en') =>
+      getProjectsByCategory('professional', locale).find(
+        (card) => card.id === 'sprite-antiban-ad',
+      )?.awards[0];
+
+    expect(award('es')).toEqual({
+      festival: 'The One Show 2025',
+      short: 'One Show',
+      best: 'merit',
+      count: 1,
+      metals: ['Merit'],
+    });
+    expect(award('en')?.metals).toEqual(['Merit']);
+  });
+
   it('each lists a core that is part of its stack', () => {
     const stray = cards('es').filter((card) =>
       card.coreStack.some((item) => !card.stack.includes(item)),

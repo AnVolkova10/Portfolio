@@ -1066,8 +1066,8 @@
       "en": "Sprite — AntiBan-Ad"
     },
     "summary": {
-      "es": "Desarrollo frontend de AntiBan-Ad, una herramienta funcional de Sprite para streamers. Implementación de la landing de presentación y registro, y de la interfaz y overlay integrados a la experiencia del plugin. El sistema utilizaba inteligencia artificial para detectar en tiempo real aumentos de volumen y expresiones de riesgo, silenciar temporalmente la transmisión y reproducir mensajes personalizados para evitar interrupciones o sanciones.",
-      "en": "Frontend development for AntiBan-Ad, a working Sprite tool for streamers. Implementation of the campaign and registration landing page, as well as the interface and overlay integrated into the plugin experience. The system used artificial intelligence to detect volume spikes and risky expressions in real time, temporarily mute the stream, and play personalized messages to prevent interruptions or penalties."
+      "es": "AntiBan-Ad es un plugin gratuito de Sprite para streamers: usa IA para detectar cuándo se enojan o dicen algo que les puede costar un baneo en Twitch, silencia el stream y pasa por encima un aviso de Sprite hecho con su propia voz. Hice el frontend: la landing de presentación, registro y descarga, en español, inglés y portugués y con todas sus animaciones, y la interfaz y el overlay del plugin.",
+      "en": "AntiBan-Ad is a free Sprite plugin for streamers: it uses AI to detect when they get angry or say something that could get them banned from Twitch, mutes the stream and plays a Sprite ad over it, made with their own voice. I built the frontend: the landing page for the launch, sign-up and download, in Spanish, English and Portuguese and with all its animations, plus the interface and the overlay of the plugin."
     },
     "role": {
       "es": "Desarrolladora Frontend — landing e interfaz del plugin",
@@ -1087,21 +1087,41 @@
         "en": "Sprite: AntiBan-Ad"
       },
       "description": {
-        "es": "Desarrollo de landing e interfaz para streamers",
-        "en": "Landing Page & Streamer Interface Development"
+        "es": "Un aviso que salva streamers del baneo",
+        "en": "A Sprite ad that saves streamers from bans"
       },
       "stack": ["React", "JavaScript", "Framer Motion", "Lottie"]
     },
     "media": {
       "image": {
-        "file": "images/projects/sprite-antiban-ad.png",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/sprite-antiban-ad.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Landing de Sprite AntiBan-Ad para streamers",
-          "en": "Sprite AntiBan-Ad landing page for streamers"
+          "es": "La landing de AntiBan-Ad en un monitor, con el logo y las tarjetas «¿Cómo funciona?» y «¿Cómo lo uso?»; al lado, otro monitor con un stream y el aviso de Sprite activo sobre la imagen",
+          "en": "The AntiBan-Ad landing page on a monitor, with the logo and the cards \"¿Cómo funciona?\" and \"¿Cómo lo uso?\"; beside it, another monitor with a stream and the Sprite ad running over the picture"
         }
       },
+      "gallery": [
+        {
+          "file": "images/projects/sprite-antiban-ad.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La landing de AntiBan-Ad en un monitor, con el logo y las tarjetas «¿Cómo funciona?» y «¿Cómo lo uso?»; al lado, otro monitor con un stream y el aviso de Sprite activo sobre la imagen",
+            "en": "The AntiBan-Ad landing page on a monitor, with the logo and the cards \"¿Cómo funciona?\" and \"¿Cómo lo uso?\"; beside it, another monitor with a stream and the Sprite ad running over the picture"
+          }
+        },
+        {
+          "file": "images/projects/sprite-antiban-ad-steps.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La landing más abajo, con los tres pasos para usar el plugin y el botón «Descarga y mantente fresco»; adelante, un celular con el aviso que recomienda entrar desde la computadora con la que se hace el stream",
+            "en": "The landing page further down, with the three steps to use the plugin and the button \"Descarga y mantente fresco\"; in front, a phone with the notice that recommends opening it on the computer used for streaming"
+          }
+        }
+      ],
       "video": {
         "url": "https://www.youtube.com/shorts/Rgs_v0uyzuc",
         "title": {
@@ -1111,8 +1131,20 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://www.youtube.com/shorts/Rgs_v0uyzuc" },
-      { "kind": "caseStudy", "url": "https://www.youtube.com/shorts/Rgs_v0uyzuc" }
+      { "kind": "video", "url": "https://www.youtube.com/shorts/Rgs_v0uyzuc" },
+      {
+        "kind": "press",
+        "url": "https://culturageek.com.ar/sprite-antiban-ad-como-es-el-plugin-de-la-publicidad-de-sprite-que-evita-el-baneo-en-twitch-cuando-los-streamers-dicen-palabrotas/"
+      }
+    ],
+    "awards": [
+      {
+        "festival": "The One Show",
+        "short": "One Show",
+        "year": 2025,
+        "metals": ["merit"],
+        "source": "https://www.oneclub.org/awards/theoneshow/-award/57671/antiban-ad/"
+      }
     ],
     "references": [
       {

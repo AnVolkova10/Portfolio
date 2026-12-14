@@ -8,10 +8,13 @@ $yellow: #f6e759;
 $gold: #e2bb55;
 $silver: #cfd3da;
 $bronze: #d08d5c;
+// A merit is not a metal: a quieter grey than silver.
+$merit: #a3a8b1;
 $metals: (
   'gold': $gold,
   'silver': $silver,
   'bronze': $bronze,
+  'merit': $merit,
 );
 $night: #0d0d0f;
 // The night one step up: what stands in front of the page, or apart from its

@@ -52,7 +52,8 @@ export interface ProjectLink {
   label?: LocalizedText;
 }
 
-export type ProjectMetal = 'gold' | 'silver' | 'bronze';
+/** The level of a prize: a metal, or the merit some festivals give below them. */
+export type ProjectMetal = 'gold' | 'silver' | 'bronze' | 'merit';
 
 /** What the campaign of a project won at one festival, in one year. */
 export interface ProjectAward {

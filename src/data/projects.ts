@@ -71,8 +71,8 @@ const formatAiUsage = (
   return `${projectsCopy.aiAssisted[locale]}: ${agents}`;
 };
 
-/** The metals, best first. */
-const METALS: ProjectMetal[] = ['gold', 'silver', 'bronze'];
+/** The levels of a prize, best first. */
+const METALS: ProjectMetal[] = ['gold', 'silver', 'bronze', 'merit'];
 
 /** The prizes of one festival: its best metal and each metal in words. */
 const toAwardView = (award: ProjectAward, locale: Locale): ProjectAwardView => {
