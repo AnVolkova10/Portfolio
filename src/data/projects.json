@@ -1403,8 +1403,8 @@
       "en": "ISTV (Inner Space) — Subscription and Payment Platform"
     },
     "summary": {
-      "es": "Desarrollo y evolución de la plataforma de suscripciones y pagos de Inner Space TV. Trabajo en los flujos de planes, registro, checkout, estados de éxito y error, perfil y facturación, además del panel administrativo para gestionar clientes, suscripciones, ventas, cupones, planes y programas. Integración de componentes y templates con rutas, controladores, consultas y servicios de Mercado Pago y Uscreen.",
-      "en": "Development and evolution of Inner Space TV’s subscription and payment platform. Work included plan selection, registration, checkout, success and error states, profile and billing flows, as well as the admin dashboard for managing customers, subscriptions, sales, coupons, plans, and programs. Integration of components and templates with routes, controllers, queries, Mercado Pago, and Uscreen services."
+      "es": "Inner Space TV es una plataforma de entrenamiento on demand. Trabajé en su sitio de suscripciones y pagos: la elección de planes y programas, el registro, el checkout con sus estados de éxito y error, y el perfil con la facturación; y en el panel de administración de clientes, suscripciones, ventas, cupones, planes y programas. Hice el frontend y lo integré con las rutas, los controladores, las consultas y los servicios de Mercado Pago y Uscreen.",
+      "en": "Inner Space TV is an on-demand training platform. I worked on its subscription and payment site: choosing plans and programs, sign-up, checkout with its success and error states, and the profile with billing; and on the admin panel for customers, subscriptions, sales, coupons, plans and programs. I built the frontend and integrated it with the routes, controllers, queries and the Mercado Pago and Uscreen services."
     },
     "role": {
       "es": "Desarrolladora Frontend e integración backend",
@@ -1425,36 +1425,63 @@
     ],
     "card": {
       "title": {
-        "es": "Pasarela de pagos de Inner Space",
-        "en": "Inner Space Payment Gateway"
+        "es": "Inner Space TV: suscripciones",
+        "en": "Inner Space TV: Subscriptions"
       },
       "description": {
-        "es": "Desarrollo frontend e integración backend",
-        "en": "Frontend Development & Backend Integration"
+        "es": "Elegir un plan, pagarlo y gestionarlo",
+        "en": "Choose a plan, pay for it and manage it"
       },
       "stack": ["Handlebars", "JavaScript", "Express", "MySQL", "Docker"]
     },
     "media": {
       "image": {
-        "file": "images/projects/istv-inner-space.jpg",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/istv-inner-space-subscriptions.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Portada de la pasarela de pagos de Inner Space TV",
-          "en": "Inner Space TV payment gateway cover"
+          "es": "Una notebook con la página de planes de Inner Space TV, con dos membresías y sus botones de compra; adelante, un celular con la misma página",
+          "en": "A laptop with the Inner Space TV plans page, with two memberships and their buy buttons; in front, a phone with the same page"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/istv-inner-space-subscriptions.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una notebook con la página de planes de Inner Space TV, con dos membresías y sus botones de compra; adelante, un celular con la misma página",
+            "en": "A laptop with the Inner Space TV plans page, with two memberships and their buy buttons; in front, a phone with the same page"
+          }
+        },
+        {
+          "file": "images/projects/istv-inner-space-subscriptions-account.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una notebook con las compras de una clienta: su membresía con las opciones para cambiarla, cancelarla o modificar el medio de pago, y un programa comprado; adelante, un celular con el registro",
+            "en": "A laptop with a customer’s purchases: her membership with the options to change it, cancel it or update the payment method, and a purchased program; in front, a phone with the sign-up form"
+          }
+        },
+        {
+          "file": "images/projects/istv-inner-space-subscriptions-admin.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una notebook con el panel de administración en la lista de cupones de descuento; adelante, un celular con el tablero de ventas, usuarios, ganancias y suscripciones",
+            "en": "A laptop with the admin panel on the list of discount coupons; in front, a phone with the dashboard of sales, users, earnings and subscriptions"
+          }
+        }
+      ]
     },
     "links": [
-      { "kind": "site", "url": "https://payments.istv.live/plans" }
-    ],
-    "references": [
       {
-        "title": {
-          "es": "Lanzamiento de la aplicación móvil de training ISTV",
-          "en": "Launch of the ISTV training mobile application"
-        },
-        "url": "https://www.iproup.com/innovacion/31713-lanzan-la-app-movil-de-training-istv-planean-facturar-us1-m.amp"
+        "kind": "press",
+        "url": "https://www.iproup.com/innovacion/31713-lanzan-la-app-movil-de-training-istv-planean-facturar-us1-m.amp",
+        "label": {
+          "es": "Nota sobre ISTV",
+          "en": "Article about ISTV"
+        }
       }
     ]
   },
