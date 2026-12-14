@@ -1187,8 +1187,8 @@
       "en": "NotCo — Not So Happy Animals"
     },
     "summary": {
-      "es": "Desarrollo frontend para “Not So Happy Animals”, una experiencia mobile de NotCo basada en realidad aumentada. Implementación de componentes, estilos, selección de país e idioma, modales, términos, contenido dinámico, estados de carga y error, CTA de compra, metadata social y analytics. Integración y corrección de errores en el flujo AR, incluyendo selección de trackers, conexión de contenido, reproducción de videos y comportamiento de la interfaz durante el reconocimiento.",
-      "en": "Frontend development for “Not So Happy Animals”, a mobile NotCo experience built around augmented reality. Implementation of components, styles, country and language selection, modals, terms, dynamic content, loading and error states, purchase CTAs, social metadata, and analytics. Integration and bug fixing across the AR flow, including tracker selection, content connections, video playback, and interface behavior during recognition."
+      "es": "Not So Happy Animals es una experiencia de realidad aumentada de NotCo para el celular: se escanea el logo de un animal «feliz» de una marca de comida, el animal cobra vida y canta su verdad, y al final aparece un descuento en productos plant-based. Hice la interfaz: la elección de país e idioma, los términos, el permiso de cámara, la ayuda de escaneo, los subtítulos, el modal de compra, los estados de carga y de error y la pantalla de escritorio. Dentro del flujo de AR conecté los contenidos y los trackers y corregí errores.",
+      "en": "Not So Happy Animals is an augmented reality experience by NotCo for the phone: you scan the logo of a “happy” animal from a food brand, the animal comes to life and sings its truth, and at the end you get a discount on plant-based products. I built the interface: country and language choice, terms, camera permission, scan help, subtitles, the buy modal, loading and error states and the desktop screen. Inside the AR flow I connected the content and the trackers and fixed bugs."
     },
     "role": {
       "es": "Desarrolladora Frontend — integraciones y corrección de errores AR",
@@ -1214,8 +1214,8 @@
         "en": "NotCo: Not So Happy Animals"
       },
       "description": {
-        "es": "Desarrollo frontend, integraciones y corrección de errores AR",
-        "en": "Frontend Development, AR Integrations & Bug Fixing"
+        "es": "Logos de animales que cantan su verdad",
+        "en": "Animal logos that sing their truth"
       },
       "stack": [
         "React",
@@ -1227,17 +1227,60 @@
     },
     "media": {
       "image": {
-        "file": "images/projects/notco-not-so-happy-animals.png",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/notco-not-so-happy-animals.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Ilustración de Not So Happy Animals para NotCo",
-          "en": "Not So Happy Animals illustration for NotCo"
+          "es": "Tres celulares con el recorrido: la portada amarilla con la vaca y el botón Scan; la cámara sobre el logo de un pollo que cobra vida, con la barra de avance; y el aviso final con productos NotCo y el botón Comprar",
+          "en": "Three phones with the visit: the yellow opening screen with the cow and the Scan button; the camera on a chicken logo that comes to life, with the progress bar; and the closing notice with NotCo products and the Comprar button"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/notco-not-so-happy-animals.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Tres celulares con el recorrido: la portada amarilla con la vaca y el botón Scan; la cámara sobre el logo de un pollo que cobra vida, con la barra de avance; y el aviso final con productos NotCo y el botón Comprar",
+            "en": "Three phones with the visit: the yellow opening screen with the cow and the Scan button; the camera on a chicken logo that comes to life, with the progress bar; and the closing notice with NotCo products and the Comprar button"
+          }
+        },
+        {
+          "file": "images/projects/notco-not-so-happy-animals-ui.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La pantalla de escritorio en una notebook, que invita a entrar desde el celular, y dos celulares: las bases de la promoción y la elección entre USA y México",
+            "en": "The desktop screen on a laptop, which invites you to open the experience on a phone, and two phones: the terms of the promotion and the choice between USA and México"
+          }
+        }
+      ]
     },
     "links": [
-      { "kind": "demo", "url": "https://drive.google.com/file/d/1KqQKS_oX8VVnQIVErvfQHSkQXlMBV3MF/view?usp=sharing" }
+      {
+        "kind": "demo",
+        "url": "https://drive.google.com/file/d/1KqQKS_oX8VVnQIVErvfQHSkQXlMBV3MF/view?usp=sharing"
+      },
+      {
+        "kind": "press",
+        "url": "https://www.adlatina.com/publicidad/preestreno-notco-y-gut-presentan-not-so-happy-animals"
+      }
+    ],
+    "awards": [
+      {
+        "festival": "Effie Awards Latin America",
+        "short": "Effie",
+        "year": 2024,
+        "metals": ["silver"],
+        "source": "https://www.latameffie.com/ganadores_list?anio=2024"
+      },
+      {
+        "festival": "Clio Awards",
+        "short": "Clio",
+        "year": 2025,
+        "metals": ["bronze"],
+        "source": "https://clios.com/winners-gallery/details?id=176204"
+      }
     ],
     "references": [
       {
@@ -1246,13 +1289,6 @@
           "en": "Not So Happy Animals campaign and credits"
         },
         "url": "https://www.adlatina.com/campa%C3%B1as/not-so-happy-animals"
-      },
-      {
-        "title": {
-          "es": "Presentación de Not So Happy Animals por NotCo y GUT",
-          "en": "NotCo and GUT present Not So Happy Animals"
-        },
-        "url": "https://www.adlatina.com/publicidad/preestreno-notco-y-gut-presentan-not-so-happy-animals"
       }
     ]
   },
