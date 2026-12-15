@@ -3252,7 +3252,16 @@
     "date": "2026-02",
     "aiAssisted": true,
     "aiUsage": {
-      "agents": [{ "tool": "Codex", "model": "GPT-5.5" }],
+      "agents": [
+        {
+          "tool": "Codex",
+          "model": "GPT-5.5"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "Opus 5.5 + Fable 5.2"
+        }
+      ],
       "purpose": {
         "es": "Desarrollo full stack asistido bajo mi dirección, desde la definición del producto y la experiencia mobile-first hasta el algoritmo de generación, la interfaz, el estado, la integración con Google Sheets y el backend en Apps Script.",
         "en": "AI-assisted full-stack development under my direction, from product definition and the mobile-first experience to the generation algorithm, interface, state, Google Sheets integration, and Apps Script backend."
@@ -3263,8 +3272,8 @@
       "en": "Armaduki — Intelligent 5v5 Team Generator"
     },
     "summary": {
-      "es": "Diseño y desarrollo integral de Armaduki, una aplicación personal nacida de una necesidad real para administrar jugadoras y generar equipos 5v5 equilibrados. El sistema combina roles, puntuaciones, atributos futbolísticos, preferencias sociales, incompatibilidades y disposición para atajar mediante un algoritmo propio con restricciones estrictas, scoring y estrategias de fallback. Incluye gestión y filtrado de jugadoras, comparación y análisis de formaciones, privacidad, estado global, diseño mobile-first y sincronización con Google Sheets mediante un backend desarrollado en Apps Script.",
-      "en": "End-to-end design and development of Armaduki, a personal application born from a real need to manage players and generate balanced 5v5 teams. The system combines roles, ratings, football attributes, social preferences, incompatibilities, and goalkeeper willingness through a custom algorithm with strict constraints, scoring, and fallback strategies. It includes player management and filtering, lineup comparison and analysis, privacy controls, global state, mobile-first design, and Google Sheets synchronization through an Apps Script backend."
+      "es": "La hice para resolver un problema real: armar equipos parejos para los partidos de fútbol 5 de mi grupo. Se eligen diez personas y un algoritmo propio arma los dos equipos según puesto, nivel, atributos, quién quiere jugar con quién y quién se anima a atajar; si no hay forma de cumplir todas las reglas, explica cuál cedió. También guarda los partidos, saca estadísticas y revisa si acertó. Para entrar hay que meter un penal: la clave es la patada. Hice todo: el producto, el diseño, la web y el servidor, en Google Apps Script con Google Sheets como base de datos. Se usa todas las semanas.",
+      "en": "I made it to solve a real problem: putting together even teams for my group’s five-a-side matches. You pick ten people and an algorithm of my own makes the two teams from position, level, attributes, who wants to play with whom and who is willing to go in goal; when there is no way to meet every rule, it explains which one gave way. It also keeps the matches, works out stats and checks whether it was right. To get in you have to score a penalty: the password is the kick. I did all of it: the product, the design, the web app and the backend, in Google Apps Script with Google Sheets as the database. It is in use every week."
     },
     "role": {
       "es": "Creadora, Product Designer y Full Stack Developer",
@@ -3282,25 +3291,54 @@
     ],
     "card": {
       "title": {
-        "es": "Armaduki — Generador 5v5",
-        "en": "Armaduki — 5v5 Team Generator"
+        "es": "Armaduki",
+        "en": "Armaduki"
       },
       "description": {
-        "es": "Creadora, diseño de producto y desarrollo full stack",
-        "en": "Creator, Product Designer & Full Stack Developer"
+        "es": "Equipos parejos para el fútbol 5",
+        "en": "Even teams for five-a-side football"
       },
       "stack": ["React", "TypeScript", "Zustand", "Google Apps Script", "Google Sheets"]
     },
     "media": {
       "image": {
-        "file": "images/projects/armaduki-team-generator.png",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/armaduki-team-generator.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Interfaz de Armaduki con el listado de jugadoras, sus posiciones y perfiles",
-          "en": "Armaduki interface showing the player roster, positions, and profiles"
+          "es": "Una notebook sobre una cancha de noche con los equipos Rojo y Negro armados por Armaduki, parejos y con todas las reglas cumplidas; adelante, un celular con las diez personas elegidas",
+          "en": "A laptop on a pitch at night with the Red and Black teams made by Armaduki, even and with every rule met; in front, a phone with the ten people picked"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/armaduki-team-generator.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una notebook sobre una cancha de noche con los equipos Rojo y Negro armados por Armaduki, parejos y con todas las reglas cumplidas; adelante, un celular con las diez personas elegidas",
+            "en": "A laptop on a pitch at night with the Red and Black teams made by Armaduki, even and with every rule met; in front, a phone with the ten people picked"
+          }
+        },
+        {
+          "file": "images/projects/armaduki-team-generator-penalty.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La entrada de Armaduki en una notebook y en un celular: un arco con su arquero, la pelota en el punto penal, «Hacé el gol para entrar» y el botón «Patear»",
+            "en": "The way into Armaduki on a laptop and on a phone: a goal with its keeper, the ball on the spot, “Score to get in” and the “Shoot” button"
+          }
+        },
+        {
+          "file": "images/projects/armaduki-team-generator-stats.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Las estadísticas en una notebook: quién ganó más, quién hizo más goles y la lista de partidos ganados; adelante, un celular con los equipos armados",
+            "en": "The stats on a laptop: who won the most, who scored the most and the list of matches won; in front, a phone with the teams"
+          }
+        }
+      ]
     },
     "links": [
       { "kind": "site", "url": "https://armaduki.vercel.app/" },
