@@ -4040,12 +4040,12 @@
     "date": "2021-12",
     "aiAssisted": false,
     "title": {
-      "es": "Minijuegos en Canvas — Cuatro juegos en JavaScript",
-      "en": "Canvas Mini Games — Four JavaScript Games"
+      "es": "Minijuegos en Canvas — Cinco juegos en JavaScript",
+      "en": "Canvas Mini Games — Five JavaScript Games"
     },
     "summary": {
-      "es": "Cuatro juegos que escribí la semana de Navidad de 2021, siguiendo un curso, para entender cómo funciona un juego por dentro: el bucle, los choques, el teclado y el tablero. Hay un Tetris, un laberinto con monstruos, un dinosaurio cumpleañero que esquiva cuadrados y un juego de rol por escrito. El código está como quedó entonces, sin librerías. En 2026 los junté en una página que también se juega en el celular, hecha con Claude Code, con dibujos nuevos.",
-      "en": "Four games I wrote in Christmas week of 2021, following a course, to understand how a game works on the inside: the loop, the collisions, the keyboard and the board. There is a Tetris, a maze with monsters, a birthday dinosaur dodging squares and a role-playing game in writing. The code is as it was back then, with no libraries. In 2026 I put them together in a page that also plays on the phone, made with Claude Code, with new sprites."
+      "es": "Cinco juegos que hice la semana de Navidad de 2021, siguiendo un curso, para entender cómo funciona un juego por dentro: el bucle, los choques, la gravedad, el teclado y el tablero. Un Tetris, un laberinto con monstruos, uno de plataformas, un dinosaurio cumpleañero que esquiva cuadrados y uno de rol, todo por escrito, que te avisa «No estás quemado wachin». Unos días después empecé con React, y en enero entré a Genosha.",
+      "en": "Five games I made in Christmas week of 2021, following a course, to understand how a game works on the inside: the loop, the collisions, the gravity, the keyboard and the board. A Tetris, a maze with monsters, a platform game, a birthday dinosaur dodging squares and a role-playing game, all in writing, with messages in pure Argentine slang. A few days later I started with React, and in January I joined Genosha."
     },
     "role": {
       "es": "Desarrolladora",
@@ -4054,8 +4054,7 @@
     "stack": [
       "JavaScript",
       "Canvas API",
-      "HTML",
-      "CSS"
+      "HTML"
     ],
     "card": {
       "title": {
@@ -4078,8 +4077,8 @@
         "width": 1557,
         "height": 1140,
         "alt": {
-          "es": "La página de los minijuegos en una notebook, con las tapas del Tetris y de Las Mazmorras, sobre un fondo violeta con piezas que caen; adelante, un celular con la gata negra en el laberinto y las flechas para jugar",
-          "en": "The mini games page on a laptop, with the cards of the Tetris and the dungeon, on a purple background with falling blocks; in front, a phone with the black cat in the maze and the arrows to play"
+          "es": "Cuatro ventanas con los juegos de 2021 sobre un fondo violeta con piezas que caen: Las Mazmorras, el Tetris, el de plataformas y El Dinosaurio Cumpleañero Esquivador",
+          "en": "Four windows with the games of 2021 on a purple background with falling blocks: The Dungeons, the Tetris, the platform game and The Dodging Birthday Dinosaur"
         }
       },
       "gallery": [
@@ -4088,17 +4087,17 @@
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "La página de los minijuegos en una notebook, con las tapas del Tetris y de Las Mazmorras, sobre un fondo violeta con piezas que caen; adelante, un celular con la gata negra en el laberinto y las flechas para jugar",
-            "en": "The mini games page on a laptop, with the cards of the Tetris and the dungeon, on a purple background with falling blocks; in front, a phone with the black cat in the maze and the arrows to play"
+            "es": "Cuatro ventanas con los juegos de 2021 sobre un fondo violeta con piezas que caen: Las Mazmorras, el Tetris, el de plataformas y El Dinosaurio Cumpleañero Esquivador",
+            "en": "Four windows with the games of 2021 on a purple background with falling blocks: The Dungeons, the Tetris, the platform game and The Dodging Birthday Dinosaur"
           }
         },
         {
-          "file": "images/projects/canvas-mini-games-dinosaur.jpg",
+          "file": "images/projects/canvas-mini-games-role-playing.jpg",
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "El Dinosaurio Cumpleañero Esquivador en una notebook, entre tres cuadrados rojos; adelante, un celular con el juego de rol y sus mensajes, como «No estás quemado wachin» y «Compraste una pota»",
-            "en": "The Dodging Birthday Dinosaur on a laptop, among three red squares; in front, a phone with the role-playing game and its messages in Spanish"
+            "es": "El juego de rol: una ventana con sus botones, como «Jugar turno» y «Cola de fénix», y la consola con los mensajes «No estás quemado wachin» y «Compraste una pota»",
+            "en": "The role-playing game: a window with its buttons, such as “Play a turn” and “Phoenix tail”, and the console with its messages in Spanish"
           }
         }
       ]
