@@ -4031,53 +4031,78 @@
     ]
   },
   {
-    "id": "minified-tetris-game",
-    "slug": "minified-tetris-canvas-game",
+    "id": "canvas-mini-games",
+    "slug": "canvas-mini-games",
     "status": "published",
     "category": "lab",
     "featured": false,
     "order": 25,
-    "date": "2021-05",
+    "date": "2021-12",
     "aiAssisted": false,
     "title": {
-      "es": "Minified Tetris Game — Juego en Canvas",
-      "en": "Minified Tetris Game — Canvas Game"
+      "es": "Minijuegos en Canvas — Cuatro juegos en JavaScript",
+      "en": "Canvas Mini Games — Four JavaScript Games"
     },
     "summary": {
-      "es": "Versión compacta de Tetris desarrollada con JavaScript y Canvas. Implementa tablero, piezas y colores, movimiento, rotación, colisiones, fijación de bloques, eliminación de líneas y reinicio de partida mediante lógica propia en el navegador.",
-      "en": "Compact Tetris implementation built with JavaScript and Canvas. It implements the board, pieces and colors, movement, rotation, collisions, block placement, line clearing, and game resets through browser-based game logic."
+      "es": "Cuatro juegos que escribí la semana de Navidad de 2021, siguiendo un curso, para entender cómo funciona un juego por dentro: el bucle, los choques, el teclado y el tablero. Hay un Tetris, un laberinto con monstruos, un dinosaurio cumpleañero que esquiva cuadrados y un juego de rol por escrito. El código está como quedó entonces, sin librerías. En 2026 los junté en una página que también se juega en el celular, hecha con Claude Code, con dibujos nuevos.",
+      "en": "Four games I wrote in Christmas week of 2021, following a course, to understand how a game works on the inside: the loop, the collisions, the keyboard and the board. There is a Tetris, a maze with monsters, a birthday dinosaur dodging squares and a role-playing game in writing. The code is as it was back then, with no libraries. In 2026 I put them together in a page that also plays on the phone, made with Claude Code, with new sprites."
     },
     "role": {
-      "es": "Desarrolladora del videojuego",
-      "en": "Game Developer"
+      "es": "Desarrolladora",
+      "en": "Developer"
     },
-    "stack": ["HTML", "JavaScript", "Canvas API", "GitHub Pages"],
+    "stack": [
+      "JavaScript",
+      "Canvas API",
+      "HTML",
+      "CSS"
+    ],
     "card": {
       "title": {
-        "es": "Minified Tetris Game",
-        "en": "Minified Tetris Game"
+        "es": "Minijuegos en Canvas",
+        "en": "Canvas Mini Games"
       },
       "description": {
-        "es": "Desarrollo de videojuego en Canvas",
-        "en": "Canvas Game Development"
+        "es": "Para entender un juego por dentro",
+        "en": "To see how a game works inside"
       },
-      "stack": ["HTML", "JavaScript", "Canvas API"]
+      "stack": [
+        "JavaScript",
+        "Canvas API",
+        "HTML"
+      ]
     },
     "media": {
       "image": {
-        "file": "images/projects/minified-tetris-game.png",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/canvas-mini-games.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Juego Tetris minimalista con piezas geométricas de colores",
-          "en": "Minimal Tetris game with colorful geometric pieces"
+          "es": "La página de los minijuegos en una notebook, con las tapas del Tetris y de Las Mazmorras, sobre un fondo violeta con piezas que caen; adelante, un celular con la gata negra en el laberinto y las flechas para jugar",
+          "en": "The mini games page on a laptop, with the cards of the Tetris and the dungeon, on a purple background with falling blocks; in front, a phone with the black cat in the maze and the arrows to play"
         }
-      }
-    },
-    "links": [
-      { "kind": "site", "url": "https://anvolkova10.github.io/TetrisChiquito/" },
-      { "kind": "repository", "url": "https://github.com/AnVolkova10/TetrisChiquito" }
-    ]
+      },
+      "gallery": [
+        {
+          "file": "images/projects/canvas-mini-games.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La página de los minijuegos en una notebook, con las tapas del Tetris y de Las Mazmorras, sobre un fondo violeta con piezas que caen; adelante, un celular con la gata negra en el laberinto y las flechas para jugar",
+            "en": "The mini games page on a laptop, with the cards of the Tetris and the dungeon, on a purple background with falling blocks; in front, a phone with the black cat in the maze and the arrows to play"
+          }
+        },
+        {
+          "file": "images/projects/canvas-mini-games-dinosaur.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El Dinosaurio Cumpleañero Esquivador en una notebook, entre tres cuadrados rojos; adelante, un celular con el juego de rol y sus mensajes, como «No estás quemado wachin» y «Compraste una pota»",
+            "en": "The Dodging Birthday Dinosaur on a laptop, among three red squares; in front, a phone with the role-playing game and its messages in Spanish"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "comunidad-valito",
