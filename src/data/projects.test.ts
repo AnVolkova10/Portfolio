@@ -160,6 +160,14 @@ describe('the published projects', () => {
     expect(untranslated).toEqual([]);
   });
 
+  it('my own projects follow the order they are given', () => {
+    const order = publishedProjects
+      .filter((project) => project.category === 'own')
+      .map((project) => project.order);
+
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+  });
+
   it('the featured ones come first in their category', () => {
     for (const category of CATEGORIES) {
       const featured = publishedProjects

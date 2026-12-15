@@ -18,15 +18,17 @@ import { withoutVersion } from '../utils/stackNames';
 import { validateProjects } from '../utils/validateProjects';
 
 const compareProjects = (first: Project, second: Project): number => {
+  // One category at a time: each has its own rule, and mixing them in one sort
+  // would leave no order that fits them all.
+  if (first.category !== second.category) {
+    return first.category.localeCompare(second.category);
+  }
+
   if (first.featured !== second.featured) {
     return first.featured ? -1 : 1;
   }
 
-  if (
-    first.category === 'own' &&
-    second.category === 'own' &&
-    first.order !== second.order
-  ) {
+  if (first.category === 'own' && first.order !== second.order) {
     return first.order - second.order;
   }
 
