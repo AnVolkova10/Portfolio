@@ -3186,7 +3186,16 @@
     "date": "2026-06",
     "aiAssisted": true,
     "aiUsage": {
-      "agents": [{ "tool": "Codex", "model": "GPT-5.5" }],
+      "agents": [
+        {
+          "tool": "Codex",
+          "model": "GPT-5.5"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "Opus 5.5 + Fable 5.2"
+        }
+      ],
       "purpose": {
         "es": "Asistencia material bajo mi dirección para definir la arquitectura, modelar los datos e implementar y refactorizar el frontend y la API en Google Apps Script.",
         "en": "Material assistance under my direction to define the architecture, model the data, and implement and refactor the frontend and Google Apps Script API."
@@ -3197,8 +3206,8 @@
       "en": "Volko's Food — Home Kitchen & Inventory Manager"
     },
     "summary": {
-      "es": "Diseño y desarrollo full stack de una aplicación personal para decidir qué cocinar según el inventario disponible, administrar ingredientes, stock, precios por mercado y recetas, generar listas de faltantes y descontar cantidades al cocinar. Construí el frontend mobile-first y una API en Google Apps Script conectada a Google Sheets, con validación de datos, relaciones entre recetas e ingredientes, alternativas locales y manejo explícito de errores. El MVP está funcional y publicado, pero el producto continúa en desarrollo.",
-      "en": "End-to-end product design and full stack development of a personal application for deciding what to cook from the available inventory, managing ingredients, stock, market-specific prices and recipes, generating missing-item lists, and deducting quantities after cooking. I built the mobile-first frontend and a Google Apps Script API connected to Google Sheets, including data validation, recipe-to-ingredient relationships, local alternatives, and explicit error handling. The MVP is functional and published, while the product remains under active development."
+      "es": "La hice para saber qué puedo cocinar con lo que hay en casa, y la uso con mi cocina de verdad. Todo está sobre una mesa: cada alimento con su dibujo, cuánto queda y, en gris, lo que se terminó. Con eso la app calcula qué recetas salen hoy, para cuáles hay que pasar por la verdulería y qué falta comprar, en una bolsa por negocio; al cocinar, descuenta lo que usé. Si no me decido, tiro un dado de veinte caras y elige por mí. Hice todo: el producto, el diseño, la web y el servidor, en Google Apps Script con Google Sheets como base de datos. Los dibujos están generados con IA. Es de uso personal: sin la clave, se llega hasta la puerta.",
+      "en": "I made it to know what I can cook with what there is at home, and I use it with my real kitchen. Everything is on a table: each food with its picture, how much is left and, in grey, what has run out. From that the app works out which recipes I can make today, which ones need a stop at the greengrocer’s and what to buy, in one bag per shop; when I cook, it takes off what I used. If I can’t decide, I roll a twenty-sided die and it picks for me. I did all of it: the product, the design, the web app and the backend, in Google Apps Script with Google Sheets as the database. The pictures of the food are AI-generated. It is for personal use: without the key, you get as far as the door."
     },
     "role": {
       "es": "Creadora, diseñadora de producto y desarrolladora full stack",
@@ -3208,37 +3217,74 @@
       "Vite 8",
       "React 19",
       "TypeScript 6",
-      "Tailwind CSS 4",
       "Zustand 5",
+      "CSS Modules",
       "Google Apps Script",
       "Google Sheets",
-      "REST API",
       "Vercel"
     ],
     "card": {
       "title": {
-        "es": "Volko's Food — ¿Qué puedo cocinar?",
-        "en": "Volko's Food — What Can I Cook?"
+        "es": "Volko's Food",
+        "en": "Volko's Food"
       },
       "description": {
-        "es": "Creadora, diseño de producto y desarrollo full stack",
-        "en": "Creator, Product Designer & Full Stack Developer"
+        "es": "Qué cocinar con lo que hay en casa",
+        "en": "What to cook with what’s at home"
       },
-      "stack": ["React", "TypeScript", "Zustand", "Google Apps Script", "Google Sheets"]
+      "stack": [
+        "React",
+        "TypeScript",
+        "Zustand",
+        "Google Apps Script",
+        "Google Sheets"
+      ]
     },
     "media": {
       "image": {
-        "file": "images/projects/volkos-food-wip.png",
-        "width": 979,
-        "height": 626,
+        "file": "images/projects/volkos-food.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Pantalla de Volko's Food con recetas disponibles según el inventario",
-          "en": "Volko's Food screen showing recipes available from the current inventory"
+          "es": "Una notebook y un celular sobre una mesada de madera con la misma pantalla de Volko’s Food: la cocina sobre una mesa, con los alimentos en bandejas, cuánto queda de cada uno y, en gris, lo que se terminó",
+          "en": "A laptop and a phone on a wooden worktop with the same Volko’s Food screen: the kitchen on a table, with the food in trays, how much is left of each and, in grey, what has run out"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/volkos-food.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una notebook y un celular sobre una mesada de madera con la misma pantalla de Volko’s Food: la cocina sobre una mesa, con los alimentos en bandejas, cuánto queda de cada uno y, en gris, lo que se terminó",
+            "en": "A laptop and a phone on a wooden worktop with the same Volko’s Food screen: the kitchen on a table, with the food in trays, how much is left of each and, in grey, what has run out"
+          }
+        },
+        {
+          "file": "images/projects/volkos-food-recipes.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El recetario en una notebook, como un libro abierto con las recetas para hoy y las que piden pasar por la verdulería; adelante, un celular con la receta de fideos con crema y el botón «Cocinar»",
+            "en": "The recipe book on a laptop, as an open book with the recipes for today and the ones that need a stop at the greengrocer’s; in front, a phone with the recipe for creamy pasta and the “Cook” button"
+          }
+        },
+        {
+          "file": "images/projects/volkos-food-shopping.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Las compras en una notebook: una bolsa de papel por negocio, con lo que falta y lo ya comprado tachado; adelante, un celular con la puerta de entrada, «Knock, knock» y el campo de la clave",
+            "en": "The shopping on a laptop: one paper bag per shop, with what is missing and what has been bought crossed out; in front, a phone with the front door, “Knock, knock” and the key field"
+          }
+        }
+      ]
     },
     "links": [
-      { "kind": "site", "url": "https://volkos-food.vercel.app/" }
+      {
+        "kind": "site",
+        "url": "https://volkos-food.vercel.app/"
+      }
     ]
   },
   {
