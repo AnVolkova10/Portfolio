@@ -118,7 +118,9 @@ export const ProjectDialog = ({
               <span>{projectsCopy.categories[project.category][locale]}</span>
               <span>{project.date}</span>
               {project.workInProgress && (
-                <span>{projectsCopy.wip[locale]}</span>
+                <span className='project-dialog__wip'>
+                  {projectsCopy.wip[locale]}
+                </span>
               )}
             </p>
             <h2 className='project-dialog__title' id='project-dialog-title'>

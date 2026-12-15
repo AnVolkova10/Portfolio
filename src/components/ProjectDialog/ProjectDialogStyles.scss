@@ -235,8 +235,10 @@ html:has(.project-dialog[open]) {
     gap: 4px 14px;
     color: color-mix(in srgb, var(--fg) 72%, transparent);
 
-    // The kind of project, in the second colour of the sheet.
-    span:first-child {
+    // The kind of project and whether it is still in the works, in the second
+    // colour of the sheet.
+    span:first-child,
+    .project-dialog__wip {
       color: var(--accent);
     }
 

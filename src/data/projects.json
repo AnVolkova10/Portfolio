@@ -3185,7 +3185,6 @@
     "order": 2,
     "date": "2026-06",
     "aiAssisted": true,
-    "workInProgress": true,
     "aiUsage": {
       "agents": [{ "tool": "Codex", "model": "GPT-5.5" }],
       "purpose": {
@@ -3251,7 +3250,6 @@
     "order": 1,
     "date": "2026-02",
     "aiAssisted": true,
-    "workInProgress": true,
     "aiUsage": {
       "agents": [
         {
@@ -3307,8 +3305,8 @@
         "width": 1557,
         "height": 1140,
         "alt": {
-          "es": "Una notebook y un celular sobre una cancha de noche con la misma pantalla de Armaduki: las diez personas del equipo Cocucha elegidas, con su foto y su puesto, y el botón «Armar equipos»",
-          "en": "A laptop and a phone on a pitch at night with the same Armaduki screen: the ten players of Cocucha picked, with their photo and position, and the “Generate teams” button"
+          "es": "Una notebook y un celular sobre una cancha de noche con la misma pantalla de Armaduki: diez personas elegidas en la lista del grupo, con su foto y su puesto, y el botón «Armar equipos»",
+          "en": "A laptop and a phone on a pitch at night with the same Armaduki screen: ten people picked from the list of the group, with their photo and position, and the “Generate teams” button"
         }
       },
       "gallery": [
@@ -3317,8 +3315,8 @@
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "Una notebook y un celular sobre una cancha de noche con la misma pantalla de Armaduki: las diez personas del equipo Cocucha elegidas, con su foto y su puesto, y el botón «Armar equipos»",
-            "en": "A laptop and a phone on a pitch at night with the same Armaduki screen: the ten players of Cocucha picked, with their photo and position, and the “Generate teams” button"
+            "es": "Una notebook y un celular sobre una cancha de noche con la misma pantalla de Armaduki: diez personas elegidas en la lista del grupo, con su foto y su puesto, y el botón «Armar equipos»",
+            "en": "A laptop and a phone on a pitch at night with the same Armaduki screen: ten people picked from the list of the group, with their photo and position, and the “Generate teams” button"
           }
         },
         {
@@ -3533,6 +3531,7 @@
     "order": 3,
     "date": "2026-08",
     "aiAssisted": true,
+    "workInProgress": true,
     "aiUsage": {
       "agents": [{ "tool": "Google Antigravity", "model": "Gemini 3.7 Flash" }],
       "purpose": {
@@ -3647,7 +3646,6 @@
     "order": 4,
     "date": "2021-07",
     "aiAssisted": false,
-    "workInProgress": true,
     "title": {
       "es": "VALORANT Game Web Helper — Asistente de estrategia",
       "en": "VALORANT Game Web Helper — Strategy Assistant"
