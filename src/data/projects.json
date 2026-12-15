@@ -1591,7 +1591,7 @@
     "category": "professional",
     "featured": false,
     "order": 7,
-    "date": "2022-05",
+    "date": "2022-07",
     "client": "Secretaría de Derechos Humanos de la Nación",
     "company": "Genosha",
     "aiAssisted": false,
@@ -1600,8 +1600,8 @@
       "en": "LESA — Crimes Against Humanity Trials"
     },
     "summary": {
-      "es": "Desarrollo y mantenimiento frontend de una plataforma pública e interactiva sobre los juicios por crímenes de lesa humanidad en Argentina. Implementación y corrección de componentes responsive, visualizaciones de datos, filtros, modales, integraciones con APIs y estados de carga y error.",
-      "en": "Frontend development and maintenance for an interactive public platform about crimes against humanity trials in Argentina. Implementation and improvement of responsive components, data visualizations, filters, modals, API integrations, and loading and error states."
+      "es": "«Juicios de lesa humanidad» es el sitio de la Secretaría de Derechos Humanos de la Nación que reúne y muestra en datos los juicios por los crímenes de la última dictadura argentina. Trabajé en el gráfico interactivo de las temáticas que se juzgan, con la ventana que muestra las causas de cada una, y en el listado de juicios: los resultados de la búsqueda y el borrado de filtros. También hice los avisos de error con opción de recargar, que se usan en varias páginas, y adapté el gráfico al celular.",
+      "en": "This site by Argentina’s Human Rights Secretariat gathers and charts the trials for the crimes of the country’s last dictatorship. I worked on the interactive chart of the topics on trial, with the window that lists the cases of each one, and on the list of trials: the search results and the clearing of filters. I also built the error notices with a reload option, used on several pages, and adapted the chart to phones."
     },
     "role": {
       "es": "Desarrolladora Frontend",
@@ -1618,36 +1618,54 @@
     ],
     "card": {
       "title": {
-        "es": "Componentes en LESA",
-        "en": "Components in LESA"
+        "es": "Juicios de lesa humanidad",
+        "en": "Crimes Against Humanity Trials"
       },
       "description": {
-        "es": "Corrección de errores y desarrollo frontend",
-        "en": "Bug Fixing & Frontend Development"
+        "es": "Los juicios a la dictadura, en datos",
+        "en": "The trials of Argentina’s dictatorship, in data"
       },
       "stack": ["React", "TypeScript", "Styled Components", "Recharts"]
     },
     "media": {
       "image": {
-        "file": "images/projects/lesa-juicios-lesa-humanidad.png",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/lesa-juicios-lesa-humanidad.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Portada del sitio Juicios de Lesa Humanidad",
-          "en": "Crimes Against Humanity Trials website cover"
+          "es": "Una notebook con el gráfico «Los nuevos temas», donde cada bloque es una temática con su cantidad de juicios; adelante, un celular con la ventana que lista las causas de una de ellas",
+          "en": "A laptop with the “Los nuevos temas” chart, where each block is a topic with its number of trials; in front, a phone with the window that lists the cases of one of them"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/lesa-juicios-lesa-humanidad.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una notebook con el gráfico «Los nuevos temas», donde cada bloque es una temática con su cantidad de juicios; adelante, un celular con la ventana que lista las causas de una de ellas",
+            "en": "A laptop with the “Los nuevos temas” chart, where each block is a topic with its number of trials; in front, a phone with the window that lists the cases of one of them"
+          }
+        },
+        {
+          "file": "images/projects/lesa-juicios-lesa-humanidad-lista.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El listado de juicios en una notebook, con la localidad, los condenados, las víctimas y los testigos de cada uno; adelante, un celular con los resultados de una búsqueda",
+            "en": "The list of trials on a laptop, with the place, the convicted, the victims and the witnesses of each one; in front, a phone with the results of a search"
+          }
+        }
+      ]
     },
     "links": [
-      { "kind": "site", "url": "http://www.juiciosdelesahumanidad.ar/" }
-    ],
-    "references": [
       {
-        "title": {
-          "es": "Presentación del sitio sobre juicios de lesa humanidad",
-          "en": "Presentation of the website about crimes against humanity trials"
-        },
-        "url": "https://www.argentina.gob.ar/noticias/la-secretaria-de-derechos-humanos-presenta-un-sitio-web-con-informacion-sobre-los-juicios"
+        "kind": "site",
+        "url": "http://www.juiciosdelesahumanidad.ar/"
+      },
+      {
+        "kind": "press",
+        "url": "https://www.palabrasdelderecho.com.ar/articulo/4234/Una-web-reune-toda-la-informacion-sobre-juicios-de-lesa-humanidad-en-el-pais"
       }
     ]
   },
