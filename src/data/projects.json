@@ -1676,7 +1676,7 @@
     "category": "professional",
     "featured": false,
     "order": 8,
-    "date": "2022-01",
+    "date": "2022-05",
     "client": "DOT Hotels",
     "company": "Genosha",
     "aiAssisted": false,
@@ -1685,8 +1685,8 @@
       "en": "DOT Hotels — Web Platform and Microsites"
     },
     "summary": {
-      "es": "Desarrollo y mantenimiento frontend para la plataforma de DOT Hotels, trabajando en componentes reutilizables, micrositios, navegación responsive, habitaciones, sliders, modales, beneficios y flujos relacionados con reservas.",
-      "en": "Frontend development and maintenance for the DOT Hotels platform, working on reusable components, microsites, responsive navigation, room pages, sliders, modals, rewards and booking-related flows."
+      "es": "DOT Hotels es una cadena de hoteles de Latinoamérica. Trabajé en la web de la cadena y en los micrositios de cada hotel. Armé la ficha de habitación, los bloques para elegir por tipo de alojamiento y por experiencia, los banners y la tabla de beneficios del programa DOT Rewards, y las ventanas de promociones, de moneda y de alojamientos. También trabajé en el menú y en la adaptación a celulares y pantallas intermedias.",
+      "en": "DOT Hotels is a Latin American hotel chain. I worked on the chain’s website and on the microsites of its hotels. I built the room page, the blocks to choose by type of accommodation and by experience, the banners and the benefits table of the DOT Rewards program, and the promotion, currency and accommodation windows. I also worked on the menu and on adapting the site to phones and mid-size screens."
     },
     "role": {
       "es": "Desarrolladora Frontend",
@@ -1703,12 +1703,12 @@
     ],
     "card": {
       "title": {
-        "es": "Componentes en DOT Hotels",
-        "en": "Components in DOT Hotels"
+        "es": "DOT Hotels",
+        "en": "DOT Hotels"
       },
       "description": {
-        "es": "Corrección de errores y desarrollo frontend",
-        "en": "Bug Fixing & Frontend Development"
+        "es": "La web de la cadena y la de cada hotel",
+        "en": "The chain’s website and each hotel’s own"
       },
       "stack": [
         "HTML",
@@ -1721,24 +1721,51 @@
     },
     "media": {
       "image": {
-        "file": "images/projects/dot-hotels.png",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/dot-hotels.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Portada de componentes desarrollados para DOT Hotels",
-          "en": "Cover of components developed for DOT Hotels"
+          "es": "Una tablet y un celular con la página de hoteles de DOT: los tipos de alojamiento, cada uno con su color, y las experiencias para elegir",
+          "en": "A tablet and a phone with the DOT hotels page: the types of accommodation, each in its colour, and the experiences to choose from"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/dot-hotels.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una tablet y un celular con la página de hoteles de DOT: los tipos de alojamiento, cada uno con su color, y las experiencias para elegir",
+            "en": "A tablet and a phone with the DOT hotels page: the types of accommodation, each in its colour, and the experiences to choose from"
+          }
+        },
+        {
+          "file": "images/projects/dot-hotels-habitacion.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La ficha de una habitación en una tablet y en un celular, con la foto, la capacidad, las medidas, el precio y la reserva",
+            "en": "A room page on a tablet and on a phone, with the photo, the capacity, the size, the price and the booking box"
+          }
+        },
+        {
+          "file": "images/projects/dot-hotels-micrositio.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El micrositio del Hotel Palermitano: en la tablet, con la ventana de una promoción; en el celular, la presentación del hotel",
+            "en": "The Hotel Palermitano microsite: on the tablet, with a promotion window; on the phone, the introduction to the hotel"
+          }
+        }
+      ]
     },
     "links": [
-      { "kind": "site", "url": "https://dot-hotels.com/" }
-    ],
-    "references": [
       {
-        "title": {
-          "es": "DOT Hotels simplifica sus marcas y potencia su programa de lealtad",
-          "en": "DOT Hotels streamlines its brands and strengthens its loyalty program"
-        },
+        "kind": "site",
+        "url": "https://dot-hotels.com/"
+      },
+      {
+        "kind": "press",
         "url": "https://www.reportur.com/argentina/2022/09/04/dot-hotels-enfoca-su-estrategia-en-el-publico-final-con-una-simplificacion-de-marca/"
       }
     ]
