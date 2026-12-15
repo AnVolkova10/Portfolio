@@ -3752,46 +3752,81 @@
     "category": "own",
     "featured": false,
     "order": 4,
-    "date": "2021-07",
+    "date": "2021-10",
     "aiAssisted": false,
     "title": {
       "es": "VALORANT Game Web Helper — Asistente de estrategia",
       "en": "VALORANT Game Web Helper — Strategy Assistant"
     },
     "summary": {
-      "es": "Aplicación web de apoyo para armar y comparar composiciones de equipos de VALORANT. Organiza agentes, roles, habilidades y lore, permite seleccionar cinco integrantes por equipo y explora flujos de registro e inicio de sesión mediante PHP.",
-      "en": "Web helper for building and comparing VALORANT team compositions. It organizes agents, roles, abilities, and lore, supports selecting five members per team, and explores registration and login flows through PHP."
+      "es": "Uno de mis primeros proyectos, y con el que me presenté en Genosha. Sirve para comparar dos equipos de VALORANT antes de jugar: se eligen los cinco agentes de cada lado y la página muestra qué aporta cada uno, entre humos, cegueras, curas y daño. Cada ficha lleva el color del agente y el de quien lo juega, y hay una vista básica y otra avanzada, con 22 tipos de habilidad. Está hecho a mano, sin frameworks. Empecé el ingreso con PHP y MySQL y lo saqué para seguir con JavaScript. Nunca lo terminé: quedó como era en 2021.",
+      "en": "One of my first projects, and the one I introduced myself to Genosha with. It is for comparing two VALORANT teams before a match: you pick the five agents on each side and the page shows what each one brings, from smokes and flashes to heals and damage. Each token has the colour of the agent and of the person playing it, and there is a basic view and an advanced one, with 22 kinds of ability. It is handmade, with no frameworks. I started the login with PHP and MySQL and took it out to carry on with JavaScript. I never finished it: it stayed as it was in 2021."
     },
     "role": {
-      "es": "Diseñadora y desarrolladora Full Stack",
-      "en": "Designer & Full Stack Developer"
+      "es": "Diseñadora y desarrolladora Frontend",
+      "en": "Designer & Frontend Developer"
     },
-    "stack": ["HTML", "CSS", "JavaScript", "PHP", "GitHub Pages"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "GitHub Pages"
+    ],
     "card": {
       "title": {
         "es": "VALORANT Game Web Helper",
         "en": "VALORANT Game Web Helper"
       },
       "description": {
-        "es": "Diseño y desarrollo de asistente estratégico",
-        "en": "Strategy Helper Design & Development"
+        "es": "Qué aporta cada agente al equipo",
+        "en": "What each agent brings to the team"
       },
-      "stack": ["HTML", "CSS", "JavaScript", "PHP"]
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ]
     },
     "media": {
       "image": {
-        "file": "images/projects/valorant-game-web-helper.png",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/valorant-game-web-helper.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Asistente de estrategia de VALORANT con selección de agentes para dos equipos",
-          "en": "VALORANT strategy helper with agent selection for two teams"
+          "es": "Una notebook y un celular con los dos equipos de VALORANT elegidos, cinco agentes de cada lado, y debajo las fichas de color que cuentan las habilidades de cada equipo",
+          "en": "A laptop and a phone with the two VALORANT teams picked, five agents on each side, and below them the coloured tokens that count the abilities of each team"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/valorant-game-web-helper.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una notebook y un celular con los dos equipos de VALORANT elegidos, cinco agentes de cada lado, y debajo las fichas de color que cuentan las habilidades de cada equipo",
+            "en": "A laptop and a phone with the two VALORANT teams picked, five agents on each side, and below them the coloured tokens that count the abilities of each team"
+          }
+        },
+        {
+          "file": "images/projects/valorant-game-web-helper-advanced.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La vista avanzada en una notebook y en un celular: una fila por tipo de habilidad, con las fichas de cada equipo a los lados",
+            "en": "The advanced view on a laptop and on a phone: one row per kind of ability, with the tokens of each team on either side"
+          }
+        }
+      ]
     },
     "links": [
-      { "kind": "site", "url": "https://anvolkova10.github.io/ValorantApp/" },
-      { "kind": "repository", "url": "https://github.com/AnVolkova10/ValorantApp" }
+      {
+        "kind": "site",
+        "url": "https://anvolkova10.github.io/ValorantApp/"
+      },
+      {
+        "kind": "repository",
+        "url": "https://github.com/AnVolkova10/ValorantApp"
+      }
     ]
   },
   {
