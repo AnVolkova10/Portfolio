@@ -3703,46 +3703,63 @@
     "category": "lab",
     "featured": false,
     "order": 23,
-    "date": "2021-07",
+    "date": "2021-06",
     "aiAssisted": false,
     "title": {
       "es": "La Sexta Pata — Sitio web del podcast",
       "en": "La Sexta Pata — Podcast Website"
     },
     "summary": {
-      "es": "Diseño y desarrollo del sitio de La Sexta Pata, un podcast de true crime, teorías conspirativas y cultura. Incluye presentación del proyecto, navegación por episodios y conductores, galería, enlaces sociales, espacios de comunidad y flujos experimentales de ingreso y validación con PHP.",
-      "en": "Design and development of the website for La Sexta Pata, a podcast about true crime, conspiracy theories, and culture. It includes the project introduction, episode and host navigation, a gallery, social links, community spaces, and experimental login and validation flows built with PHP."
+      "es": "Mi primera página web. Era el trabajo final de un curso, y elegí hacerle el sitio a La Sexta Pata, un podcast de Mar del Plata sobre true crime y teorías conspirativas que yo escuchaba. Tiene un ingreso para «sextapaters», un formulario de registro, los episodios de Spotify separados en lados A, lados B, bonustracks y minisodios, y una galería de Instagram. Fue un ejercicio, no un encargo. Después lo usé para probar mis primeras validaciones con PHP. El gato de seis patas es de @nohagodibujitos.",
+      "en": "My first web page. It was the final project of a course, and I chose to make a site for La Sexta Pata, a podcast from Mar del Plata, Argentina, about true crime and conspiracy theories that I used to listen to. It has a login for its fans, a sign-up form, the Spotify episodes sorted into A sides, B sides, bonus tracks and mini episodes, and an Instagram gallery. It was an exercise, not a commission. Later I used it to try my first validations with PHP. The six-legged cat is by @nohagodibujitos."
     },
     "role": {
       "es": "Diseñadora y desarrolladora web",
       "en": "Web Designer & Developer"
     },
-    "stack": ["HTML", "CSS", "JavaScript", "PHP", "GitHub Pages"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "PHP",
+      "GitHub Pages"
+    ],
     "card": {
       "title": {
         "es": "La Sexta Pata",
         "en": "La Sexta Pata"
       },
       "description": {
-        "es": "Diseño y desarrollo del sitio web",
-        "en": "Website Design & Development"
+        "es": "Mi primera página web",
+        "en": "My first web page"
       },
-      "stack": ["HTML", "CSS", "JavaScript", "PHP"]
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "PHP"
+      ]
     },
     "media": {
       "image": {
-        "file": "images/projects/la-sexta-pata-podcast.jpg",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/la-sexta-pata.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Sitio del podcast La Sexta Pata con identidad visual violeta y fotografías",
-          "en": "La Sexta Pata podcast website with purple visual identity and photographs"
+          "es": "Los episodios de La Sexta Pata en una notebook, sobre un fondo violeta con rayos de tinta; adelante, un celular con el gato negro de seis patas y el ingreso, «Welcome SEXTAPATER»",
+          "en": "The episodes of La Sexta Pata on a laptop, on a purple background with ink rays; in front, a phone with the six-legged black cat and the login, “Welcome SEXTAPATER”"
         }
       }
     },
     "links": [
-      { "kind": "site", "url": "https://anvolkova10.github.io/lasextapata/" },
-      { "kind": "repository", "url": "https://github.com/AnVolkova10/lasextapata" }
+      {
+        "kind": "site",
+        "url": "https://anvolkova10.github.io/lasextapata/"
+      },
+      {
+        "kind": "repository",
+        "url": "https://github.com/AnVolkova10/lasextapata"
+      }
     ]
   },
   {
