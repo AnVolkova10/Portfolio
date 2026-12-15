@@ -3440,8 +3440,8 @@
     ]
   },
   {
-    "id": "simple-store-page",
-    "slug": "simple-store-smartwatch-product-page",
+    "id": "first-react-projects",
+    "slug": "first-react-projects",
     "status": "published",
     "category": "lab",
     "featured": false,
@@ -3449,122 +3449,87 @@
     "date": "2022-01",
     "aiAssisted": false,
     "title": {
-      "es": "Simple Store Page — Experiencia de producto",
-      "en": "Simple Store Page — Product Experience"
+      "es": "Primeros pasos en React — Una tienda y una lista de tareas",
+      "en": "First Steps in React — A Store and a To-Do List"
     },
     "summary": {
-      "es": "Página de producto desarrollada con React para explorar variantes de color de un smartwatch y alternar entre hora, frecuencia cardíaca, cronómetro y clima. Incluye una interfaz dividida en componentes, manejo de estados locales, datos de producto, acciones de compra e interacciones visuales.",
-      "en": "React product page for exploring smartwatch color variants and switching between time, heart rate, stopwatch, and weather features. It includes a component-based interface, local state management, product data, purchase actions, and visual interactions."
+      "es": "Lo primero que hice en React, en los primeros días de enero de 2022. La tienda fue la prueba que me dio mi mentor en Genosha: vende un reloj que cambia de color y muestra la hora, el pulso, un cronómetro o el clima. Si lo comprás, cae papel picado y aparece un botón que dice «me arrepentí :c». La lista de tareas salió de la misma página de desafíos: busca, crea, completa y borra, guarda todo en el navegador y abre el formulario en un modal. La descripción del reloj pide, por favor, que no achiques la ventana.",
+      "en": "The first things I made in React, in the first days of January 2022. The store was the test my mentor at Genosha gave me: it sells a watch that changes colour and shows the time, the heart rate, a stopwatch or the weather. If you buy it, confetti falls and a button appears that says “I regret it :c”, in Spanish. The to-do list came from the same challenge site: it searches, creates, completes and deletes, keeps everything in the browser and opens the form in a modal. The description of the watch begs you not to shrink the window."
     },
     "role": {
       "es": "Desarrolladora Frontend",
       "en": "Frontend Developer"
     },
     "stack": [
-      "Create React App",
       "React 17",
       "JavaScript",
       "CSS",
-      "Semantic UI React",
+      "Context API",
+      "localStorage",
       "Moment.js"
     ],
     "card": {
       "title": {
-        "es": "Simple Store Page",
-        "en": "Simple Store Page"
+        "es": "Primeros pasos en React",
+        "en": "First Steps in React"
       },
       "description": {
-        "es": "Desarrollo frontend e interacción de producto",
-        "en": "Frontend & Product Interaction Development"
+        "es": "Una tienda y una lista de tareas",
+        "en": "A store and a to-do list"
       },
-      "stack": ["React", "JavaScript", "CSS", "Semantic UI React", "Moment.js"]
+      "stack": [
+        "React",
+        "JavaScript",
+        "CSS"
+      ]
     },
     "media": {
       "image": {
-        "file": "images/projects/simple-store-page.png",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/first-react-projects.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Página de producto de un smartwatch con selector de funciones y colores",
-          "en": "Smartwatch product page with feature and color selectors"
+          "es": "La tienda del reloj en una notebook, con el cronómetro andando y papel picado por la compra, sobre un fondo azul noche con átomos de React; adelante, un celular con la lista de tareas",
+          "en": "The watch store on a laptop, with the stopwatch running and confetti for the purchase, on a night-blue background with React atoms; in front, a phone with the to-do list"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/first-react-projects.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La tienda del reloj en una notebook, con el cronómetro andando y papel picado por la compra, sobre un fondo azul noche con átomos de React; adelante, un celular con la lista de tareas",
+            "en": "The watch store on a laptop, with the stopwatch running and confetti for the purchase, on a night-blue background with React atoms; in front, a phone with the to-do list"
+          }
+        },
+        {
+          "file": "images/projects/first-react-projects-todo.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La lista de tareas en una notebook, con tres de cinco completadas y «Genosha» en el buscador; adelante, un celular con el formulario «Dame un nuevo TODO»",
+            "en": "The to-do list on a laptop, with three of five done and “Genosha” in the search box; in front, a phone with the form to add a new task"
+          }
+        }
+      ]
     },
     "links": [
-      { "kind": "repository", "url": "https://github.com/AnVolkova10/ReactStore" }
-    ],
-    "references": [
       {
-        "title": {
-          "es": "Versión anterior del sitio",
-          "en": "Earlier version of the site"
+        "kind": "repository",
+        "label": {
+          "es": "Código de la tienda",
+          "en": "Code of the store"
         },
-        "url": "https://react-store-bay.vercel.app/"
-      }
-    ]
-  },
-  {
-    "id": "todo-page",
-    "slug": "react-todo-page-local-storage",
-    "status": "published",
-    "category": "lab",
-    "featured": false,
-    "order": 21,
-    "date": "2022-01",
-    "aiAssisted": false,
-    "title": {
-      "es": "TO-DO Page — Gestión de tareas",
-      "en": "TO-DO Page — Task Management"
-    },
-    "summary": {
-      "es": "Aplicación de tareas desarrollada con React y Context API. Permite buscar, crear, completar y eliminar tareas, persiste la información mediante un hook de localStorage y utiliza un portal para presentar el formulario dentro de un modal.",
-      "en": "Task application built with React and Context API. It supports searching, creating, completing, and deleting tasks, persists data through a custom localStorage hook, and uses a portal to display the creation form inside a modal."
-    },
-    "role": {
-      "es": "Desarrolladora Frontend",
-      "en": "Frontend Developer"
-    },
-    "stack": [
-      "Create React App",
-      "React 17",
-      "Context API",
-      "JavaScript",
-      "CSS",
-      "localStorage",
-      "React Portals"
-    ],
-    "card": {
-      "title": {
-        "es": "TO-DO Page",
-        "en": "TO-DO Page"
+        "url": "https://github.com/AnVolkova10/ReactStore"
       },
-      "description": {
-        "es": "Desarrollo frontend de aplicación de tareas",
-        "en": "Task Application Frontend Development"
-      },
-      "stack": ["React", "Context API", "JavaScript", "CSS", "localStorage"]
-    },
-    "media": {
-      "image": {
-        "file": "images/projects/todo-page.png",
-        "width": 519,
-        "height": 380,
-        "alt": {
-          "es": "Aplicación TO-DO con contador, buscador, lista de tareas y botón de creación",
-          "en": "TO-DO application with counter, search, task list, and creation button"
-        }
-      }
-    },
-    "links": [
-      { "kind": "repository", "url": "https://github.com/AnVolkova10/todolist" }
-    ],
-    "references": [
       {
-        "title": {
-          "es": "Versión anterior del sitio",
-          "en": "Earlier version of the site"
+        "kind": "repository",
+        "label": {
+          "es": "Código de la lista",
+          "en": "Code of the to-do list"
         },
-        "url": "https://todolist-nu-weld.vercel.app/"
+        "url": "https://github.com/AnVolkova10/todolist"
       }
     ]
   },
