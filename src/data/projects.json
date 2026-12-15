@@ -2529,6 +2529,110 @@
     ]
   },
   {
+    "id": "genosha-retro-board",
+    "slug": "genosha-retro-board",
+    "status": "published",
+    "category": "professional",
+    "featured": false,
+    "order": 10,
+    "date": "2026-11",
+    "client": "Genosha",
+    "company": "Genosha",
+    "aiAssisted": true,
+    "aiUsage": {
+      "agents": [
+        {
+          "tool": "Claude Code",
+          "model": "Opus 5.5 + Fable 5.2"
+        }
+      ],
+      "purpose": {
+        "es": "Desarrollo full stack asistido bajo mi dirección, con las reglas escritas antes del código y pruebas automáticas del servidor y del navegador.",
+        "en": "AI-assisted full-stack development under my direction, with the rules written before the code and automated tests of the server and the browser."
+      }
+    },
+    "title": {
+      "es": "Genosha — Tablero de retrospectivas en tiempo real",
+      "en": "Genosha — Real-Time Retrospective Board"
+    },
+    "summary": {
+      "es": "Una herramienta interna de Genosha para las retrospectivas de cada proyecto: el equipo entra con un link, escribe en cuatro columnas, vota, comenta y sale con acciones, todo en tiempo real. Estoy a cargo del desarrollo completo: las pantallas, en tema claro y oscuro, y el servidor, con Socket.IO y Google Sheets como base de datos. Quien modera puede ocultar las tarjetas, fusionar las repetidas, cerrar la votación y poner un temporizador; lo oculto y lo anónimo se resuelven en el servidor, así que nunca llegan al navegador de los demás. Se exporta a CSV y PDF. Está en desarrollo: la primera versión ya funciona de punta a punta en local.",
+      "en": "An internal Genosha tool for the retrospectives of each project: the team joins with a link, writes in four columns, votes, comments and leaves with actions, all in real time. I am in charge of the whole development: the screens, in light and dark theme, and the server, with Socket.IO and Google Sheets as the database. The moderator can hide the cards, merge the repeated ones, close the voting and set a timer; what is hidden or anonymous is resolved on the server, so it never reaches anyone else’s browser. It exports to CSV and PDF. It is in development: the first version already works end to end locally."
+    },
+    "role": {
+      "es": "Desarrolladora Full Stack",
+      "en": "Full Stack Developer"
+    },
+    "stack": [
+      "React 19",
+      "TypeScript 5.9",
+      "Vite 7",
+      "CSS Modules",
+      "Node.js",
+      "Express 5",
+      "Socket.IO",
+      "Google Sheets",
+      "Node test runner"
+    ],
+    "card": {
+      "title": {
+        "es": "Genosha: Tablero de retro",
+        "en": "Genosha: Retro Board"
+      },
+      "description": {
+        "es": "Retros en vivo, con votos y acciones",
+        "en": "Live team retros, with votes and actions"
+      },
+      "stack": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Socket.IO",
+        "Google Sheets"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/genosha-retro-board.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "Un monitor con una retro en el tablero, en tema oscuro: cuatro columnas, Good, Bad, Start y Stop, con tarjetas de colores, votos y comentarios; adelante, un celular con el mismo tablero en tema claro",
+          "en": "A monitor with a retro on the board, in dark theme: four columns, Good, Bad, Start and Stop, with coloured cards, votes and comments; in front, a phone with the same board in light theme"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/genosha-retro-board.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Un monitor con una retro en el tablero, en tema oscuro: cuatro columnas, Good, Bad, Start y Stop, con tarjetas de colores, votos y comentarios; adelante, un celular con el mismo tablero en tema claro",
+            "en": "A monitor with a retro on the board, in dark theme: four columns, Good, Bad, Start and Stop, with coloured cards, votes and comments; in front, a phone with the same board in light theme"
+          }
+        },
+        {
+          "file": "images/projects/genosha-retro-board-moderation.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El tablero con el panel de moderación y el temporizador en un monitor; adelante, un celular donde las tarjetas de los demás están ocultas y la votación, cerrada",
+            "en": "The board with the moderation panel and the timer on a monitor; in front, a phone where everyone else’s cards are hidden and the voting is closed"
+          }
+        },
+        {
+          "file": "images/projects/genosha-retro-board-actions.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Las acciones que salen de la retro, con responsable, fecha y estado, en un monitor; adelante, un celular con el resumen para imprimir o guardar como PDF",
+            "en": "The actions that come out of the retro, with owner, date and status, on a monitor; in front, a phone with the summary to print or save as PDF"
+          }
+        }
+      ]
+    }
+  },
+  {
     "id": "belo-price-report",
     "slug": "belo-price-report-verano-2027",
     "status": "published",
