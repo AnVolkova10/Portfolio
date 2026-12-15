@@ -3746,12 +3746,232 @@
     ]
   },
   {
+    "id": "volko-learning-lab",
+    "slug": "volko-learning-lab-personal-study-library",
+    "status": "published",
+    "category": "own",
+    "featured": false,
+    "order": 4,
+    "date": "2026-09",
+    "aiAssisted": true,
+    "aiUsage": {
+      "agents": [
+        {
+          "tool": "Codex",
+          "model": "GPT-6 Astra + GPT-6 Sol"
+        }
+      ],
+      "purpose": {
+        "es": "Desarrollo asistido bajo mi dirección: las lecciones, la práctica, la interfaz y las dos versiones de idioma.",
+        "en": "AI-assisted development under my direction: the lessons, the practice, the interface and both language versions."
+      }
+    },
+    "title": {
+      "es": "Volko Learning Lab — Biblioteca personal de estudio",
+      "en": "Volko Learning Lab — Personal Study Library"
+    },
+    "summary": {
+      "es": "Mi biblioteca para estudiar: junto lo que voy aprendiendo en lecciones cortas, con definiciones simples, analogías y código de ejemplo. Por ahora tiene tres temas: los principios SOLID, JavaScript asíncrono y cómo dirigir agentes de IA. Al final de cada uno hay práctica: diez preguntas elegidas al azar entre treinta, con la explicación de cada respuesta, y un ejercicio para escribir. Está completa en español y en inglés, en modo claro y oscuro, y se puede recorrer con el teclado. Hice el diseño y la web, sin librerías de interfaz.",
+      "en": "My own study library: I gather what I am learning in short lessons, with plain definitions, analogies and sample code. So far it has three topics: the SOLID principles, async JavaScript and how to direct AI agents. Each one ends with practice: ten questions picked at random out of thirty, with an explanation for every answer, and a writing exercise. All of it is in Spanish and English, in light and dark mode, and it works with the keyboard. I did the design and the web app, with no interface libraries."
+    },
+    "role": {
+      "es": "Creadora, diseñadora y desarrolladora Frontend",
+      "en": "Creator, Designer & Frontend Developer"
+    },
+    "stack": [
+      "React 19",
+      "TypeScript 7",
+      "Vite 8",
+      "CSS",
+      "Vercel"
+    ],
+    "card": {
+      "title": {
+        "es": "Volko Learning Lab",
+        "en": "Volko Learning Lab"
+      },
+      "description": {
+        "es": "Mi biblioteca para estudiar",
+        "en": "My own study library"
+      },
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/volko-learning-lab.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "Una notebook y un celular sobre un escritorio, con notas pegadas en la pared: la portada de Volko Learning Lab en modo oscuro, «Para una mente que sigue explorando», y la lección de los principios SOLID",
+          "en": "A laptop and a phone on a desk, with notes pinned to the wall: the Volko Learning Lab home page in dark mode, in Spanish, “For a mind that keeps wandering”, and the lesson on the SOLID principles"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/volko-learning-lab.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una notebook y un celular sobre un escritorio, con notas pegadas en la pared: la portada de Volko Learning Lab en modo oscuro, «Para una mente que sigue explorando», y la lección de los principios SOLID",
+            "en": "A laptop and a phone on a desk, with notes pinned to the wall: the Volko Learning Lab home page in dark mode, in Spanish, “For a mind that keeps wandering”, and the lesson on the SOLID principles"
+          }
+        },
+        {
+          "file": "images/projects/volko-learning-lab-lesson.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La lección del principio de responsabilidad única en una notebook, en modo claro, con una definición simple, una analogía y código; adelante, un celular con una de las diez preguntas de práctica",
+            "en": "The lesson on the single responsibility principle on a laptop, in light mode, with a plain definition, an analogy and code; in front, a phone with one of the ten practice questions"
+          }
+        }
+      ]
+    },
+    "links": [
+      {
+        "kind": "site",
+        "url": "https://volko-learning-lab.vercel.app/"
+      },
+      {
+        "kind": "repository",
+        "url": "https://github.com/AnVolkova10/volko-learning-lab"
+      }
+    ]
+  },
+  {
+    "id": "volkos-ludoteca",
+    "slug": "volkos-ludoteca-board-game-collection-app",
+    "status": "published",
+    "category": "own",
+    "featured": false,
+    "order": 5,
+    "date": "2026-12",
+    "aiAssisted": true,
+    "workInProgress": true,
+    "aiUsage": {
+      "agents": [
+        {
+          "tool": "Claude Code",
+          "model": "Fable 5.2"
+        }
+      ],
+      "purpose": {
+        "es": "Desarrollo asistido bajo mi dirección: el importador de la colección, el servidor de prueba y las pruebas de diseño.",
+        "en": "AI-assisted development under my direction: the importer for the collection, the test backend and the design tests."
+      }
+    },
+    "title": {
+      "es": "Volko's Ludoteca — Mi colección de juegos de mesa",
+      "en": "Volko's Ludoteca — My Board Game Collection"
+    },
+    "summary": {
+      "es": "Tengo más de cien juegos de mesa y los llevaba en una base de Notion. Esta app es para tener toda la ludoteca a mano en el celular: cada juego con su caja dibujada, cuántas personas juegan, cuánto dura y quién lo tiene ahora. También va a ayudar a responder la pregunta de siempre: ¿qué jugamos? Recién empieza: la colección ya está importada y hay dos pruebas de diseño andando en mi computadora. Falta elegir una y publicarla.",
+      "en": "I have more than a hundred board games and I kept them in a Notion database. This app is for having the whole collection at hand on the phone: each game with a drawing of its box, how many people play, how long it takes and who has it now. It will also help answer the eternal question: what shall we play? It is just starting: the collection is already imported and two design tests are running on my computer. Next comes choosing one and publishing it."
+    },
+    "role": {
+      "es": "Creadora, diseñadora y desarrolladora Frontend",
+      "en": "Creator, Designer & Frontend Developer"
+    },
+    "stack": [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Zustand",
+      "CSS Modules"
+    ],
+    "card": {
+      "title": {
+        "es": "Volko's Ludoteca",
+        "en": "Volko's Ludoteca"
+      },
+      "description": {
+        "es": "Mis juegos de mesa, en el celular",
+        "en": "My board games, on the phone"
+      },
+      "stack": [
+        "React",
+        "TypeScript",
+        "Zustand"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/volkos-ludoteca.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "Ilustración de un estante con cajas de juegos de mesa de colores, dados y muñequitos de madera",
+          "en": "Illustration of a shelf with colourful board game boxes, dice and wooden meeples"
+        }
+      }
+    }
+  },
+  {
+    "id": "veleta",
+    "slug": "veleta-weather-forecast-consensus",
+    "status": "published",
+    "category": "own",
+    "featured": false,
+    "order": 6,
+    "date": "2026-12",
+    "aiAssisted": false,
+    "workInProgress": true,
+    "title": {
+      "es": "Veleta — El clima según ocho pronósticos",
+      "en": "Veleta — The Weather According to Eight Forecasts"
+    },
+    "summary": {
+      "es": "Cada servicio del clima dice algo distinto: uno anuncia lluvia a las cinco, otro a las seis y otro a las siete. Veleta va a juntar ocho pronósticos, mostrar en qué coinciden y en qué no, y armar un consenso. Con el tiempo los va a comparar con lo que pasó de verdad, para saber cuál acierta más en mi ciudad. Está en los primeros pasos: ya sé qué quiero que haga y ahora toca construirla.",
+      "en": "Every weather service says something different: one announces rain at five, another at six and another at seven. Veleta will bring eight forecasts together, show where they agree and where they don’t, and work out a consensus. Over time it will compare them with what really happened, to find out which one gets it right most often in my city. It is taking its first steps: I know what I want it to do, and now it is time to build it."
+    },
+    "role": {
+      "es": "Creadora, diseñadora y desarrolladora Full Stack",
+      "en": "Creator, Designer & Full Stack Developer"
+    },
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js"
+    ],
+    "card": {
+      "title": {
+        "es": "Veleta",
+        "en": "Veleta"
+      },
+      "description": {
+        "es": "Ocho pronósticos del clima, uno solo",
+        "en": "Eight weather forecasts, made one"
+      },
+      "stack": [
+        "React",
+        "TypeScript",
+        "Node.js"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/veleta.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "Ilustración de una veleta con un gallo sobre un techo: de un lado del cielo hay sol y del otro llueve",
+          "en": "Illustration of a weather vane with a rooster on a roof: on one side of the sky the sun is out and on the other it is raining"
+        }
+      }
+    }
+  },
+  {
     "id": "valorant-game-web-helper",
     "slug": "valorant-team-strategy-web-helper",
     "status": "published",
     "category": "own",
     "featured": false,
-    "order": 4,
+    "order": 7,
     "date": "2021-10",
     "aiAssisted": false,
     "title": {
@@ -3796,27 +4016,7 @@
           "es": "Una notebook y un celular con los dos equipos de VALORANT elegidos, cinco agentes de cada lado, y debajo las fichas de color que cuentan las habilidades de cada equipo",
           "en": "A laptop and a phone with the two VALORANT teams picked, five agents on each side, and below them the coloured tokens that count the abilities of each team"
         }
-      },
-      "gallery": [
-        {
-          "file": "images/projects/valorant-game-web-helper.jpg",
-          "width": 1557,
-          "height": 1140,
-          "alt": {
-            "es": "Una notebook y un celular con los dos equipos de VALORANT elegidos, cinco agentes de cada lado, y debajo las fichas de color que cuentan las habilidades de cada equipo",
-            "en": "A laptop and a phone with the two VALORANT teams picked, five agents on each side, and below them the coloured tokens that count the abilities of each team"
-          }
-        },
-        {
-          "file": "images/projects/valorant-game-web-helper-advanced.jpg",
-          "width": 1557,
-          "height": 1140,
-          "alt": {
-            "es": "La vista avanzada en una notebook y en un celular: una fila por tipo de habilidad, con las fichas de cada equipo a los lados",
-            "en": "The advanced view on a laptop and on a phone: one row per kind of ability, with the tokens of each team on either side"
-          }
-        }
-      ]
+      }
     },
     "links": [
       {
