@@ -3251,6 +3251,7 @@
     "order": 1,
     "date": "2026-02",
     "aiAssisted": true,
+    "workInProgress": true,
     "aiUsage": {
       "agents": [
         {
@@ -3272,8 +3273,8 @@
       "en": "Armaduki — Intelligent 5v5 Team Generator"
     },
     "summary": {
-      "es": "La hice para resolver un problema real: armar equipos parejos para los partidos de fútbol 5 de mi grupo. Se eligen diez personas y un algoritmo propio arma los dos equipos según puesto, nivel, atributos, quién quiere jugar con quién y quién se anima a atajar; si no hay forma de cumplir todas las reglas, explica cuál cedió. También guarda los partidos, saca estadísticas y revisa si acertó. Para entrar hay que meter un penal: la clave es la patada. Hice todo: el producto, el diseño, la web y el servidor, en Google Apps Script con Google Sheets como base de datos. Se usa todas las semanas.",
-      "en": "I made it to solve a real problem: putting together even teams for my group’s five-a-side matches. You pick ten people and an algorithm of my own makes the two teams from position, level, attributes, who wants to play with whom and who is willing to go in goal; when there is no way to meet every rule, it explains which one gave way. It also keeps the matches, works out stats and checks whether it was right. To get in you have to score a penalty: the password is the kick. I did all of it: the product, the design, the web app and the backend, in Google Apps Script with Google Sheets as the database. It is in use every week."
+      "es": "La hice para resolver un problema real: armar equipos parejos para los partidos de fútbol 5 de mi grupo. Se eligen diez personas y un algoritmo propio arma los dos equipos según puesto, nivel, atributos, quién quiere jugar con quién y quién se anima a atajar; si no hay forma de cumplir todas las reglas, explica cuál cedió. También guarda los partidos, saca estadísticas y revisa si acertó. Para entrar hay que meter un penal: la clave es la patada. Hice todo: el producto, el diseño, la web y el servidor, en Google Apps Script con Google Sheets como base de datos. Se usa todas las semanas y sigue en desarrollo: va a sumar la creación de torneos y el fútbol 7.",
+      "en": "I made it to solve a real problem: putting together even teams for my group’s five-a-side matches. You pick ten people and an algorithm of my own makes the two teams from position, level, attributes, who wants to play with whom and who is willing to go in goal; when there is no way to meet every rule, it explains which one gave way. It also keeps the matches, works out stats and checks whether it was right. To get in you have to score a penalty: the password is the kick. I did all of it: the product, the design, the web app and the backend, in Google Apps Script with Google Sheets as the database. It is in use every week and still in the works: creating tournaments and seven-a-side are on the way."
     },
     "role": {
       "es": "Creadora, Product Designer y Full Stack Developer",
@@ -3306,8 +3307,8 @@
         "width": 1557,
         "height": 1140,
         "alt": {
-          "es": "Una notebook sobre una cancha de noche con los equipos Rojo y Negro armados por Armaduki, parejos y con todas las reglas cumplidas; adelante, un celular con las diez personas elegidas",
-          "en": "A laptop on a pitch at night with the Red and Black teams made by Armaduki, even and with every rule met; in front, a phone with the ten people picked"
+          "es": "Una notebook y un celular sobre una cancha de noche con la misma pantalla de Armaduki: las diez personas del equipo Cocucha elegidas, con su foto y su puesto, y el botón «Armar equipos»",
+          "en": "A laptop and a phone on a pitch at night with the same Armaduki screen: the ten players of Cocucha picked, with their photo and position, and the “Generate teams” button"
         }
       },
       "gallery": [
@@ -3316,8 +3317,8 @@
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "Una notebook sobre una cancha de noche con los equipos Rojo y Negro armados por Armaduki, parejos y con todas las reglas cumplidas; adelante, un celular con las diez personas elegidas",
-            "en": "A laptop on a pitch at night with the Red and Black teams made by Armaduki, even and with every rule met; in front, a phone with the ten people picked"
+            "es": "Una notebook y un celular sobre una cancha de noche con la misma pantalla de Armaduki: las diez personas del equipo Cocucha elegidas, con su foto y su puesto, y el botón «Armar equipos»",
+            "en": "A laptop and a phone on a pitch at night with the same Armaduki screen: the ten players of Cocucha picked, with their photo and position, and the “Generate teams” button"
           }
         },
         {
@@ -3330,12 +3331,12 @@
           }
         },
         {
-          "file": "images/projects/armaduki-team-generator-stats.jpg",
+          "file": "images/projects/armaduki-team-generator-teams.jpg",
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "Las estadísticas en una notebook: quién ganó más, quién hizo más goles y la lista de partidos ganados; adelante, un celular con los equipos armados",
-            "en": "The stats on a laptop: who won the most, who scored the most and the list of matches won; in front, a phone with the teams"
+            "es": "Los equipos Rojo y Negro armados en una notebook, muy parejos y con todas las reglas cumplidas; adelante, un celular con las estadísticas: quién ganó más y quién hizo más goles",
+            "en": "The Red and Black teams made on a laptop, very even and with every rule met; in front, a phone with the stats: who won the most and who scored the most"
           }
         }
       ]
