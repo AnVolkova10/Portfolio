@@ -2597,8 +2597,8 @@
         "width": 1557,
         "height": 1140,
         "alt": {
-          "es": "Un monitor con una retro en el tablero, en tema oscuro: cuatro columnas, Good, Bad, Start y Stop, con tarjetas de colores, votos y comentarios; adelante, un celular con el mismo tablero en tema claro",
-          "en": "A monitor with a retro on the board, in dark theme: four columns, Good, Bad, Start and Stop, with coloured cards, votes and comments; in front, a phone with the same board in light theme"
+          "es": "Una retro en el tablero, en tema oscuro, en un monitor y en un celular: cuatro columnas, Good, Bad, Start y Stop, con tarjetas de colores, votos y comentarios",
+          "en": "A retro on the board, in dark theme, on a monitor and on a phone: four columns, Good, Bad, Start and Stop, with coloured cards, votes and comments"
         }
       },
       "gallery": [
@@ -2607,26 +2607,26 @@
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "Un monitor con una retro en el tablero, en tema oscuro: cuatro columnas, Good, Bad, Start y Stop, con tarjetas de colores, votos y comentarios; adelante, un celular con el mismo tablero en tema claro",
-            "en": "A monitor with a retro on the board, in dark theme: four columns, Good, Bad, Start and Stop, with coloured cards, votes and comments; in front, a phone with the same board in light theme"
+            "es": "Una retro en el tablero, en tema oscuro, en un monitor y en un celular: cuatro columnas, Good, Bad, Start y Stop, con tarjetas de colores, votos y comentarios",
+            "en": "A retro on the board, in dark theme, on a monitor and on a phone: four columns, Good, Bad, Start and Stop, with coloured cards, votes and comments"
           }
         },
         {
-          "file": "images/projects/genosha-retro-board-moderation.jpg",
+          "file": "images/projects/genosha-retro-board-home.jpg",
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "El tablero con el panel de moderación y el temporizador en un monitor; adelante, un celular donde las tarjetas de los demás están ocultas y la votación, cerrada",
-            "en": "The board with the moderation panel and the timer on a monitor; in front, a phone where everyone else’s cards are hidden and the voting is closed"
+            "es": "El inicio en tema oscuro, en un monitor y en un celular: los tableros agrupados por proyecto, el buscador y el botón para crear uno",
+            "en": "The home screen in dark theme, on a monitor and on a phone: the boards grouped by project, the search box and the button to create one"
           }
         },
         {
-          "file": "images/projects/genosha-retro-board-actions.jpg",
+          "file": "images/projects/genosha-retro-board-light.jpg",
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "Las acciones que salen de la retro, con responsable, fecha y estado, en un monitor; adelante, un celular con el resumen para imprimir o guardar como PDF",
-            "en": "The actions that come out of the retro, with owner, date and status, on a monitor; in front, a phone with the summary to print or save as PDF"
+            "es": "El tablero en tema claro en un monitor, con el panel de moderación y el temporizador; adelante, un celular con las acciones, cada una con responsable, fecha y estado",
+            "en": "The board in light theme on a monitor, with the moderation panel and the timer; in front, a phone with the actions, each with owner, date and status"
           }
         }
       ]
