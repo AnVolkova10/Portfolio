@@ -1492,17 +1492,17 @@
     "category": "professional",
     "featured": false,
     "order": 5,
-    "date": "2023-03",
+    "date": "2023-04",
     "client": "Télam",
     "company": "Genosha",
     "aiAssisted": false,
     "title": {
-      "es": "Viajes del Papa — Experiencia interactiva 3D",
-      "en": "Pope’s Travels — Interactive 3D Experience"
+      "es": "La centralidad de las periferias — Los viajes del papa Francisco",
+      "en": "The Centrality of the Peripheries — Pope Francis’ Travels"
     },
     "summary": {
-      "es": "Desarrollo frontend de una experiencia interactiva bilingüe sobre los viajes del papa Francisco. Trabajo en tarjetas, grilla, filtros, navegación, selector de idioma, integración de contenidos desde CSV, adaptación responsive y correcciones del globo 3D desarrollado con Three.js y WebGL.",
-      "en": "Frontend development for a bilingual interactive experience about Pope Francis’ travels. Work included cards, grid views, filters, navigation, language selection, CSV content integration, responsive adaptations, and fixes to the 3D globe built with Three.js and WebGL."
+      "es": "«La centralidad de las periferias» es un especial de Télam por los diez años de pontificado de Francisco: un globo 3D con cada destino de sus viajes, en español e inglés. Hice buena parte de la interfaz que rodea al globo: la tarjeta de cada destino con su video, la grilla con filtros por continente, temática y año, el menú, el cambio de idioma y la versión para celular, con los contenidos cargados desde CSV. En el globo corregí la interacción con los marcadores y las capas.",
+      "en": "“The centrality of the peripheries” is a special by the news agency Télam marking Pope Francis’ ten years as pontiff: a 3D globe with every destination of his travels, in Spanish and English. I built much of the interface around the globe: the card of each destination with its video, the grid with filters by continent, topic and year, the menu, the language switch and the mobile version, with the contents loaded from CSV. On the globe itself I fixed the interaction with the markers and the overlays."
     },
     "role": {
       "es": "Desarrolladora Frontend y corrección de errores WebGL",
@@ -1520,43 +1520,67 @@
     ],
     "card": {
       "title": {
-        "es": "Viajes del Papa — Télam",
-        "en": "Télam: Pope Francis’ Travels"
+        "es": "La centralidad de las periferias",
+        "en": "Centrality of the Peripheries"
       },
       "description": {
-        "es": "Desarrollo frontend y corrección de errores WebGL",
-        "en": "Frontend Development & WebGL Bug Fixing"
+        "es": "Los viajes del Papa en un globo 3D",
+        "en": "Pope Francis’ travels on a 3D globe"
       },
       "stack": ["React", "Three.js", "Styled Components"]
     },
     "media": {
       "image": {
-        "file": "images/projects/viajes-del-papa.png",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/viajes-del-papa.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Portada de la experiencia Viajes del Papa de Télam",
-          "en": "Cover of Télam’s Pope’s Travels experience"
+          "es": "Un monitor con el globo terráqueo en 3D y un marcador rojo en cada destino del papa Francisco; adelante, un celular con la presentación de «La centralidad de las periferias»",
+          "en": "A monitor with the 3D globe and a red marker on each of Pope Francis’ destinations; in front, a phone with the introduction to “La centralidad de las periferias”"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/viajes-del-papa.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Un monitor con el globo terráqueo en 3D y un marcador rojo en cada destino del papa Francisco; adelante, un celular con la presentación de «La centralidad de las periferias»",
+            "en": "A monitor with the 3D globe and a red marker on each of Pope Francis’ destinations; in front, a phone with the introduction to “La centralidad de las periferias”"
+          }
+        },
+        {
+          "file": "images/projects/viajes-del-papa-destino.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La tarjeta de Río de Janeiro abierta sobre el mapa: el video del viaje del Papa, la fecha, los kilómetros recorridos y las temáticas",
+            "en": "The Rio de Janeiro card open over the map: the video of the Pope’s trip, the date, the kilometres travelled and the topics"
+          }
+        },
+        {
+          "file": "images/projects/viajes-del-papa-grilla.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La grilla de viajes en un monitor, con filtros por continente, temática y año y una tarjeta abierta; adelante, un celular con el menú en inglés",
+            "en": "The grid of trips on a monitor, with filters by continent, topic and year and one card open; in front, a phone with the menu in English"
+          }
+        }
+      ]
     },
     "links": [
-      { "kind": "demo", "url": "https://drive.google.com/file/d/1kB00HDEEV397tfAfwBcBlBh-_bcTq2vH/view?usp=sharing" }
-    ],
-    "references": [
       {
-        "title": {
-          "es": "Télam inaugura una muestra inmersiva sobre los viajes del Papa",
-          "en": "Télam opens an immersive exhibition about the Pope’s travels"
-        },
-        "url": "https://www.argentina.gob.ar/noticias/telam-inaugura-en-tecnopolis-la-primera-muestra-inmersiva-en-la-argentina-sobre-los-viajes"
+        "kind": "demo",
+        "url": "https://drive.google.com/file/d/1kB00HDEEV397tfAfwBcBlBh-_bcTq2vH/view?usp=sharing"
       },
       {
-        "title": {
-          "es": "Versión anterior del sitio",
-          "en": "Earlier version of the site"
-        },
-        "url": "https://www.telam.com.ar/pope/"
+        "kind": "press",
+        "url": "https://www.argentina.gob.ar/noticias/telam-inaugura-en-tecnopolis-la-primera-muestra-inmersiva-en-la-argentina-sobre-los-viajes",
+        "label": {
+          "es": "Nota sobre la muestra",
+          "en": "Article on the exhibition"
+        }
       }
     ]
   },
