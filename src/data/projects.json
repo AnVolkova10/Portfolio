@@ -5,7 +5,7 @@
     "status": "published",
     "category": "professional",
     "featured": true,
-    "order": 3,
+    "order": 4,
     "date": "2024-03",
     "client": "CONMEBOL",
     "productionCompany": "MUDE Museos Deportivos",
@@ -548,7 +548,7 @@
     "status": "published",
     "category": "professional",
     "featured": true,
-    "order": 6,
+    "order": 7,
     "date": "2022-11",
     "client": "Genosha",
     "company": "Genosha",
@@ -2390,7 +2390,7 @@
     "status": "published",
     "category": "professional",
     "featured": true,
-    "order": 4,
+    "order": 5,
     "date": "2026-05",
     "client": "YPF",
     "company": "Genosha",
@@ -2529,12 +2529,136 @@
     ]
   },
   {
+    "id": "belo-price-report",
+    "slug": "belo-price-report-verano-2027",
+    "status": "published",
+    "category": "professional",
+    "featured": true,
+    "order": 1,
+    "date": "2026-12",
+    "client": "belo",
+    "company": "Genosha",
+    "aiAssisted": true,
+    "aiUsage": {
+      "agents": [
+        {
+          "tool": "Claude Code",
+          "model": "Fable 5.2"
+        }
+      ],
+      "purpose": {
+        "es": "Desarrollo frontend asistido bajo mi dirección, con pruebas automáticas y cada pantalla comparada por capturas contra el diseño.",
+        "en": "AI-assisted frontend development under my direction, with automated tests and every screen compared against the design through captures."
+      }
+    },
+    "title": {
+      "es": "belo Price Report — Mapa de precios de Brasil",
+      "en": "belo Price Report — A Price Map of Brazil"
+    },
+    "summary": {
+      "es": "belo Price Report es el mapa de precios de la campaña de verano de belo para argentinos que viajan a Brasil. Hice el frontend a partir del diseño: la landing de la campaña, con un índice de precios y un juego; el mapa público, para celular y escritorio; y la versión para usuarios de belo, con filtros por destino y categoría, un chat que responde con tarjetas de precios y acepta audios, «Pasá el dato» para sumar un precio y belo Check, que dice si lo que te quieren cobrar cierra. El mapa es un SVG con zoom y arrastre propios, sin librerías.",
+      "en": "belo Price Report is the price map of belo’s summer campaign for Argentines travelling to Brazil. I built the frontend from the design: the campaign landing page, with a price index and a game; the public map, for phones and desktop; and the version for belo users, with filters by destination and category, a chat that answers with price cards and takes voice messages, a flow to report a price, and belo Check, which tells whether what you are being charged adds up. The map is an SVG with its own zoom and drag, with no libraries."
+    },
+    "role": {
+      "es": "Desarrolladora Frontend",
+      "en": "Frontend Developer"
+    },
+    "stack": [
+      "React 19",
+      "TypeScript 7",
+      "Vite 8",
+      "CSS Modules",
+      "SVG",
+      "Node test runner"
+    ],
+    "card": {
+      "title": {
+        "es": "belo: Price Report",
+        "en": "belo: Price Report"
+      },
+      "description": {
+        "es": "El mapa de precios del verano en Brasil",
+        "en": "A map of summer prices in Brazil"
+      },
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "CSS Modules",
+        "SVG"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/belo-price-report.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "Una notebook sobre la arena con la bienvenida de belo Price Report, «En Argentina tenés calle. En Brasil tenés belo.»; adelante, un celular con el mapa de Brasil y la cantidad de precios de cada destino",
+          "en": "A laptop on the sand with the belo Price Report welcome screen; in front, a phone with the map of Brazil and the number of prices of each destination"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/belo-price-report.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una notebook sobre la arena con la bienvenida de belo Price Report, «En Argentina tenés calle. En Brasil tenés belo.»; adelante, un celular con el mapa de Brasil y la cantidad de precios de cada destino",
+            "en": "A laptop on the sand with the belo Price Report welcome screen; in front, a phone with the map of Brazil and the number of prices of each destination"
+          }
+        },
+        {
+          "file": "images/projects/belo-price-report-map.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El mapa público en una notebook y en un celular: a la pregunta «¿Cuánto sale una caipi en Río?», el rango de precios marcado en el mapa y en una tarjeta",
+            "en": "The public map on a laptop and on a phone: to the question “How much is a caipirinha in Rio?”, the price range marked on the map and on a card"
+          }
+        },
+        {
+          "file": "images/projects/belo-price-report-users.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Tres celulares con la versión para usuarios: los precios de Florianópolis, el chat que compara dos destinos y belo Check con el resultado «Cierra a medias»",
+            "en": "Three phones with the version for users: the prices of Florianópolis, the chat comparing two destinations and belo Check with its verdict on a price"
+          }
+        },
+        {
+          "file": "images/projects/belo-price-report-teaser.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La landing de la campaña: en una notebook, el juego para adivinar si un precio cierra; en un celular, el Índice Brasil con precios por destino",
+            "en": "The campaign landing page: on a laptop, the game to guess whether a price is fair; on a phone, the Brazil index with prices by destination"
+          }
+        }
+      ]
+    },
+    "links": [
+      {
+        "kind": "site",
+        "url": "https://beloparacreer.com/"
+      },
+      {
+        "kind": "site",
+        "url": "https://www.belo.app/verano",
+        "label": {
+          "es": "Página de la campaña",
+          "en": "Campaign page"
+        }
+      }
+    ]
+  },
+  {
     "id": "plim-plim-especial-navidad",
     "slug": "plim-plim-especial-navidad-live-experience",
     "status": "published",
     "category": "professional",
     "featured": true,
-    "order": 1,
+    "order": 2,
     "date": "2026-12",
     "client": "Plim Plim / Spiritum",
     "company": "Genosha",
@@ -2631,7 +2755,7 @@
     "status": "published",
     "category": "professional",
     "featured": true,
-    "order": 2,
+    "order": 3,
     "date": "2026-10",
     "client": "belo / Mastercard",
     "company": "Genosha",
@@ -2830,7 +2954,7 @@
     "status": "published",
     "category": "professional",
     "featured": true,
-    "order": 5,
+    "order": 6,
     "date": "2026-06",
     "client": "Mastercard / Banco Ciudad / Buepp",
     "company": "Genosha",
