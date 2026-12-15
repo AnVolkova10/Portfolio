@@ -3754,6 +3754,7 @@
     "order": 4,
     "date": "2026-09",
     "aiAssisted": true,
+    "workInProgress": true,
     "aiUsage": {
       "agents": [
         {
@@ -3767,8 +3768,8 @@
       }
     },
     "title": {
-      "es": "Volko Learning Lab — Biblioteca personal de estudio",
-      "en": "Volko Learning Lab — Personal Study Library"
+      "es": "Volko's Learning Lab — Biblioteca personal de estudio",
+      "en": "Volko's Learning Lab — Personal Study Library"
     },
     "summary": {
       "es": "Mi biblioteca para estudiar: junto lo que voy aprendiendo en lecciones cortas, con definiciones simples, analogías y código de ejemplo. Por ahora tiene tres temas: los principios SOLID, JavaScript asíncrono y cómo dirigir agentes de IA. Al final de cada uno hay práctica: diez preguntas elegidas al azar entre treinta, con la explicación de cada respuesta, y un ejercicio para escribir. Está completa en español y en inglés, en modo claro y oscuro, y se puede recorrer con el teclado. Hice el diseño y la web, sin librerías de interfaz.",
@@ -3787,8 +3788,8 @@
     ],
     "card": {
       "title": {
-        "es": "Volko Learning Lab",
-        "en": "Volko Learning Lab"
+        "es": "Volko's Learning Lab",
+        "en": "Volko's Learning Lab"
       },
       "description": {
         "es": "Mi biblioteca para estudiar",
@@ -3806,8 +3807,8 @@
         "width": 1557,
         "height": 1140,
         "alt": {
-          "es": "Una notebook y un celular sobre un escritorio, con notas pegadas en la pared: la portada de Volko Learning Lab en modo oscuro, «Para una mente que sigue explorando», y la lección de los principios SOLID",
-          "en": "A laptop and a phone on a desk, with notes pinned to the wall: the Volko Learning Lab home page in dark mode, in Spanish, “For a mind that keeps wandering”, and the lesson on the SOLID principles"
+          "es": "Una notebook y un celular sobre un escritorio, con notas pegadas en la pared: la portada de Volko's Learning Lab en modo oscuro, «Para una mente que sigue explorando», y la lección de los principios SOLID",
+          "en": "A laptop and a phone on a desk, with notes pinned to the wall: the Volko's Learning Lab home page in dark mode, in Spanish, “For a mind that keeps wandering”, and the lesson on the SOLID principles"
         }
       },
       "gallery": [
@@ -3816,8 +3817,8 @@
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "Una notebook y un celular sobre un escritorio, con notas pegadas en la pared: la portada de Volko Learning Lab en modo oscuro, «Para una mente que sigue explorando», y la lección de los principios SOLID",
-            "en": "A laptop and a phone on a desk, with notes pinned to the wall: the Volko Learning Lab home page in dark mode, in Spanish, “For a mind that keeps wandering”, and the lesson on the SOLID principles"
+            "es": "Una notebook y un celular sobre un escritorio, con notas pegadas en la pared: la portada de Volko's Learning Lab en modo oscuro, «Para una mente que sigue explorando», y la lección de los principios SOLID",
+            "en": "A laptop and a phone on a desk, with notes pinned to the wall: the Volko's Learning Lab home page in dark mode, in Spanish, “For a mind that keeps wandering”, and the lesson on the SOLID principles"
           }
         },
         {
@@ -3904,8 +3905,8 @@
         "width": 1557,
         "height": 1140,
         "alt": {
-          "es": "Ilustración de un estante con cajas de juegos de mesa de colores, dados y muñequitos de madera",
-          "en": "Illustration of a shelf with colourful board game boxes, dice and wooden meeples"
+          "es": "Dibujo de un plano con el rótulo «WIP», porque la app está en desarrollo: un estante con cajas de juegos de mesa, dados y muñequitos",
+          "en": "Drawing of a blueprint labelled “WIP”, as the app is in progress: a shelf with board game boxes, dice and meeples"
         }
       }
     }
@@ -3959,8 +3960,8 @@
         "width": 1557,
         "height": 1140,
         "alt": {
-          "es": "Ilustración de una veleta con un gallo sobre un techo: de un lado del cielo hay sol y del otro llueve",
-          "en": "Illustration of a weather vane with a rooster on a roof: on one side of the sky the sun is out and on the other it is raining"
+          "es": "Dibujo de un plano con el rótulo «WIP», porque la app está en desarrollo: una veleta con un gallo sobre un techo, con sol de un lado y lluvia del otro",
+          "en": "Drawing of a blueprint labelled “WIP”, as the app is in progress: a weather vane with a rooster on a roof, with sun on one side and rain on the other"
         }
       }
     }
