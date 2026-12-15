@@ -3579,19 +3579,28 @@
     "aiAssisted": true,
     "workInProgress": true,
     "aiUsage": {
-      "agents": [{ "tool": "Google Antigravity", "model": "Gemini 3.7 Flash" }],
+      "agents": [
+        {
+          "tool": "Google Antigravity",
+          "model": "Gemini 3.7 Flash"
+        },
+        {
+          "tool": "Claude Code",
+          "model": "Opus 5.5"
+        }
+      ],
       "purpose": {
         "es": "Rediseño y reconstrucción asistidos bajo mi dirección, incluyendo arquitectura, migración y modelado de datos, interfaz, navegación, filtros, búsqueda, estado persistente y despliegue.",
         "en": "AI-assisted redesign and rebuild under my direction, including architecture, data migration and modeling, interface, navigation, filters, search, persistent state, and deployment."
       }
     },
     "title": {
-      "es": "MCU Timeline Archive — Cronología interactiva",
-      "en": "MCU Timeline Archive — Interactive Chronology"
+      "es": "MCU Archive — Cronología del multiverso Marvel",
+      "en": "MCU Archive — A Chronology of the Marvel Multiverse"
     },
     "summary": {
-      "es": "Rediseño y reconstrucción completa de una cronología personal del Universo Cinematográfico de Marvel, evolucionada desde el sitio HTML y CSS que inicié en 2021 hasta una aplicación interactiva con React y TypeScript. Organiza 103 eventos en 43 épocas históricas y permite explorar la cronología, producciones, personajes y Gemas del Infinito; buscar y combinar filtros; abrir fichas relacionadas; guardar eventos; marcar lecturas y consultar estadísticas. Incluye estado persistente en el navegador, una identidad visual inspirada en el MCU y despliegue automatizado en GitHub Pages.",
-      "en": "Complete redesign and rebuild of a personal Marvel Cinematic Universe chronology, evolved from the HTML and CSS site I started in 2021 into an interactive React and TypeScript application. It organizes 103 events across 43 historical eras and lets users explore the timeline, productions, characters, and Infinity Stones; search and combine filters; open related detail views; bookmark events; track reading progress; and review statistics. It includes persistent browser state, an MCU-inspired visual identity, and automated deployment to GitHub Pages."
+      "es": "Una cronología del multiverso Marvel que empecé en 2021, en HTML, y rehíce desde cero: cada evento va en el año en que pasa dentro de la historia, no en el del estreno. Son más de 380 eventos de más de 100 películas y series, en 11 universos. Parto de la lista de Aaron Perris y voy revisando producción por producción. Se lee como una línea de tiempo, con buscador y filtros, o se recorre en un mapa con tres vistas: el globo, un cosmos en 3D con shaders propios y las ramas del multiverso. Hice el diseño, la web y la carga de los datos. Sigue en desarrollo: me falta sumar de Endgame en adelante. Es un proyecto de fan, sin relación con Marvel ni Disney.",
+      "en": "A chronology of the Marvel multiverse that I started in 2021, in HTML, and rebuilt from scratch: each event goes in the year it happens inside the story, not the year it was released. It has more than 380 events from over 100 movies and series, across 11 universes. I start from Aaron Perris’s list and go over it one production at a time. You can read it as a timeline, with search and filters, or explore it on a map with three views: the globe, a 3D cosmos with its own shaders, and the branches of the multiverse. I did the design, the web app and the data. It is still in the works: everything from Endgame on is yet to come. It is a fan project, not affiliated with Marvel or Disney."
     },
     "role": {
       "es": "Creadora, diseñadora y desarrolladora Frontend",
@@ -3601,37 +3610,90 @@
       "Vite 8",
       "React 19",
       "TypeScript 5.9",
+      "Three.js",
+      "React Three Fiber",
+      "GLSL",
+      "MapLibre GL",
       "Tailwind CSS 4",
       "Zustand 5",
-      "localStorage",
       "GitHub Actions",
       "GitHub Pages"
     ],
     "card": {
       "title": {
-        "es": "MCU Timeline Archive",
-        "en": "MCU Timeline Archive"
+        "es": "MCU Archive",
+        "en": "MCU Archive"
       },
       "description": {
-        "es": "Creadora, diseño y desarrollo frontend interactivo",
-        "en": "Creator, Interactive Design & Frontend Development"
+        "es": "Marvel en el orden de la historia",
+        "en": "Marvel in the order of the story"
       },
-      "stack": ["React", "TypeScript", "Zustand", "Tailwind CSS", "Vite"]
+      "stack": [
+        "React",
+        "TypeScript",
+        "Three.js",
+        "React Three Fiber",
+        "MapLibre GL"
+      ]
     },
     "media": {
       "image": {
-        "file": "images/projects/mcu-timeline-archive.png",
-        "width": 519,
-        "height": 380,
+        "file": "images/projects/mcu-archive.jpg",
+        "width": 1557,
+        "height": 1140,
         "alt": {
-          "es": "Pantalla de MCU Timeline Archive con navegación, búsqueda y filtros sobre la cronología del Universo Cinematográfico de Marvel",
-          "en": "MCU Timeline Archive screen with navigation, search, and filters for the Marvel Cinematic Universe chronology"
+          "es": "La portada de MCU Archive en una notebook, sobre un fondo rojo de historieta: «The Chronology», la cantidad de eventos y los once universos; adelante, un celular con las Gemas del Infinito, una de las tres divisiones de los objetos",
+          "en": "The MCU Archive home page on a laptop, on a red comic-book background: “The Chronology”, the number of events and the eleven universes; in front, a phone with the Infinity Stones, one of the three kinds of objects"
         }
-      }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/mcu-archive.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La portada de MCU Archive en una notebook, sobre un fondo rojo de historieta: «The Chronology», la cantidad de eventos y los once universos; adelante, un celular con las Gemas del Infinito, una de las tres divisiones de los objetos",
+            "en": "The MCU Archive home page on a laptop, on a red comic-book background: “The Chronology”, the number of events and the eleven universes; in front, a phone with the Infinity Stones, one of the three kinds of objects"
+          }
+        },
+        {
+          "file": "images/projects/mcu-archive-multiverse.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Las líneas del tiempo en una notebook: una de color por universo, con sus eventos y las ramas que se abren; adelante, un celular con un evento de The Avengers, con los personajes en color",
+            "en": "The timelines on a laptop: one coloured line per universe, with its events and the branches that split off; in front, a phone with an event from The Avengers, with the characters in colour"
+          }
+        },
+        {
+          "file": "images/projects/mcu-archive-cosmos.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El cosmos en 3D en una notebook: una galaxia en espiral con planetas, reinos y dimensiones; adelante, un celular con Asgard de cerca, dorada, y lo que pasó ahí",
+            "en": "The 3D cosmos on a laptop: a spiral galaxy with planets, realms and dimensions; in front, a phone with a close view of golden Asgard and what happened there"
+          }
+        },
+        {
+          "file": "images/projects/mcu-archive-earth.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El globo terráqueo en una notebook, con los lugares donde pasó algo; adelante, un celular con la Stark Tower en el mapa y sus eventos",
+            "en": "The globe on a laptop, with the places where something happened; in front, a phone with Stark Tower on the map and its events"
+          }
+        }
+      ]
     },
     "links": [
-      { "kind": "site", "url": "https://anvolkova10.github.io/mcu/" },
-      { "kind": "repository", "url": "https://github.com/AnVolkova10/mcu" }
+      {
+        "kind": "site",
+        "url": "https://anvolkova10.github.io/mcu/"
+      },
+      {
+        "kind": "repository",
+        "url": "https://github.com/AnVolkova10/mcu"
+      }
     ]
   },
   {
