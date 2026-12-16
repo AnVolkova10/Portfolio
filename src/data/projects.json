@@ -3454,6 +3454,124 @@
     ]
   },
   {
+    "id": "first-3d-scenes",
+    "slug": "first-3d-scenes",
+    "status": "published",
+    "category": "lab",
+    "featured": false,
+    "order": 17,
+    "date": "2022-08",
+    "aiAssisted": false,
+    "title": {
+      "es": "Primeros pasos en 3D — Un gato, una caja y pelotas que rebotan",
+      "en": "First Steps in 3D — A Cat, a Box and Bouncing Footballs"
+    },
+    "summary": {
+      "es": "Mis primeras escenas en 3D, de agosto de 2022, con Three.js, para probar ideas para el sitio nuevo de Genosha. La primera es un terreno con una ciudad, flotando en el espacio. En la segunda, cada clic deja caer una pelota de fútbol, con gravedad y rebote, y un botón manda al gato a la caja: camina, salta y se sienta adentro. El gato y la caja llegaron después al sitio 3D de la agencia. Los modelos son de Sketchfab (CC BY): los gatos, de the Show Orange y Senbit; la computadora, de Seafoam; la caja, de TomaszObloj; la ciudad, de Neberkenezer, y la esfera, de Alexa Kruckenberg.",
+      "en": "My first 3D scenes, from August 2022, with Three.js, to try out ideas for Genosha’s new website. The first is a terrain with a city, floating in space. In the second, every click drops a football, with gravity and bounce, and a button sends the cat to the box: it walks, jumps and sits inside. The cat and the box later made it to the agency’s 3D site. The models are from Sketchfab (CC BY): the cats, by the Show Orange and Senbit; the computer, by Seafoam; the box, by TomaszObloj; the city, by Neberkenezer, and the sphere, by Alexa Kruckenberg."
+    },
+    "role": {
+      "es": "Desarrolladora Frontend",
+      "en": "Frontend Developer"
+    },
+    "stack": [
+      "Three.js",
+      "JavaScript",
+      "GSAP",
+      "cannon-es",
+      "Webpack"
+    ],
+    "card": {
+      "title": {
+        "es": "Primeros pasos en 3D",
+        "en": "First Steps in 3D"
+      },
+      "description": {
+        "es": "Un gato, una caja y pelotas",
+        "en": "A cat, a box and footballs"
+      },
+      "stack": [
+        "Three.js",
+        "JavaScript",
+        "GSAP"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/first-3d-scenes.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "La escena en una notebook, sobre un terreno de malla al atardecer: un gato negro, una computadora vieja, una caja de cartón y pelotas de fútbol cayendo",
+          "en": "The scene on a laptop, on a wireframe terrain at dusk: a black cat, an old computer, a cardboard box and footballs falling"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/first-3d-scenes.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La escena en una notebook, sobre un terreno de malla al atardecer: un gato negro, una computadora vieja, una caja de cartón y pelotas de fútbol cayendo",
+            "en": "The scene on a laptop, on a wireframe terrain at dusk: a black cat, an old computer, a cardboard box and footballs falling"
+          }
+        },
+        {
+          "file": "images/projects/first-3d-scenes-box.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El gato sentado dentro de la caja, con la cámara detrás de la computadora y una ficha de proyecto de prueba",
+            "en": "The cat sitting inside the box, with the camera behind the computer and a sample project card"
+          }
+        },
+        {
+          "file": "images/projects/first-3d-scenes-terrain.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La primera escena: la silueta del gato y la computadora delante de una esfera violeta, y una ciudad chica sobre un terreno cuadriculado, en el espacio",
+            "en": "The first scene: the outline of the cat and the computer in front of a purple sphere, and a small city on a gridded terrain, in space"
+          }
+        }
+      ]
+    },
+    "links": [
+      {
+        "kind": "demo",
+        "label": {
+          "es": "Ver el gato y la caja",
+          "en": "See the cat and the box"
+        },
+        "url": "https://3d-volk-git-esc-1-anvolkova10.vercel.app/"
+      },
+      {
+        "kind": "demo",
+        "label": {
+          "es": "Ver el terreno",
+          "en": "See the terrain"
+        },
+        "url": "https://3-d-terrain.vercel.app/"
+      },
+      {
+        "kind": "repository",
+        "label": {
+          "es": "Código del gato",
+          "en": "Code of the cat"
+        },
+        "url": "https://github.com/AnVolkova10/3D-VOLK/tree/ESC/1"
+      },
+      {
+        "kind": "repository",
+        "label": {
+          "es": "Código del terreno",
+          "en": "Code of the terrain"
+        },
+        "url": "https://github.com/AnVolkova10/3D-TERRAIN"
+      }
+    ]
+  },
+  {
     "id": "save-the-date",
     "slug": "save-the-date-comet-countdown",
     "status": "published",
