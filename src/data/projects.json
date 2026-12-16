@@ -3437,8 +3437,8 @@
         "width": 1557,
         "height": 1140,
         "alt": {
-          "es": "Una partida en una notebook, con el mar y dos barcos de fondo: el radar verde, un barco hundido y el mensaje «NOO you sank my PRECIOUS battleship!!!»; adelante, un celular con «You missed buddy»",
-          "en": "A match on a laptop, with the sea and two ships behind: the green radar, a sunken ship and the message “NOO you sank my PRECIOUS battleship!!!”; in front, a phone with “You missed buddy”"
+          "es": "Una partida en una notebook, con el mar y dos barcos de fondo: el radar verde, un barco hundido y el mensaje «NOO you sank my PRECIOUS battleship!!!»",
+          "en": "A match on a laptop, with the sea and two ships behind: the green radar, a sunken ship and the message “NOO you sank my PRECIOUS battleship!!!”"
         }
       }
     },
@@ -3502,8 +3502,8 @@
         "width": 1557,
         "height": 1140,
         "alt": {
-          "es": "La página del evento en una notebook, sobre una noche con un cometa y colinas: «Save the date», la cuenta regresiva en cuatro relojes y «Dejá tu mensaje al universo en el cometa!!»; adelante, la misma en un celular",
-          "en": "The event page on a laptop, on a night with a comet and hills: “Save the date”, the countdown in four dials and “Leave your message to the universe on the comet!!”, in Spanish; in front, the same on a phone"
+          "es": "La página del evento en una notebook, sobre una noche con un cometa y colinas: «Save the date», la cuenta regresiva en cuatro relojes y «Dejá tu mensaje al universo en el cometa!!»",
+          "en": "The event page on a laptop, on a night with a comet and hills: “Save the date”, the countdown in four dials and “Leave your message to the universe on the comet!!”, in Spanish"
         }
       },
       "gallery": [
@@ -3512,8 +3512,8 @@
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "La página del evento en una notebook, sobre una noche con un cometa y colinas: «Save the date», la cuenta regresiva en cuatro relojes y «Dejá tu mensaje al universo en el cometa!!»; adelante, la misma en un celular",
-            "en": "The event page on a laptop, on a night with a comet and hills: “Save the date”, the countdown in four dials and “Leave your message to the universe on the comet!!”, in Spanish; in front, the same on a phone"
+            "es": "La página del evento en una notebook, sobre una noche con un cometa y colinas: «Save the date», la cuenta regresiva en cuatro relojes y «Dejá tu mensaje al universo en el cometa!!»",
+            "en": "The event page on a laptop, on a night with a comet and hills: “Save the date”, the countdown in four dials and “Leave your message to the universe on the comet!!”, in Spanish"
           }
         },
         {
@@ -3521,16 +3521,16 @@
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "El formulario para anotarse en una notebook, con la foto del cometa; adelante, un celular con la cuenta en cero y el botón «STREAMEALO YAA»",
-            "en": "The sign-up form on a laptop, with the photo of the comet; in front, a phone with the countdown at zero and the button to watch the stream"
+            "es": "La misma página con la cuenta en cero y el botón enorme «STREAMEALO YAA»",
+            "en": "The same page with the countdown at zero and the huge button to watch the stream"
           }
         }
       ]
     }
   },
   {
-    "id": "first-frontend-projects",
-    "slug": "first-frontend-projects",
+    "id": "first-react-projects",
+    "slug": "first-react-projects",
     "status": "published",
     "category": "lab",
     "featured": false,
@@ -3538,8 +3538,8 @@
     "date": "2022-01",
     "aiAssisted": false,
     "title": {
-      "es": "Primeros pasos en frontend — Una tienda, una lista y unos precios",
-      "en": "First Steps in Frontend — A Store, a List and Some Prices"
+      "es": "Primeros pasos en React — Una tienda, una lista y unos precios",
+      "en": "First Steps in React — A Store, a List and Some Prices"
     },
     "summary": {
       "es": "Tres ejercicios de enero de 2022. La tienda fue la prueba de React que me dio mi mentor en Genosha: vende un reloj que cambia de color y muestra la hora, el pulso, un cronómetro o el clima; si lo comprás, cae papel picado y aparece un botón que dice «me arrepentí :c». Los otros dos son desafíos de Frontend Mentor: una lista de tareas en React, que guarda todo en el navegador, y una tabla de precios con Handlebars y Sass, que pasa de anual a mensual con un interruptor. Quedaron como eran entonces.",
@@ -3561,8 +3561,8 @@
     ],
     "card": {
       "title": {
-        "es": "Primeros pasos en frontend",
-        "en": "First Steps in Frontend"
+        "es": "Primeros pasos en React",
+        "en": "First Steps in React"
       },
       "description": {
         "es": "Una tienda, una lista y unos precios",
@@ -3576,7 +3576,7 @@
     },
     "media": {
       "image": {
-        "file": "images/projects/first-frontend-projects.jpg",
+        "file": "images/projects/first-react-projects.jpg",
         "width": 1557,
         "height": 1140,
         "alt": {
@@ -3586,7 +3586,7 @@
       },
       "gallery": [
         {
-          "file": "images/projects/first-frontend-projects.jpg",
+          "file": "images/projects/first-react-projects.jpg",
           "width": 1557,
           "height": 1140,
           "alt": {
@@ -3595,21 +3595,12 @@
           }
         },
         {
-          "file": "images/projects/first-frontend-projects-todo.jpg",
+          "file": "images/projects/first-react-projects-pricing.jpg",
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "La lista de tareas en una notebook, con tres de cinco completadas y «Genosha» en el buscador; adelante, un celular con el formulario «Dame un nuevo TODO»",
-            "en": "The to-do list on a laptop, with three of five done and “Genosha” in the search box; in front, a phone with the form to add a new task"
-          }
-        },
-        {
-          "file": "images/projects/first-frontend-projects-pricing.jpg",
-          "width": 1557,
-          "height": 1140,
-          "alt": {
-            "es": "La tabla de precios en una notebook, en modo mensual, con los planes Basic, Professional y Master, sobre un fondo lila; adelante, un celular con el precio anual",
-            "en": "The pricing table on a laptop, in monthly mode, with the Basic, Professional and Master plans, on a lilac background; in front, a phone with the yearly price"
+            "es": "La tabla de precios en una notebook, en modo mensual, con los planes Basic, Professional y Master, sobre un fondo lila",
+            "en": "The pricing table on a laptop, in monthly mode, with the Basic, Professional and Master plans, on a lilac background"
           }
         }
       ]
