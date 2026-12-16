@@ -371,10 +371,20 @@ html:has(.project-dialog[open]) {
       text-align: center;
     }
 
-    // Three or more fill the rows they share: one line beside the picture,
+    // Three fill the rows they share: one line beside the picture,
     // two tidy ones where the sheet is narrow.
     &--many > .button {
       flex: 1 1 auto;
+    }
+
+    // Four or more are all the same size: two columns, or one where two would
+    // break the words.
+    &--grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(max(200px, calc(50% - 5px)), 1fr)
+      );
     }
   }
 }
