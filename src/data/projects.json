@@ -3727,24 +3727,24 @@
       {
         "kind": "repository",
         "label": {
-          "es": "Código de la tienda",
-          "en": "Code of the store"
+          "es": "Código: tienda",
+          "en": "Code: store"
         },
         "url": "https://github.com/AnVolkova10/ReactStore"
       },
       {
         "kind": "repository",
         "label": {
-          "es": "Código de la lista",
-          "en": "Code of the to-do list"
+          "es": "Código: lista",
+          "en": "Code: to-do list"
         },
         "url": "https://github.com/AnVolkova10/todolist"
       },
       {
         "kind": "repository",
         "label": {
-          "es": "Código de los precios",
-          "en": "Code of the pricing table"
+          "es": "Código: precios",
+          "en": "Code: pricing"
         },
         "url": "https://github.com/AnVolkova10/Pricing-Component---FrontendMentor"
       }

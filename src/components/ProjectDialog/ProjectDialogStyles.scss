@@ -371,9 +371,16 @@ html:has(.project-dialog[open]) {
       text-align: center;
     }
 
-    // Three or more are all the same size: two columns, or one where two would
+    // Three share one line in equal parts, with little room at their sides.
+    // Under 410px the basis turns huge and each one takes its own line.
+    &--row > .button {
+      flex: 1 1 calc((410px - 100%) * 999);
+      padding-inline: 4px;
+    }
+
+    // Four or more are all the same size: two columns, or one where two would
     // break the words.
-    &--many {
+    &--grid {
       display: grid;
       grid-template-columns: repeat(
         auto-fit,
