@@ -363,7 +363,7 @@ html:has(.project-dialog[open]) {
     gap: 10px;
     margin-top: 28px;
 
-    // Tighter than a small button, so three links fit on one line beside the
+    // Tighter than a small button, so two links fit on one line beside the
     // picture.
     > .button {
       padding: 10px 12px;
@@ -371,15 +371,9 @@ html:has(.project-dialog[open]) {
       text-align: center;
     }
 
-    // Three fill the rows they share: one line beside the picture,
-    // two tidy ones where the sheet is narrow.
-    &--many > .button {
-      flex: 1 1 auto;
-    }
-
-    // Four or more are all the same size: two columns, or one where two would
+    // Three or more are all the same size: two columns, or one where two would
     // break the words.
-    &--grid {
+    &--many {
       display: grid;
       grid-template-columns: repeat(
         auto-fit,

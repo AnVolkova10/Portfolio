@@ -189,13 +189,11 @@ export const ProjectDialog = ({
           </div>
           {links.length > 0 && (
             <div
-              className={[
-                'project-dialog__links',
-                links.length === 3 && 'project-dialog__links--many',
-                links.length > 3 && 'project-dialog__links--grid',
-              ]
-                .filter(Boolean)
-                .join(' ')}
+              className={
+                links.length > 2
+                  ? 'project-dialog__links project-dialog__links--many'
+                  : 'project-dialog__links'
+              }
             >
               {links.map((link) => (
                 <Button key={link.url} href={link.url} size='small' external>
