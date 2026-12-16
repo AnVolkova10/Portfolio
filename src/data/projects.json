@@ -3454,8 +3454,83 @@
     ]
   },
   {
-    "id": "first-react-projects",
-    "slug": "first-react-projects",
+    "id": "save-the-date",
+    "slug": "save-the-date-comet-countdown",
+    "status": "published",
+    "category": "lab",
+    "featured": false,
+    "order": 18,
+    "date": "2022-08",
+    "aiAssisted": false,
+    "title": {
+      "es": "Save the Date — Cuenta regresiva para un cometa",
+      "en": "Save the Date — A Countdown to a Comet"
+    },
+    "summary": {
+      "es": "Una práctica: la página de un evento inventado, el paso del cometa Halley. Partí de una plantilla en Next.js que ya traía la cuenta regresiva y un formulario que guarda en una planilla de Google. La conecté con mi planilla, le di el tema del cometa y le sumé un selector para cambiar la fecha. Cuando la cuenta llega a cero aparece un botón enorme, «STREAMEALO YAA», que promete la transmisión en vivo. Lleva a Rick Astley.",
+      "en": "A practice piece: the page of a made-up event, Halley’s comet passing by. I started from a Next.js template that already had the countdown and a form that saves to a Google spreadsheet. I connected it to my own spreadsheet, gave it the comet theme and added a picker to change the date. When the countdown reaches zero a huge button appears, “STREAM IT NOOW” in Spanish, promising the live broadcast. It takes you to Rick Astley."
+    },
+    "role": {
+      "es": "Desarrolladora",
+      "en": "Developer"
+    },
+    "stack": [
+      "Next.js 12",
+      "React 17",
+      "TypeScript",
+      "Tailwind CSS",
+      "Google Sheets"
+    ],
+    "card": {
+      "title": {
+        "es": "Save the Date",
+        "en": "Save the Date"
+      },
+      "description": {
+        "es": "Cuenta regresiva para un cometa",
+        "en": "A countdown to a comet"
+      },
+      "stack": [
+        "Next.js",
+        "React",
+        "Google Sheets"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/save-the-date.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "La página del evento en una notebook, sobre una noche con un cometa y colinas: «Save the date», la cuenta regresiva en cuatro relojes y «Dejá tu mensaje al universo en el cometa!!»; adelante, la misma en un celular",
+          "en": "The event page on a laptop, on a night with a comet and hills: “Save the date”, the countdown in four dials and “Leave your message to the universe on the comet!!”, in Spanish; in front, the same on a phone"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/save-the-date.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La página del evento en una notebook, sobre una noche con un cometa y colinas: «Save the date», la cuenta regresiva en cuatro relojes y «Dejá tu mensaje al universo en el cometa!!»; adelante, la misma en un celular",
+            "en": "The event page on a laptop, on a night with a comet and hills: “Save the date”, the countdown in four dials and “Leave your message to the universe on the comet!!”, in Spanish; in front, the same on a phone"
+          }
+        },
+        {
+          "file": "images/projects/save-the-date-stream.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El formulario para anotarse en una notebook, con la foto del cometa; adelante, un celular con la cuenta en cero y el botón «STREAMEALO YAA»",
+            "en": "The sign-up form on a laptop, with the photo of the comet; in front, a phone with the countdown at zero and the button to watch the stream"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "first-frontend-projects",
+    "slug": "first-frontend-projects",
     "status": "published",
     "category": "lab",
     "featured": false,
@@ -3463,12 +3538,12 @@
     "date": "2022-01",
     "aiAssisted": false,
     "title": {
-      "es": "Primeros pasos en React — Una tienda y una lista de tareas",
-      "en": "First Steps in React — A Store and a To-Do List"
+      "es": "Primeros pasos en frontend — Una tienda, una lista y unos precios",
+      "en": "First Steps in Frontend — A Store, a List and Some Prices"
     },
     "summary": {
-      "es": "Lo primero que hice en React, en los primeros días de enero de 2022. La tienda fue la prueba que me dio mi mentor en Genosha: vende un reloj que cambia de color y muestra la hora, el pulso, un cronómetro o el clima. Si lo comprás, cae papel picado y aparece un botón que dice «me arrepentí :c». La lista de tareas salió de la misma página de desafíos: busca, crea, completa y borra, guarda todo en el navegador y abre el formulario en un modal. La descripción del reloj pide, por favor, que no achiques la ventana.",
-      "en": "The first things I made in React, in the first days of January 2022. The store was the test my mentor at Genosha gave me: it sells a watch that changes colour and shows the time, the heart rate, a stopwatch or the weather. If you buy it, confetti falls and a button appears that says “I regret it :c”, in Spanish. The to-do list came from the same challenge site: it searches, creates, completes and deletes, keeps everything in the browser and opens the form in a modal. The description of the watch begs you not to shrink the window."
+      "es": "Tres ejercicios de enero de 2022. La tienda fue la prueba de React que me dio mi mentor en Genosha: vende un reloj que cambia de color y muestra la hora, el pulso, un cronómetro o el clima; si lo comprás, cae papel picado y aparece un botón que dice «me arrepentí :c». Los otros dos son desafíos de Frontend Mentor: una lista de tareas en React, que guarda todo en el navegador, y una tabla de precios con Handlebars y Sass, que pasa de anual a mensual con un interruptor. Quedaron como eran entonces.",
+      "en": "Three exercises from January 2022. The store was the React test my mentor at Genosha gave me: it sells a watch that changes colour and shows the time, the heart rate, a stopwatch or the weather; if you buy it, confetti falls and a button appears that says “I regret it :c”, in Spanish. The other two are Frontend Mentor challenges: a to-do list in React, which keeps everything in the browser, and a pricing table with Handlebars and Sass, which goes from yearly to monthly with a switch. They are as they were back then."
     },
     "role": {
       "es": "Desarrolladora Frontend",
@@ -3478,28 +3553,30 @@
       "React 17",
       "JavaScript",
       "CSS",
+      "Sass",
+      "Handlebars",
+      "jQuery",
       "Context API",
-      "localStorage",
-      "Moment.js"
+      "localStorage"
     ],
     "card": {
       "title": {
-        "es": "Primeros pasos en React",
-        "en": "First Steps in React"
+        "es": "Primeros pasos en frontend",
+        "en": "First Steps in Frontend"
       },
       "description": {
-        "es": "Una tienda y una lista de tareas",
-        "en": "A store and a to-do list"
+        "es": "Una tienda, una lista y unos precios",
+        "en": "A store, a list and some prices"
       },
       "stack": [
         "React",
         "JavaScript",
-        "CSS"
+        "Sass"
       ]
     },
     "media": {
       "image": {
-        "file": "images/projects/first-react-projects.jpg",
+        "file": "images/projects/first-frontend-projects.jpg",
         "width": 1557,
         "height": 1140,
         "alt": {
@@ -3509,7 +3586,7 @@
       },
       "gallery": [
         {
-          "file": "images/projects/first-react-projects.jpg",
+          "file": "images/projects/first-frontend-projects.jpg",
           "width": 1557,
           "height": 1140,
           "alt": {
@@ -3518,12 +3595,21 @@
           }
         },
         {
-          "file": "images/projects/first-react-projects-todo.jpg",
+          "file": "images/projects/first-frontend-projects-todo.jpg",
           "width": 1557,
           "height": 1140,
           "alt": {
             "es": "La lista de tareas en una notebook, con tres de cinco completadas y «Genosha» en el buscador; adelante, un celular con el formulario «Dame un nuevo TODO»",
             "en": "The to-do list on a laptop, with three of five done and “Genosha” in the search box; in front, a phone with the form to add a new task"
+          }
+        },
+        {
+          "file": "images/projects/first-frontend-projects-pricing.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La tabla de precios en una notebook, en modo mensual, con los planes Basic, Professional y Master, sobre un fondo lila; adelante, un celular con el precio anual",
+            "en": "The pricing table on a laptop, in monthly mode, with the Basic, Professional and Master plans, on a lilac background; in front, a phone with the yearly price"
           }
         }
       ]
@@ -3544,6 +3630,14 @@
           "en": "Code of the to-do list"
         },
         "url": "https://github.com/AnVolkova10/todolist"
+      },
+      {
+        "kind": "repository",
+        "label": {
+          "es": "Código de los precios",
+          "en": "Code of the pricing table"
+        },
+        "url": "https://github.com/AnVolkova10/Pricing-Component---FrontendMentor"
       }
     ]
   },
