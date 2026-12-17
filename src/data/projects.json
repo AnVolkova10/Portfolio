@@ -3454,6 +3454,82 @@
     ]
   },
   {
+    "id": "live-context-voice-agent",
+    "slug": "live-context-voice-agent",
+    "status": "published",
+    "category": "lab",
+    "featured": false,
+    "order": 12,
+    "date": "2025-10",
+    "aiAssisted": false,
+    "title": {
+      "es": "Agente de voz en contexto — Le cambiás la situación mientras habla",
+      "en": "Live-Context Voice Agent — You Change the Situation as It Talks"
+    },
+    "summary": {
+      "es": "Una prueba de octubre de 2025: cambiarle el contexto a un agente de voz en plena conversación. De un lado escribís qué está pasando, por ejemplo que se cortó la luz; del otro, el agente de ElevenLabs lo recibe sin cortar la charla y lo comenta en su próxima respuesta. Se le puede hablar por el micrófono o escribirle, y todo queda transcripto. Partió de un prototipo del equipo en Python, donde el contexto salía de una cámara. Yo hice esta versión web, que funciona entera en el navegador.",
+      "en": "An experiment from October 2025: changing a voice agent’s context in the middle of a conversation. On one side you write what is going on, for example that the lights went out; on the other, the ElevenLabs agent receives it without breaking off the chat and brings it up in its next answer. You can talk to it through the microphone or write to it, and everything is transcribed. It started from a prototype by the team in Python, where the context came from a camera. I made this web version, which runs entirely in the browser."
+    },
+    "role": {
+      "es": "Desarrolladora Frontend",
+      "en": "Frontend Developer"
+    },
+    "stack": [
+      "React 19",
+      "TypeScript",
+      "ElevenLabs",
+      "WebRTC",
+      "Vite",
+      "CSS"
+    ],
+    "card": {
+      "title": {
+        "es": "Agente de voz en contexto",
+        "en": "Live-Context Voice Agent"
+      },
+      "description": {
+        "es": "Le cambiás la situación mientras habla",
+        "en": "You change the situation as it talks"
+      },
+      "stack": [
+        "React",
+        "TypeScript",
+        "ElevenLabs"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/live-context-voice-agent.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "La página en una notebook, sobre un fondo violeta con una onda de voz: a la izquierda, el contexto avisa que se cortó la luz en la estación; a la derecha, el agente se lo comenta a Alex en el chat",
+          "en": "The page on a laptop, on a violet background with a voice wave: on the left, the context says the lights went out at the station; on the right, the agent tells Alex about it in the chat, in Spanish"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/live-context-voice-agent.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La página en una notebook, sobre un fondo violeta con una onda de voz: a la izquierda, el contexto avisa que se cortó la luz en la estación; a la derecha, el agente se lo comenta a Alex en el chat",
+            "en": "The page on a laptop, on a violet background with a voice wave: on the left, the context says the lights went out at the station; on the right, the agent tells Alex about it in the chat, in Spanish"
+          }
+        },
+        {
+          "file": "images/projects/live-context-voice-agent-phones.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Lo mismo en dos celulares: en uno, el contexto que se edita en vivo; en el otro, la charla con el agente",
+            "en": "The same on two phones: on one, the context edited live; on the other, the chat with the agent, in Spanish"
+          }
+        }
+      ]
+    }
+  },
+  {
     "id": "ai-scalp-expert",
     "slug": "ai-scalp-expert",
     "status": "published",
@@ -3479,8 +3555,8 @@
       "en": "AI Scalp Expert — One Photo and It Suggests a Shampoo"
     },
     "summary": {
-      "es": "Un prototipo de 2025 para una marca de shampoo. Subís una foto de tu cuero cabelludo y la IA, con GPT-4o, te cuenta cómo está, si hay caspa y de qué tipo, qué producto te conviene y cada cuánto usarlo. Si la foto no sirve, explica cómo sacarla mejor; si el caso parece médico, no recomienda nada y sugiere una consulta. Me sumé sobre una muy buena base y trabajé en la versión para celular y sus ajustes: la animación del análisis, el mensaje para compartir y las métricas. Funcionó muy bien, y quedó en prototipo.",
-      "en": "A 2025 prototype for a shampoo brand. You upload a photo of your scalp and the AI, with GPT-4o, tells you how it looks, whether there is dandruff and of what kind, which product suits you and how often to use it. If the photo is no good, it explains how to take a better one; if the case looks medical, it recommends nothing and suggests seeing a professional. I joined on top of a very good base and worked on the phone version and its adjustments: the analysis animation, the share message and the analytics. It worked very well, and it stayed a prototype."
+      "es": "Un prototipo de 2025 para una marca de shampoo. Subís una foto de tu cuero cabelludo y la IA, con GPT-4o, te cuenta cómo está, si hay caspa y de qué tipo, qué producto te conviene y cada cuánto usarlo. Si la foto no sirve, explica cómo sacarla mejor; si el caso parece médico, no recomienda nada y sugiere una consulta. Me sumé sobre una muy buena base y trabajé en la versión para celular: el carrusel de productos, la animación del análisis, el mensaje para compartir y las métricas. Funcionó muy bien, y quedó en prototipo.",
+      "en": "A 2025 prototype for a shampoo brand. You upload a photo of your scalp and the AI, with GPT-4o, tells you how it looks, whether there is dandruff and of what kind, which product suits you and how often to use it. If the photo is no good, it explains how to take a better one; if the case looks medical, it recommends nothing and suggests seeing a professional. I joined on top of a very good base and worked on the phone version: the product carousel, the analysis animation, the share message and the analytics. It worked very well, and it stayed a prototype."
     },
     "role": {
       "es": "Desarrolladora Frontend",
