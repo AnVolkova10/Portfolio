@@ -3514,8 +3514,8 @@
         "width": 1557,
         "height": 1140,
         "alt": {
-          "es": "Una foto de una persona jugando al fútbol con pechera verde, más una camiseta suplente de Argentina con rombos, igual a la misma persona con esa camiseta puesta, entre dos cortinas amarillas de probador",
-          "en": "A photo of a person playing football in a green bib, plus an Argentina away jersey with a diamond pattern, equals the same person wearing that jersey, between two yellow fitting-room curtains"
+          "es": "El probador en una notebook, con un carrusel de cinco camisetas, la argentina suplente de 1993 al centro y los botones «Seleccionar imagen» y «Sacar una foto»",
+          "en": "The try-on page on a laptop, with a carousel of five jerseys, Argentina’s 1993 away one in the middle and the buttons to choose or take a photo, in Spanish"
         }
       },
       "gallery": [
@@ -3524,17 +3524,8 @@
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "Una foto de una persona jugando al fútbol con pechera verde, más una camiseta suplente de Argentina con rombos, igual a la misma persona con esa camiseta puesta, entre dos cortinas amarillas de probador",
-            "en": "A photo of a person playing football in a green bib, plus an Argentina away jersey with a diamond pattern, equals the same person wearing that jersey, between two yellow fitting-room curtains"
-          }
-        },
-        {
-          "file": "images/projects/jersey-try-on-catalogue.jpg",
-          "width": 1557,
-          "height": 1140,
-          "alt": {
-            "es": "El probador en una notebook, con un carrusel de cinco camisetas, la argentina suplente de 1993 al centro y los botones «Seleccionar imagen» y «Sacar una foto», entre dos cortinas amarillas de probador",
-            "en": "The try-on page on a laptop, with a carousel of five jerseys, Argentina’s 1993 away one in the middle and the buttons to choose or take a photo, between two yellow fitting-room curtains"
+            "es": "El probador en una notebook, con un carrusel de cinco camisetas, la argentina suplente de 1993 al centro y los botones «Seleccionar imagen» y «Sacar una foto»",
+            "en": "The try-on page on a laptop, with a carousel of five jerseys, Argentina’s 1993 away one in the middle and the buttons to choose or take a photo, in Spanish"
           }
         },
         {
@@ -3544,6 +3535,15 @@
           "alt": {
             "es": "El resultado en la página: el retrato con la camiseta puesta y los botones para descargarlo, elegir otra foto o sacar una nueva",
             "en": "The result on the page: the portrait wearing the jersey and the buttons to download it, choose another photo or take a new one"
+          }
+        },
+        {
+          "file": "images/projects/jersey-try-on-before-after.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una foto de Ángela jugando al fútbol con pechera verde, más una camiseta suplente de Argentina con rombos, igual a Ángela con esa camiseta puesta",
+            "en": "A photo of Ángela playing football in a green bib, plus an Argentina away jersey with a diamond pattern, equals Ángela wearing that jersey"
           }
         }
       ]
