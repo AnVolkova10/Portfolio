@@ -3562,8 +3562,8 @@
       "en": "Custom Ads — A Billboard That Speaks Only to You"
     },
     "summary": {
-      "es": "Un prototipo de cartel digital para una marca. La cámara detecta a quien tiene adelante, la IA describe la escena en vivo y, con esa descripción, el cartel elige un producto y arma el aviso, con un QR para comprarlo. Si venís de jugar al fútbol, te ofrece una botella térmica. Los modelos que detectan y describen funcionan en el navegador, a partir de un ejemplo abierto de Hugging Face; el producto lo elige un servidor en Python, que hizo otra persona del equipo. Yo hice el frontend, las conexiones entre las partes y varios arreglos.",
-      "en": "A digital billboard prototype for a brand. The camera detects whoever is in front, the AI describes the scene live and, from that description, the billboard picks a product and puts the ad together, with a QR code to buy it. If you have just been playing football, it offers you a sports bottle. The models that detect and describe run in the browser, starting from an open Hugging Face example; the product is chosen by a Python server, built by someone else on the team. I made the frontend, the connections between the parts and several fixes."
+      "es": "Un prototipo de cartel digital para una marca. La cámara detecta a quien tiene adelante, la IA describe la escena en vivo y, con esa descripción, el cartel elige un producto y arma el aviso, con un QR para comprarlo. Si te ve cargando bolsas, te ofrece un carrito. Los modelos que detectan y describen funcionan en el navegador, a partir de un ejemplo abierto de Hugging Face; el producto lo elige un servidor en Python, que hizo otra persona del equipo. Yo hice el frontend, las conexiones entre las partes y varios arreglos.",
+      "en": "A digital billboard prototype for a brand. The camera detects whoever is in front, the AI describes the scene live and, from that description, the billboard picks a product and puts the ad together, with a QR code to buy it. If it sees you carrying bags, it offers you a shopping trolley. The models that detect and describe run in the browser, starting from an open Hugging Face example; the product is chosen by a Python server, built by someone else on the team. I made the frontend, the connections between the parts and several fixes."
     },
     "role": {
       "es": "Desarrolladora Frontend",
@@ -3599,8 +3599,8 @@
         "width": 1557,
         "height": 1140,
         "alt": {
-          "es": "Las dos pantallas del cartel: atrás, la cámara detecta a Ángela jugando al fútbol y la IA describe la escena; adelante, el aviso de una botella térmica, «La hidratación no espera. Vos tampoco deberías.»",
-          "en": "The billboard’s two screens: behind, the camera detects Ángela playing football and the AI describes the scene; in front, the ad for a sports bottle, “Hydration doesn’t wait. Neither should you.”, in Spanish"
+          "es": "Las dos pantallas del cartel: atrás, la cámara detecta a Ángela y la IA describe la escena; adelante, el aviso de una mochila, «Cargar menos espacio. Ganar más libertad.»",
+          "en": "The billboard’s two screens: behind, the camera detects Ángela and the AI describes the scene; in front, the ad for a backpack, “Carry less space. Gain more freedom.”, in Spanish"
         }
       },
       "gallery": [
@@ -3609,8 +3609,8 @@
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "Las dos pantallas del cartel: atrás, la cámara detecta a Ángela jugando al fútbol y la IA describe la escena; adelante, el aviso de una botella térmica, «La hidratación no espera. Vos tampoco deberías.»",
-            "en": "The billboard’s two screens: behind, the camera detects Ángela playing football and the AI describes the scene; in front, the ad for a sports bottle, “Hydration doesn’t wait. Neither should you.”, in Spanish"
+            "es": "Las dos pantallas del cartel: atrás, la cámara detecta a Ángela y la IA describe la escena; adelante, el aviso de una mochila, «Cargar menos espacio. Ganar más libertad.»",
+            "en": "The billboard’s two screens: behind, the camera detects Ángela and the AI describes the scene; in front, the ad for a backpack, “Carry less space. Gain more freedom.”, in Spanish"
           }
         },
         {
