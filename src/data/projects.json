@@ -3542,6 +3542,104 @@
     }
   },
   {
+    "id": "estela",
+    "slug": "estela-voice-offering",
+    "status": "published",
+    "category": "lab",
+    "featured": false,
+    "order": 6,
+    "date": "2026-10",
+    "aiAssisted": false,
+    "title": {
+      "es": "ESTELA — Tu voz se vuelve luz",
+      "en": "ESTELA — Your Voice Turns Into Light"
+    },
+    "summary": {
+      "es": "Un prototipo para el Día de Muertos de México: un túnel con pantallas donde lo que decís se suma a una ofrenda. Hablás cerca de un micrófono, tus palabras se escriben solas y aparecen flotando, hechas de letras y partículas de luz. Si alguien repite una, crece; a los dos minutos se deshace. Todo pasa en el navegador, sin mandar la voz a ningún servidor, y un filtro saca los insultos antes de que lleguen a la pared. Hice la captura de hasta cuatro micrófonos, la transcripción, el filtro, las partículas y un laboratorio para probar cada parte. Quedó en prototipo: la imagen del túnel es una recreación.",
+      "en": "A prototype for the Day of the Dead in Mexico: a tunnel with screens where what you say joins an offering. You speak near a microphone, your words write themselves and appear floating, made of letters and particles of light. If someone repeats one, it grows; after two minutes it dissolves. Everything happens in the browser, without sending the voice to any server, and a filter takes out the insults before they reach the wall. I made the capture of up to four microphones, the transcription, the filter, the particles and a lab to test each part. It stayed a prototype: the picture of the tunnel is a mock-up."
+    },
+    "role": {
+      "es": "Desarrolladora Frontend",
+      "en": "Frontend Developer"
+    },
+    "stack": [
+      "React 19",
+      "TypeScript",
+      "Three.js",
+      "WebGPU",
+      "Web Audio API",
+      "Vosk",
+      "Whisper",
+      "Zustand",
+      "Vite"
+    ],
+    "card": {
+      "title": {
+        "es": "ESTELA",
+        "en": "ESTELA"
+      },
+      "description": {
+        "es": "Tu voz se vuelve luz",
+        "en": "Your voice turns into light"
+      },
+      "stack": [
+        "Three.js",
+        "WebGPU",
+        "Vosk"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/estela.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "Dos pantallas de ESTELA: detrás, el laboratorio con los micrófonos y la transcripción; delante, la ofrenda, con palabras como «salud», «amor» y «memoria» que brillan en rosa, naranja y amarillo sobre negro",
+          "en": "Two screens of ESTELA: behind, the lab with the microphones and the transcription; in front, the offering, with words in Spanish such as “salud”, “amor” and “memoria” glowing in pink, orange and yellow on black"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/estela.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Dos pantallas de ESTELA: detrás, el laboratorio con los micrófonos y la transcripción; delante, la ofrenda, con palabras como «salud», «amor» y «memoria» que brillan en rosa, naranja y amarillo sobre negro",
+            "en": "Two screens of ESTELA: behind, the lab with the microphones and the transcription; in front, the offering, with words in Spanish such as “salud”, “amor” and “memoria” glowing in pink, orange and yellow on black"
+          }
+        },
+        {
+          "file": "images/projects/estela-tunnel.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Recreación del túnel: las palabras brillan en las dos paredes, en la oscuridad, y se reflejan en el piso",
+            "en": "A mock-up of the tunnel: the words glow on both walls, in the dark, and reflect on the floor"
+          }
+        },
+        {
+          "file": "images/projects/estela-lab.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El laboratorio: los cuatro micrófonos, la vista previa de la ofrenda y cada frase con las palabras que aprobó el filtro",
+            "en": "The lab: the four microphones, the preview of the offering and each sentence with the words the filter approved"
+          }
+        }
+      ]
+    },
+    "links": [
+      {
+        "kind": "video",
+        "label": {
+          "es": "Ver una versión anterior",
+          "en": "Watch an earlier version"
+        },
+        "url": "https://drive.google.com/file/d/18Lj1whBcXX4DFIkOkaee9KKBNZBbVF02/view"
+      }
+    ]
+  },
+  {
     "id": "genoshi-live-director",
     "slug": "genoshi-live-director",
     "status": "published",
