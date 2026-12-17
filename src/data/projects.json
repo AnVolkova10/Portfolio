@@ -3454,6 +3454,93 @@
     ]
   },
   {
+    "id": "ar-portals",
+    "slug": "ar-portals",
+    "status": "published",
+    "category": "lab",
+    "featured": false,
+    "order": 11,
+    "date": "2026-02",
+    "aiAssisted": false,
+    "title": {
+      "es": "Portales AR — Cruzás una puerta y aparecés en otro mundo",
+      "en": "AR Portals — Step Through a Door into Another World"
+    },
+    "summary": {
+      "es": "Dos prototipos de portales en realidad aumentada que funcionan en el navegador del celular, sin instalar nada. Con el primero, de noviembre de 2025, probé la técnica: apoyás una puerta en el piso, la cruzás caminando y tu habitación desaparece. El segundo, de enero y febrero de 2026, es muy distinto: un juego para una marca, con un campamento de noche del otro lado y 60 segundos para encontrar tres objetos escondidos. Lo hice casi entero, sobre una primera prueba del equipo. Me re divertí haciéndolos.",
+      "en": "Two augmented reality portal prototypes that run in the phone’s browser, with nothing to install. With the first, from November 2025, I tried out the technique: you set a door on the floor, walk through it and your room disappears. The second, from January and February 2026, is very different: a game for a brand, with a camp at night on the other side and 60 seconds to find three hidden objects. I built almost all of it, on top of an early test by the team. I had so much fun making them."
+    },
+    "role": {
+      "es": "Desarrolladora Frontend y WebAR",
+      "en": "Frontend & WebAR Developer"
+    },
+    "stack": [
+      "WebXR",
+      "Three.js",
+      "React Three Fiber",
+      "React 19",
+      "Zustand",
+      "TypeScript",
+      "Vite"
+    ],
+    "card": {
+      "title": {
+        "es": "Portales AR",
+        "en": "AR Portals"
+      },
+      "description": {
+        "es": "Cruzás una puerta y aparecés en otro mundo",
+        "en": "Step through a door into another world"
+      },
+      "stack": [
+        "WebXR",
+        "Three.js",
+        "React"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/ar-portals.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "Tres celulares con el juego, de una prueba real: el portal abierto en un salón, el borde entre el salón y un campamento de noche, y la fogata adentro; de fondo, los dos mundos partidos por una línea de luz",
+          "en": "Three phones with the game, from a real test: the portal open in a hall, the edge between the hall and a camp at night, and the campfire inside; behind, the two worlds split by a line of light"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/ar-portals.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Tres celulares con el juego, de una prueba real: el portal abierto en un salón, el borde entre el salón y un campamento de noche, y la fogata adentro; de fondo, los dos mundos partidos por una línea de luz",
+            "en": "Three phones with the game, from a real test: the portal open in a hall, the edge between the hall and a camp at night, and the campfire inside; behind, the two worlds split by a line of light"
+          }
+        },
+        {
+          "file": "images/projects/ar-portals-first.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El primer portal en dos celulares: la puerta azul vista de costado y, adentro, una esfera con otras más chicas y luces que flotan",
+            "en": "The first portal on two phones: the blue door seen from the side and, inside, a sphere with smaller ones and floating lights"
+          }
+        }
+      ]
+    },
+    "links": [
+      {
+        "kind": "repository",
+        "label": {
+          "es": "Código del primer portal",
+          "en": "Code of the first portal"
+        },
+        "url": "https://github.com/AnVolkova10/PortalAR"
+      }
+    ]
+  },
+  {
     "id": "live-context-voice-agent",
     "slug": "live-context-voice-agent",
     "status": "published",
