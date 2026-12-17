@@ -3454,6 +3454,87 @@
     ]
   },
   {
+    "id": "first-portfolio",
+    "slug": "first-portfolio",
+    "status": "published",
+    "category": "lab",
+    "featured": false,
+    "order": 16,
+    "date": "2023-05",
+    "aiAssisted": false,
+    "title": {
+      "es": "Mi primer portfolio — La primera versión de este sitio",
+      "en": "My First Portfolio — The First Version of This Site"
+    },
+    "summary": {
+      "es": "La primera versión de este sitio, hecha en React entre noviembre de 2022 y mayo de 2023. Partí de un tutorial de WebDecoded y lo fui haciendo mío: le puse mis colores y mis proyectos, separados en cine, desarrollo y otros, reordené el código en componentes más chicos y conecté el formulario para que los mensajes me llegaran por mail. La protagonista era Ravenna, mi gata: al pasar el mouse por el dibujo aparecía «MY BABY». Estuvo en línea hasta agosto de 2026.",
+      "en": "The first version of this site, built in React between November 2022 and May 2023. I started from a WebDecoded tutorial and gradually made it mine: I gave it my own colours and my projects, split into film, development and others, reorganised the code into smaller components and connected the form so messages reached me by email. The star was Ravenna, my cat: hovering over the drawing made the words “MY BABY” appear. It was online until August 2026."
+    },
+    "role": {
+      "es": "Desarrolladora Frontend",
+      "en": "Frontend Developer"
+    },
+    "stack": [
+      "React 18",
+      "JavaScript",
+      "Sass",
+      "Bootstrap",
+      "EmailJS"
+    ],
+    "card": {
+      "title": {
+        "es": "Mi primer portfolio",
+        "en": "My First Portfolio"
+      },
+      "description": {
+        "es": "La primera versión de este sitio",
+        "en": "The first version of this site"
+      },
+      "stack": [
+        "React",
+        "JavaScript",
+        "Sass"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/first-portfolio.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "La página de inicio en una notebook, con una gata negra dibujada y el texto «MY BABY»; atrás asoman las orejas de un gato y adelante, un celular con el formulario, ilustrado con una gata que escribe",
+          "en": "The home page on a laptop, with a drawing of a black cat and the words “MY BABY”; a cat’s ears peek out behind and, in front, a phone with the contact form, illustrated with a cat writing"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/first-portfolio.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La página de inicio en una notebook, con una gata negra dibujada y el texto «MY BABY»; atrás asoman las orejas de un gato y adelante, un celular con el formulario, ilustrado con una gata que escribe",
+            "en": "The home page on a laptop, with a drawing of a black cat and the words “MY BABY”; a cat’s ears peek out behind and, in front, a phone with the contact form, illustrated with a cat writing"
+          }
+        },
+        {
+          "file": "images/projects/first-portfolio-projects.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La sección de proyectos, con las pestañas «Film», «Dev» y «Others» y una tarjeta dada vuelta que cuenta el proyecto",
+            "en": "The projects section, with the “Film”, “Dev” and “Others” tabs and a card showing the details of its project"
+          }
+        }
+      ]
+    },
+    "links": [
+      {
+        "kind": "repository",
+        "url": "https://github.com/AnVolkova10/Portfolio/tree/8a0539f6bc4bf946e4fd2d07b9c464b2c11a50d8"
+      }
+    ]
+  },
+  {
     "id": "first-3d-scenes",
     "slug": "first-3d-scenes",
     "status": "published",
