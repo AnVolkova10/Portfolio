@@ -3454,6 +3454,102 @@
     ]
   },
   {
+    "id": "mask-game",
+    "slug": "shot-and-cheer-mask-game",
+    "status": "published",
+    "category": "lab",
+    "featured": false,
+    "order": 9,
+    "date": "2026-03",
+    "aiAssisted": false,
+    "title": {
+      "es": "Shot & Cheer — Embocale el agua en la boca",
+      "en": "Shot & Cheer — Land the Water in Their Mouth"
+    },
+    "summary": {
+      "es": "Un juego de realidad aumentada para tablet, en el navegador. Alguien te apunta con la cámara, te aparece una máscara que abre la boca cuando la abrís vos, y tiene que embocarte ahí el chorro de una pistola de agua. Son 30 segundos: cada acierto suma 100 y, si le erran o cerrás la boca, resta 50. Lo hice sola, en febrero y marzo de 2026, con MediaPipe para seguir la cara. Probé tres máscaras: un modelo 3D, una malla pegada a la cara y otra hecha solo con código. Quedó en prototipo. La pistola es de LopesVitor, en Sketchfab (CC BY).",
+      "en": "An augmented reality game for tablets, in the browser. Someone points the camera at you, a mask appears that opens its mouth when you open yours, and they have to land the jet of a water gun in it. It lasts 30 seconds: each hit adds 100 and, if they miss or you close your mouth, it takes away 50. I made it on my own, in February and March 2026, with MediaPipe to follow the face. I tried three masks: a 3D model, a mesh that sticks to the face and another made only with code. It stayed a prototype. The gun is by LopesVitor, on Sketchfab (CC BY)."
+    },
+    "role": {
+      "es": "Desarrolladora Frontend y WebAR",
+      "en": "Frontend & WebAR Developer"
+    },
+    "stack": [
+      "MediaPipe",
+      "Three.js",
+      "React Three Fiber",
+      "React 19",
+      "Zustand",
+      "JavaScript",
+      "Vite"
+    ],
+    "card": {
+      "title": {
+        "es": "Shot & Cheer",
+        "en": "Shot & Cheer"
+      },
+      "description": {
+        "es": "Embocale el agua en la boca",
+        "en": "Land the water in their mouth"
+      },
+      "stack": [
+        "MediaPipe",
+        "Three.js",
+        "React"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/mask-game.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "El juego en una tablet horizontal: Ángela con una máscara dorada de plumas rojas, con la boca abierta, y una pistola de agua de juguete que le apunta el chorro a la boca",
+          "en": "The game on a tablet held sideways: Ángela wearing a golden mask with red feathers, mouth open, and a toy water gun aiming the jet at her mouth"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/mask-game.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El juego en una tablet horizontal: Ángela con una máscara dorada de plumas rojas, con la boca abierta, y una pistola de agua de juguete que le apunta el chorro a la boca",
+            "en": "The game on a tablet held sideways: Ángela wearing a golden mask with red feathers, mouth open, and a toy water gun aiming the jet at her mouth"
+          }
+        },
+        {
+          "file": "images/projects/mask-game-hit.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El momento del acierto: la máscara se pone verde y aparece «HIT +100»",
+            "en": "The moment of a hit: the mask turns green and “HIT +100” appears"
+          }
+        },
+        {
+          "file": "images/projects/mask-game-masks.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La máscara dorada con la boca cerrada y el aviso «OPEN MOUTH -50», la malla verde, la máscara naranja hecha con código y el final, «Cheers champion», con 600 puntos",
+            "en": "The golden mask with its mouth closed and the notice “OPEN MOUTH -50”, the green mesh, the orange mask made with code and the ending, “Cheers champion”, with 600 points"
+          }
+        }
+      ]
+    },
+    "links": [
+      {
+        "kind": "demo",
+        "label": {
+          "es": "Probarlo con tu cámara",
+          "en": "Try it with your camera"
+        },
+        "url": "https://meetings-genosha.s3.amazonaws.com/ar-face-mask/index.html"
+      }
+    ]
+  },
+  {
     "id": "3d-window",
     "slug": "3d-off-axis-window",
     "status": "published",
