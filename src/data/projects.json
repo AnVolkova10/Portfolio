@@ -3454,6 +3454,94 @@
     ]
   },
   {
+    "id": "football-lab",
+    "slug": "football-lab",
+    "status": "published",
+    "category": "lab",
+    "featured": false,
+    "order": 2,
+    "date": "2026-11",
+    "aiAssisted": false,
+    "title": {
+      "es": "Fútbol Lab — La cámara cuenta tus jueguitos",
+      "en": "Football Lab — The Camera Counts Your Kick-ups"
+    },
+    "summary": {
+      "es": "Un prototipo que mira un video o la cámara, sigue el cuerpo y la pelota, y les pone puntaje a tus jugadas. Cuenta jueguitos con el pie y con la cabeza, giros y frenadas, y los segundos que sostenés la pelota en la cabeza. Todo se analiza en el navegador: el video no se sube a ningún lado. Arrancó en Replit, con una primera versión de otra persona que contaba jueguitos. Yo seguí con el motor: comparé varios modelos para encontrar la pelota, sumé las otras jugadas, los cinco juegos y un laboratorio para medir cuándo acierta y cuándo se equivoca. El modelo que mejor ve la pelota todavía es lento para jugar en vivo en muchos equipos. Era para una campaña que al final no se hizo. En las imágenes, las personas están difuminadas a propósito.",
+      "en": "A prototype that watches a video or the camera, follows the body and the ball, and scores your moves. It counts kick-ups with the foot and with the head, turns and stops, and the seconds you hold the ball on your head. Everything is analysed in the browser: the video is not uploaded anywhere. It started in Replit, with a first version by someone else that counted kick-ups. I carried on with the engine: I compared several models to find the ball, added the other moves, the five games and a laboratory to measure when it gets it right and when it does not. The model that sees the ball best is still slow for live play on many machines. It was for a campaign that did not happen in the end. In the pictures, the people are blurred on purpose."
+    },
+    "role": {
+      "es": "Desarrolladora Frontend",
+      "en": "Frontend Developer"
+    },
+    "stack": [
+      "React 19",
+      "TypeScript",
+      "TensorFlow.js",
+      "ONNX Runtime Web",
+      "WebGPU",
+      "MoveNet",
+      "RF-DETR",
+      "Web Workers",
+      "Vite"
+    ],
+    "card": {
+      "title": {
+        "es": "Fútbol Lab",
+        "en": "Football Lab"
+      },
+      "description": {
+        "es": "La cámara cuenta tus jueguitos",
+        "en": "The camera counts your kick-ups"
+      },
+      "stack": [
+        "React 19",
+        "TensorFlow.js",
+        "WebGPU"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/football-lab.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "El juego de jueguitos en una notebook: una persona difuminada, con el esqueleto que detecta el motor dibujado encima y la pelota marcada, 50 puntos; al lado, el juego de sostener la pelota en un celular",
+          "en": "The kick-up game on a laptop: a blurred person with the skeleton the engine detects drawn on top and the ball marked, 50 points; beside it, the ball-holding game on a phone"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/football-lab.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El juego de jueguitos en una notebook: una persona difuminada, con el esqueleto que detecta el motor dibujado encima y la pelota marcada, 50 puntos; al lado, el juego de sostener la pelota en un celular",
+            "en": "The kick-up game on a laptop: a blurred person with the skeleton the engine detects drawn on top and the ball marked, 50 points; beside it, the ball-holding game on a phone"
+          }
+        },
+        {
+          "file": "images/projects/football-lab-games.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La pantalla de inicio, «Probá el motor, sin vueltas», con los cinco juegos y el laboratorio",
+            "en": "The home screen, in Spanish, with the five games and the laboratory"
+          }
+        },
+        {
+          "file": "images/projects/football-lab-phones.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Tres pantallas en el celular: el inicio, el juego de sostener la pelota en la cabeza con 30 puntos y el de control con 75",
+            "en": "Three screens on the phone: the home, the game of holding the ball on your head with 30 points and the control game with 75"
+          }
+        }
+      ]
+    }
+  },
+  {
     "id": "genoshi-live-director",
     "slug": "genoshi-live-director",
     "status": "published",
@@ -3467,8 +3555,8 @@
       "en": "Genoshi Live Director — An Avatar in the Video Call"
     },
     "summary": {
-      "es": "Genoshi es el gato rosa de Genosha, y con esta herramienta entra a una videollamada como un participante más: escucha, ve lo que pasa y contesta con su voz. Parte de un proyecto público de Runway, hecho por Yining Shi, que ya sumaba un avatar a la reunión. Sobre esa base hice la consola para dirigirlo en vivo: desde un panel privado, que no se ve en la llamada, le paso una indicación para su próxima intervención o un contexto que se mantiene. También trabajé el acceso con clave, el inicio y el cierre de cada sesión y las pruebas. Está preparado para Meet, Zoom y Teams; lo probamos en una Meet y funcionó. La misma idea la usamos con otro personaje, un mecánico, para un cliente. La imagen de la videollamada es una recreación.",
-      "en": "Genoshi is the pink cat of Genosha, and with this tool it joins a video call as one more participant: it listens, sees what is going on and answers with its own voice. It starts from a public project by Runway, made by Yining Shi, that already added an avatar to the meeting. On top of that I made the console to direct it live: from a private panel, not visible in the call, I send it a direction for its next turn or a context that stays on. I also worked on the access with a key, the start and end of each session and the tests. It is prepared for Meet, Zoom and Teams; we tried it in a Meet call and it worked. We used the same idea with another character, a mechanic, for a client. The picture of the video call is a mock-up."
+      "es": "Genoshi es el gato rosa de Genosha, y con esta herramienta entra a una videollamada como un participante más: escucha, ve lo que pasa y contesta con su voz. Parte de un proyecto público de Runway, hecho por Yining Shi, que ya sumaba un avatar a la reunión. Sobre esa base hice la consola para dirigirlo en vivo: desde un panel privado, que no se ve en la llamada, le paso una indicación para su próxima intervención o un contexto que se mantiene. También trabajé el acceso con clave, el inicio y el cierre de cada sesión y las pruebas. Está preparado para Meet, Zoom y Teams; lo probamos en una Meet y funcionó. También hice la versión con otro personaje, un mecánico, para un cliente. La imagen de la videollamada es una recreación.",
+      "en": "Genoshi is the pink cat of Genosha, and with this tool it joins a video call as one more participant: it listens, sees what is going on and answers with its own voice. It starts from a public project by Runway, made by Yining Shi, that already added an avatar to the meeting. On top of that I made the console to direct it live: from a private panel, not visible in the call, I send it a direction for its next turn or a context that stays on. I also worked on the access with a key, the start and end of each session and the tests. It is prepared for Meet, Zoom and Teams; we tried it in a Meet call and it worked. I also made the version with another character, a mechanic, for a client. The picture of the video call is a mock-up."
     },
     "role": {
       "es": "Desarrolladora Full Stack",
