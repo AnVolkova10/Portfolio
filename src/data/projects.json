@@ -3454,6 +3454,109 @@
     ]
   },
   {
+    "id": "3d-window",
+    "slug": "3d-off-axis-window",
+    "status": "published",
+    "category": "lab",
+    "featured": false,
+    "order": 10,
+    "date": "2026-01",
+    "aiAssisted": false,
+    "title": {
+      "es": "Ventana 3D — La perspectiva sigue a tu cabeza",
+      "en": "3D Window — The Perspective Follows Your Head"
+    },
+    "summary": {
+      "es": "La cámara sigue tu cabeza y la perspectiva cambia con vos, como si la pantalla fuera una ventana con algo adentro. La hice sola, en una semana de enero de 2026, y es de mis preferidas. Tiene cinco escenas con sorpresas: la Tierra gira cuando te movés, al lado del corazón aparecen figuras distintas según el lado, el reloj te señala sus partes, una masa violeta refleja tu cara y la cueva tiene un cartel que solo ves si te agachás. Si te acercás, todo crece; en el celular, alcanza con inclinarlo. Los modelos son de Sketchfab: la Tierra, de JanesBT; el corazón, de neshallads; el reloj, de polyman (CC BY), y la cueva, de STUDIO DUCKBILL (CC BY-NC).",
+      "en": "The camera follows your head and the perspective changes with you, as if the screen were a window with something inside. I made it on my own, in a week of January 2026, and it is one of my favourites. It has five scenes with surprises: the Earth turns when you move, different shapes appear beside the heart depending on the side, the watch points out its parts, a violet blob reflects your face and the cave has a sign you only see if you crouch. If you come closer, everything grows; on a phone, tilting it is enough. The models are from Sketchfab: the Earth, by JanesBT; the heart, by neshallads; the watch, by polyman (CC BY), and the cave, by STUDIO DUCKBILL (CC BY-NC)."
+    },
+    "role": {
+      "es": "Desarrolladora Frontend",
+      "en": "Frontend Developer"
+    },
+    "stack": [
+      "Three.js",
+      "React Three Fiber",
+      "MediaPipe",
+      "React 19",
+      "JavaScript",
+      "Vite"
+    ],
+    "card": {
+      "title": {
+        "es": "Ventana 3D",
+        "en": "3D Window"
+      },
+      "description": {
+        "es": "La perspectiva sigue a tu cabeza",
+        "en": "The perspective follows your head"
+      },
+      "stack": [
+        "Three.js",
+        "MediaPipe",
+        "React"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/3d-window.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "La Tierra sale de la pantalla de una notebook, que muestra una habitación de líneas azules; las líneas siguen afuera, en el fondo",
+          "en": "The Earth comes out of a laptop’s screen, which shows a room of blue lines; the lines go on outside, in the background"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/3d-window.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La Tierra sale de la pantalla de una notebook, que muestra una habitación de líneas azules; las líneas siguen afuera, en el fondo",
+            "en": "The Earth comes out of a laptop’s screen, which shows a room of blue lines; the lines go on outside, in the background"
+          }
+        },
+        {
+          "file": "images/projects/3d-window-viewpoints.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La misma escena desde tres lugares: con la cabeza a la izquierda, en el centro y a la derecha, la habitación cambia de ángulo y la Tierra muestra otra cara",
+            "en": "The same scene from three places: with the head on the left, in the centre and on the right, the room changes its angle and the Earth shows another side"
+          }
+        },
+        {
+          "file": "images/projects/3d-window-secrets.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Cuatro sorpresas: el nudo que aparece junto al corazón, la etiqueta del reloj, la cara de Ángela reflejada en la masa violeta y el cartel «The Cave» en el cielo",
+            "en": "Four surprises: the knot that appears beside the heart, the label on the watch, Ángela’s face reflected in the violet blob and the sign “The Cave” in the sky"
+          }
+        }
+      ]
+    },
+    "links": [
+      {
+        "kind": "video",
+        "label": {
+          "es": "Video de la demo",
+          "en": "Demo video"
+        },
+        "url": "https://drive.google.com/file/d/1Kn0qFdLklLAbPDcvabmicNCl8VXbWKuC/view"
+      },
+      {
+        "kind": "demo",
+        "label": {
+          "es": "Probarla con tu cámara",
+          "en": "Try it with your camera"
+        },
+        "url": "https://meetings-genosha.s3.amazonaws.com/3d-off-axis/index.html"
+      }
+    ]
+  },
+  {
     "id": "ar-portals",
     "slug": "ar-portals",
     "status": "published",
