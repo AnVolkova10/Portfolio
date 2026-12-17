@@ -3454,6 +3454,73 @@
     ]
   },
   {
+    "id": "jersey-try-on",
+    "slug": "ai-jersey-try-on",
+    "status": "published",
+    "category": "lab",
+    "featured": false,
+    "order": 14,
+    "date": "2025-09",
+    "aiAssisted": true,
+    "aiUsage": {
+      "agents": [
+        {
+          "tool": "Replit",
+          "model": "Agent"
+        }
+      ],
+      "purpose": {
+        "es": "Desarrollo del prototipo completo, a partir de nuestras indicaciones.",
+        "en": "Development of the whole prototype, following our instructions."
+      }
+    },
+    "title": {
+      "es": "Probador de camisetas — Te las probás con una foto",
+      "en": "Jersey Try-On — You Try Them On with a Photo"
+    },
+    "summary": {
+      "es": "Un prototipo para actualizar el espejo de camisetas de un museo de fútbol: elegís una camiseta del catálogo, te sacás una foto o subís una, y la IA te devuelve un retrato con la camiseta puesta. Lo armamos en septiembre de 2025 en Replit, con su agente, sobre Flask y el modelo de imágenes de Gemini. Yo hice las pruebas, con camisetas de distintas épocas y fotos muy distintas: la cara tenía que seguir siendo la de la persona, y la camiseta, la elegida, con su escudo y sus detalles. Los resultados fueron buenos, pero quedó en prototipo.",
+      "en": "A prototype to update the jersey mirror of a football museum: you pick a jersey from the catalogue, take a photo or upload one, and the AI gives you back a portrait wearing it. We put it together in September 2025 on Replit, with its agent, using Flask and Gemini’s image model. I did the testing, with jerseys from different periods and very different photos: the face had to stay the person’s own, and the jersey had to be the chosen one, with its crest and its details. The results were good, but it stayed a prototype."
+    },
+    "role": {
+      "es": "Desarrollo y pruebas del prototipo",
+      "en": "Prototype Development & Testing"
+    },
+    "stack": [
+      "Python",
+      "Flask",
+      "JavaScript",
+      "Gemini API",
+      "Replit"
+    ],
+    "card": {
+      "title": {
+        "es": "Probador de camisetas",
+        "en": "Jersey Try-On"
+      },
+      "description": {
+        "es": "Te las probás con una foto",
+        "en": "You try them on with a photo"
+      },
+      "stack": [
+        "Gemini API",
+        "Python",
+        "JavaScript"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/jersey-try-on.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "El probador en una notebook, con un carrusel de cinco camisetas, la argentina suplente de 1993 al centro y los botones «Seleccionar imagen» y «Sacar una foto», entre dos cortinas amarillas de probador",
+          "en": "The try-on page on a laptop, with a carousel of five jerseys, Argentina’s 1993 away one in the middle and the buttons to choose or take a photo, between two yellow fitting-room curtains"
+        }
+      }
+    }
+  },
+  {
     "id": "plazoleta",
     "slug": "plazoleta",
     "status": "published",
