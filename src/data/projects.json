@@ -3531,12 +3531,116 @@
     },
     "links": [
       {
+        "kind": "video",
+        "label": {
+          "es": "Video de la demo",
+          "en": "Demo video"
+        },
+        "url": "https://drive.google.com/file/d/1by7L7mSb1F1Pc1CHZUgD__25JWTpoEL8/view"
+      },
+      {
         "kind": "repository",
         "label": {
           "es": "Código del primer portal",
           "en": "Code of the first portal"
         },
         "url": "https://github.com/AnVolkova10/PortalAR"
+      }
+    ]
+  },
+  {
+    "id": "custom-ads",
+    "slug": "custom-ads-smart-billboard",
+    "status": "published",
+    "category": "lab",
+    "featured": false,
+    "order": 11,
+    "date": "2025-12",
+    "aiAssisted": false,
+    "title": {
+      "es": "Custom Ads — Un cartel que te habla solo a vos",
+      "en": "Custom Ads — A Billboard That Speaks Only to You"
+    },
+    "summary": {
+      "es": "Un prototipo de cartel digital para una marca. La cámara detecta a quien tiene adelante, la IA describe la escena en vivo y, con esa descripción, el cartel elige un producto y arma el aviso, con un QR para comprarlo. Si venís de jugar al fútbol, te ofrece una botella térmica. Los modelos que detectan y describen funcionan en el navegador, a partir de un ejemplo abierto de Hugging Face; el producto lo elige un servidor en Python, que hizo otra persona del equipo. Yo hice el frontend, las conexiones entre las partes y varios arreglos.",
+      "en": "A digital billboard prototype for a brand. The camera detects whoever is in front, the AI describes the scene live and, from that description, the billboard picks a product and puts the ad together, with a QR code to buy it. If you have just been playing football, it offers you a sports bottle. The models that detect and describe run in the browser, starting from an open Hugging Face example; the product is chosen by a Python server, built by someone else on the team. I made the frontend, the connections between the parts and several fixes."
+    },
+    "role": {
+      "es": "Desarrolladora Frontend",
+      "en": "Frontend Developer"
+    },
+    "stack": [
+      "React 19",
+      "TypeScript",
+      "TensorFlow.js",
+      "Transformers.js",
+      "WebGPU",
+      "Tailwind CSS",
+      "Vite"
+    ],
+    "card": {
+      "title": {
+        "es": "Custom Ads",
+        "en": "Custom Ads"
+      },
+      "description": {
+        "es": "Un cartel que te habla solo a vos",
+        "en": "A billboard that speaks only to you"
+      },
+      "stack": [
+        "React",
+        "TensorFlow.js",
+        "WebGPU"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/custom-ads.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "Las dos pantallas del cartel: atrás, la cámara detecta a Ángela jugando al fútbol y la IA describe la escena; adelante, el aviso de una botella térmica, «La hidratación no espera. Vos tampoco deberías.»",
+          "en": "The billboard’s two screens: behind, the camera detects Ángela playing football and the AI describes the scene; in front, the ad for a sports bottle, “Hydration doesn’t wait. Neither should you.”, in Spanish"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/custom-ads.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Las dos pantallas del cartel: atrás, la cámara detecta a Ángela jugando al fútbol y la IA describe la escena; adelante, el aviso de una botella térmica, «La hidratación no espera. Vos tampoco deberías.»",
+            "en": "The billboard’s two screens: behind, the camera detects Ángela playing football and the AI describes the scene; in front, the ad for a sports bottle, “Hydration doesn’t wait. Neither should you.”, in Spanish"
+          }
+        },
+        {
+          "file": "images/projects/custom-ads-scan.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El escaneo en una notebook: un recuadro amarillo alrededor de Ángela y, al costado, la descripción de la escena",
+            "en": "The scan on a laptop: a yellow box around Ángela and, beside it, the description of the scene, in Spanish"
+          }
+        },
+        {
+          "file": "images/projects/custom-ads-ad.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El aviso en una notebook, con el producto, el precio, un QR y el tiempo que queda",
+            "en": "The ad on a laptop, with the product, the price, a QR code and the time left, in Spanish"
+          }
+        }
+      ]
+    },
+    "links": [
+      {
+        "kind": "video",
+        "label": {
+          "es": "Video de la demo",
+          "en": "Demo video"
+        },
+        "url": "https://drive.google.com/file/d/1swAcbS8QqJONqtKKvhrgmpg3TgpUzlyv/view"
       }
     ]
   },
