@@ -3454,6 +3454,90 @@
     ]
   },
   {
+    "id": "plazoleta",
+    "slug": "plazoleta",
+    "status": "published",
+    "category": "lab",
+    "featured": false,
+    "order": 15,
+    "date": "2023-04",
+    "aiAssisted": false,
+    "title": {
+      "es": "Plazoleta — El cuaderno web de un corto",
+      "en": "Plazoleta — The Web Notebook of a Short Film"
+    },
+    "summary": {
+      "es": "El sitio del primer intento de mi corto de tesis, en la carrera de Artes Audiovisuales de la UNLP. Plazoleta era una historia de ciencia ficción: una pareja discute en una plaza de La Plata y el momento empieza a repetirse. Lo armé en marzo y abril de 2023 con Docusaurus, una herramienta para escribir documentación, para probarla con algo mío: un blog y la carpeta de la tesis, con la idea, las películas de referencia con anotaciones minuto a minuto y mis trabajos anteriores. Después terminé haciendo otro corto, pero el cuaderno quedó.",
+      "en": "The site for the first attempt at my thesis short film, in the Audiovisual Arts degree at UNLP. Plazoleta was a science fiction story: a couple argues in a square in La Plata and the moment starts to repeat itself. I put it together in March and April 2023 with Docusaurus, a tool for writing documentation, to try it out on something of my own: a blog and the thesis folder, with the idea, the reference films with minute-by-minute notes and my earlier work. In the end I made a different short film, but the notebook remains."
+    },
+    "role": {
+      "es": "Autora y desarrolladora",
+      "en": "Author and Developer"
+    },
+    "stack": [
+      "Docusaurus 2",
+      "React 17",
+      "Markdown",
+      "CSS"
+    ],
+    "card": {
+      "title": {
+        "es": "Plazoleta",
+        "en": "Plazoleta"
+      },
+      "description": {
+        "es": "El cuaderno web de un corto",
+        "en": "The web notebook of a short film"
+      },
+      "stack": [
+        "Docusaurus",
+        "React",
+        "Markdown"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/plazoleta.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "El inicio del sitio en una notebook, «Plazoleta, un cortometraje de Ángela Curzi», sobre una plaza dibujada que se repite en espejo; adelante, un celular con la lista de películas de referencia",
+          "en": "The home page on a laptop, “Plazoleta, a short film by Ángela Curzi”, in Spanish, on a drawn square repeated as in a mirror; in front, a phone with the list of reference films"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/plazoleta.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El inicio del sitio en una notebook, «Plazoleta, un cortometraje de Ángela Curzi», sobre una plaza dibujada que se repite en espejo; adelante, un celular con la lista de películas de referencia",
+            "en": "The home page on a laptop, “Plazoleta, a short film by Ángela Curzi”, in Spanish, on a drawn square repeated as in a mirror; in front, a phone with the list of reference films"
+          }
+        },
+        {
+          "file": "images/projects/plazoleta-idea.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "La página «Idea» en modo oscuro, que cuenta la historia del corto, con el índice del trabajo al costado",
+            "en": "The “Idea” page in dark mode, telling the story of the short film in Spanish, with the contents on the side"
+          }
+        }
+      ]
+    },
+    "links": [
+      {
+        "kind": "site",
+        "url": "https://plazoleta-puce.vercel.app/"
+      },
+      {
+        "kind": "repository",
+        "url": "https://github.com/AnVolkova10/plazoleta"
+      }
+    ]
+  },
+  {
     "id": "first-portfolio",
     "slug": "first-portfolio",
     "status": "published",
