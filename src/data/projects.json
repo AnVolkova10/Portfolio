@@ -3467,8 +3467,8 @@
       "en": "Chat Arcade — The Chat Plays the Game"
     },
     "summary": {
-      "es": "Minijuegos para un stream de Twitch que se juegan escribiendo en el chat. El principal es Laberinto, una aventura de 8 bits con piedras para mover, un puente, un cofre, un monstruo y una llave. Cada mensaje puede mover al personaje o contar como voto: cada pocos segundos gana el comando más pedido. Eric Priemer hizo la primera prueba, con el servidor que lee el chat y el conteo de votos; sobre esa base hice el selector de juegos y todo el Laberinto, con los dibujos, los sonidos y el marcador de votos. Escondí dos easter eggs: si el chat encuentra los lentes de sol y vota ponérselos, suena un rickroll de 8 bits. Es un prototipo de julio y agosto de 2026.",
-      "en": "Minigames for a Twitch stream, played by typing in the chat. The main one is Laberinto, an 8-bit adventure with rocks to move, a bridge, a chest, a monster and a key. Each message can move the character or count as a vote: every few seconds the most requested command wins. Eric Priemer made the first test, with the server that reads the chat and the vote count; on top of that I made the game selector and the whole maze, with its drawings, its sounds and the vote display. I hid two easter eggs: if the chat finds the sunglasses and votes to put them on, an 8-bit rickroll plays. It is a prototype from July and August 2026."
+      "es": "Minijuegos para un stream de Twitch que se juegan escribiendo en el chat. El principal es Laberinto, una aventura de 8 bits con piedras para mover, un puente, un cofre, un monstruo y una llave. Cada mensaje puede mover al personaje o contar como voto: cada pocos segundos gana el comando más pedido. Eric Priemer hizo la primera prueba, con el servidor que lee el chat y el conteo de votos; sobre esa base hice el selector de juegos y todo el Laberinto, con los dibujos, los sonidos y el marcador de votos. Escondí dos easter eggs: si el chat encuentra los lentes de sol y vota ponérselos, suena un rickroll de 8 bits. Es un prototipo de julio y agosto de 2026: no llegó a salir en un stream, y la imagen del canal es una recreación.",
+      "en": "Minigames for a Twitch stream, played by typing in the chat. The main one is Laberinto, an 8-bit adventure with rocks to move, a bridge, a chest, a monster and a key. Each message can move the character or count as a vote: every few seconds the most requested command wins. Eric Priemer made the first test, with the server that reads the chat and the vote count; on top of that I made the game selector and the whole maze, with its drawings, its sounds and the vote display. I hid two easter eggs: if the chat finds the sunglasses and votes to put them on, an 8-bit rickroll plays. It is a prototype from July and August 2026: it was never used on a live stream, and the picture of the channel is a mock-up."
     },
     "role": {
       "es": "Desarrolladora Frontend",
@@ -3505,8 +3505,8 @@
         "width": 1557,
         "height": 1140,
         "alt": {
-          "es": "El laberinto de 8 bits en una notebook: el personaje, con la espada, frente al monstruo rojo, y abajo los votos del chat, dos por usar y uno por mirar",
-          "en": "The 8-bit maze on a laptop: the character, holding the sword, facing the red monster, and below the votes of the chat, two for use and one for look"
+          "es": "Dos pantallas del juego: el inicio, «Start Game» en letras pixeladas, y delante el laberinto de 8 bits, con el personaje frente al monstruo rojo y los votos del chat abajo",
+          "en": "Two screens of the game: the start, “Start Game” in pixel letters, and in front the 8-bit maze, with the character facing the red monster and the votes of the chat below"
         }
       },
       "gallery": [
@@ -3515,8 +3515,17 @@
           "width": 1557,
           "height": 1140,
           "alt": {
-            "es": "El laberinto de 8 bits en una notebook: el personaje, con la espada, frente al monstruo rojo, y abajo los votos del chat, dos por usar y uno por mirar",
-            "en": "The 8-bit maze on a laptop: the character, holding the sword, facing the red monster, and below the votes of the chat, two for use and one for look"
+            "es": "Dos pantallas del juego: el inicio, «Start Game» en letras pixeladas, y delante el laberinto de 8 bits, con el personaje frente al monstruo rojo y los votos del chat abajo",
+            "en": "Two screens of the game: the start, “Start Game” in pixel letters, and in front the 8-bit maze, with the character facing the red monster and the votes of the chat below"
+          }
+        },
+        {
+          "file": "images/projects/chat-arcade-channel.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Recreación de cómo se vería en un canal de Twitch: el laberinto en el reproductor y, al costado, el chat escribiendo los comandos",
+            "en": "A mock-up of how it would look on a Twitch channel: the maze in the player and, beside it, the chat typing the commands"
           }
         },
         {
@@ -3526,15 +3535,6 @@
           "alt": {
             "es": "El easter egg de cerca: el personaje con los lentes de sol puestos, entre la llave y la piedra tallada que tiene cara",
             "en": "The easter egg up close: the character wearing the sunglasses, between the key and the carved stone that has a face"
-          }
-        },
-        {
-          "file": "images/projects/chat-arcade-start.jpg",
-          "width": 1557,
-          "height": 1140,
-          "alt": {
-            "es": "La pantalla de inicio, «Start Game» en letras pixeladas, con los dos juegos y lo que hay que escribir en el chat para elegirlos",
-            "en": "The start screen, “Start Game” in pixel letters, with the two games and what to type in the chat to choose them"
           }
         }
       ]
