@@ -3454,6 +3454,96 @@
     ]
   },
   {
+    "id": "ai-scalp-expert",
+    "slug": "ai-scalp-expert",
+    "status": "published",
+    "category": "lab",
+    "featured": false,
+    "order": 13,
+    "date": "2025-04",
+    "aiAssisted": true,
+    "aiUsage": {
+      "agents": [
+        {
+          "tool": "Replit",
+          "model": "Agent"
+        }
+      ],
+      "purpose": {
+        "es": "Desarrollo del prototipo, a partir de las indicaciones del equipo.",
+        "en": "Development of the prototype, following the team’s instructions."
+      }
+    },
+    "title": {
+      "es": "Experto capilar con IA — Una foto y te recomienda el shampoo",
+      "en": "AI Scalp Expert — One Photo and It Suggests a Shampoo"
+    },
+    "summary": {
+      "es": "Un prototipo de 2025 para una marca de shampoo. Subís una foto de tu cuero cabelludo y la IA, con GPT-4o, te cuenta cómo está, si hay caspa y de qué tipo, qué producto te conviene y cada cuánto usarlo. Si la foto no sirve, explica cómo sacarla mejor; si el caso parece médico, no recomienda nada y sugiere una consulta. Me sumé sobre una muy buena base y trabajé en la versión para celular y sus ajustes: la animación del análisis, el mensaje para compartir y las métricas. Funcionó muy bien, y quedó en prototipo.",
+      "en": "A 2025 prototype for a shampoo brand. You upload a photo of your scalp and the AI, with GPT-4o, tells you how it looks, whether there is dandruff and of what kind, which product suits you and how often to use it. If the photo is no good, it explains how to take a better one; if the case looks medical, it recommends nothing and suggests seeing a professional. I joined on top of a very good base and worked on the phone version and its adjustments: the analysis animation, the share message and the analytics. It worked very well, and it stayed a prototype."
+    },
+    "role": {
+      "es": "Desarrolladora Frontend",
+      "en": "Frontend Developer"
+    },
+    "stack": [
+      "JavaScript",
+      "Tailwind CSS",
+      "OpenAI API",
+      "Python",
+      "Flask",
+      "Lottie",
+      "Google Analytics",
+      "Replit"
+    ],
+    "card": {
+      "title": {
+        "es": "Experto capilar con IA",
+        "en": "AI Scalp Expert"
+      },
+      "description": {
+        "es": "Una foto y te recomienda el shampoo",
+        "en": "One photo and it suggests a shampoo"
+      },
+      "stack": [
+        "OpenAI API",
+        "JavaScript",
+        "Tailwind CSS"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/ai-scalp-expert.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "Tres celulares con el analizador: la foto del cuero cabelludo lista para analizar, el resultado con un shampoo recomendado y el detalle del análisis",
+          "en": "Three phones with the analyser: the scalp photo ready to be analysed, the result with a recommended shampoo and the details of the analysis, in Spanish"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/ai-scalp-expert.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Tres celulares con el analizador: la foto del cuero cabelludo lista para analizar, el resultado con un shampoo recomendado y el detalle del análisis",
+            "en": "Three phones with the analyser: the scalp photo ready to be analysed, the result with a recommended shampoo and the details of the analysis, in Spanish"
+          }
+        },
+        {
+          "file": "images/projects/ai-scalp-expert-advice.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Tres celulares: el inicio, con los consejos para sacar la foto; el aviso de que la imagen no es válida, y la recomendación de visitar a un profesional de la salud",
+            "en": "Three phones: the start, with tips for taking the photo; the notice that the picture is not valid, and the advice to visit a health professional, in Spanish"
+          }
+        }
+      ]
+    }
+  },
+  {
     "id": "jersey-try-on",
     "slug": "ai-jersey-try-on",
     "status": "published",
@@ -3514,13 +3604,22 @@
         "width": 1557,
         "height": 1140,
         "alt": {
-          "es": "El probador en una notebook, con un carrusel de cinco camisetas, la argentina suplente de 1993 al centro y los botones «Seleccionar imagen» y «Sacar una foto»",
-          "en": "The try-on page on a laptop, with a carousel of five jerseys, Argentina’s 1993 away one in the middle and the buttons to choose or take a photo, in Spanish"
+          "es": "Una foto de Ángela jugando al fútbol con pechera verde, más una camiseta suplente de Argentina con rombos, igual a Ángela con esa camiseta puesta",
+          "en": "A photo of Ángela playing football in a green bib, plus an Argentina away jersey with a diamond pattern, equals Ángela wearing that jersey"
         }
       },
       "gallery": [
         {
           "file": "images/projects/jersey-try-on.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una foto de Ángela jugando al fútbol con pechera verde, más una camiseta suplente de Argentina con rombos, igual a Ángela con esa camiseta puesta",
+            "en": "A photo of Ángela playing football in a green bib, plus an Argentina away jersey with a diamond pattern, equals Ángela wearing that jersey"
+          }
+        },
+        {
+          "file": "images/projects/jersey-try-on-catalogue.jpg",
           "width": 1557,
           "height": 1140,
           "alt": {
@@ -3535,15 +3634,6 @@
           "alt": {
             "es": "El resultado en la página: el retrato con la camiseta puesta y los botones para descargarlo, elegir otra foto o sacar una nueva",
             "en": "The result on the page: the portrait wearing the jersey and the buttons to download it, choose another photo or take a new one"
-          }
-        },
-        {
-          "file": "images/projects/jersey-try-on-before-after.jpg",
-          "width": 1557,
-          "height": 1140,
-          "alt": {
-            "es": "Una foto de Ángela jugando al fútbol con pechera verde, más una camiseta suplente de Argentina con rombos, igual a Ángela con esa camiseta puesta",
-            "en": "A photo of Ángela playing football in a green bib, plus an Argentina away jersey with a diamond pattern, equals Ángela wearing that jersey"
           }
         }
       ]
