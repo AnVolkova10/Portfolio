@@ -13,7 +13,8 @@ const rumbleOf = (audio: BaseAudioContext): AudioBuffer => {
   for (let index = 0; index < samples.length; index += 1) {
     // Each sample stays near the one before: the hiss goes, the rumble stays.
     last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
-    samples[index] = last * 2.8;
+    // Kept low: a purr is heard from close, not across the room.
+    samples[index] = last * 1.2;
   }
 
   return buffer;

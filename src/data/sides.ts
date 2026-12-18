@@ -70,6 +70,11 @@ export const sideUi = {
     es: 'Ravenna, una gata negra de ojos amarillos',
     en: 'Ravenna, a black cat with yellow eyes',
   },
+  /** Under the cat written in code: what is typed becomes her letters. */
+  catType: {
+    es: 'escribí algo',
+    en: 'type something',
+  },
   stillsAlt: {
     es: 'Fotos de Más allá del código: fútbol, juegos de mesa, rol y cine',
     en: 'Pictures from Beyond code: football, board games, role-playing and film',

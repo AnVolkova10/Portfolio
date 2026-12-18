@@ -104,7 +104,10 @@ const HeroPanel = ({ id }: { id: Side }) => {
         </div>
         <div className='hero__visual'>
           {id === 'code' ? (
-            <Ravenna label={sideUi.catAlt[locale]} />
+            <Ravenna
+              label={sideUi.catAlt[locale]}
+              typeHint={sideUi.catType[locale]}
+            />
           ) : (
             <HeroStills
               pictures={beyondStills.map(resolvePublicAsset)}

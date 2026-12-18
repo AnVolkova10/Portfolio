@@ -1,34 +1,49 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { playPurr } from './purr';
 import { Ravenna } from './Ravenna';
 
-/** Whether the device of the test can draw her 3D look. */
-const device = { draws: true };
+// Her late looks need a graphics card: here each is only a mark of where it
+// goes, that says at once whether this device could draw it.
+const { device, standIn } = vi.hoisted(() => {
+  /** Which of her late looks the device of the test can draw. */
+  const device = { solid: true, particles: true, code: true };
+  const standIn = (name: keyof typeof device) => async () => {
+    const { useEffect } = await import('react');
+    const Look = ({
+      active,
+      onSettled,
+      onPlay,
+    }: {
+      active: boolean;
+      onSettled: (drawn: boolean) => void;
+      onPlay?: () => void;
+    }) => {
+      useEffect(() => onSettled(device[name]), [onSettled]);
 
-// Her 3D look needs a graphics card: here it is only a mark of where it
-// goes, that says at once whether it could be drawn.
-vi.mock('./RavennaSolid', () => {
-  const Solid = ({
-    active,
-    onSettled,
-  }: {
-    active: boolean;
-    onSettled: (drawn: boolean) => void;
-  }) => {
-    useEffect(() => onSettled(device.draws), [onSettled]);
+      return (
+        <div data-testid={name} data-active={active}>
+          {onPlay && (
+            <button type='button' data-testid='type' onClick={onPlay} />
+          )}
+        </div>
+      );
+    };
 
-    return <div data-testid='solid' data-active={active} />;
+    return { default: Look };
   };
 
-  return { default: Solid };
+  return { device, standIn };
 });
+
+vi.mock('./RavennaSolid', standIn('solid'));
+vi.mock('./RavennaParticles', standIn('particles'));
+vi.mock('./RavennaCode', standIn('code'));
 
 // Her purr is a sound: here it is enough to know it was asked for.
 vi.mock('./purr', () => ({ playPurr: vi.fn() }));
 
-const show = () => render(<Ravenna label='Ravenna' />);
+const show = () => render(<Ravenna label='Ravenna' typeHint='type' />);
 /** The tests run as if less motion had been asked for; these ones do not. */
 const allowMotion = () =>
   vi
@@ -44,7 +59,7 @@ const wait = async (ms: number) => {
     await vi.advanceTimersByTimeAsync(ms);
   });
 };
-/** Her 3D look is asked for after the page, and takes a moment to come. */
+/** Her late looks are asked for after the page, and take a moment to come. */
 const solidArrives = async () => {
   await wait(600);
   await vi.dynamicImportSettled();
@@ -54,7 +69,8 @@ const solidArrives = async () => {
 describe('Ravenna', () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    device.draws = true;
+    Object.assign(device, { solid: true, particles: true, code: true });
+    vi.mocked(playPurr).mockClear();
   });
 
   afterEach(() => {
@@ -77,22 +93,51 @@ describe('Ravenna', () => {
     await solidArrives();
     expect(screen.getByTestId('solid')).toBeInTheDocument();
 
-    await wait(3000);
-    expect(look(container)).toBe('solid');
-    await wait(3000);
-    expect(look(container)).toBe('pixel');
-    await wait(3000);
-    expect(look(container)).toBe('solid');
+    for (const next of ['solid', 'particles', 'code', 'pixel', 'solid']) {
+      await wait(3000);
+      expect(look(container)).toBe(next);
+    }
   });
 
-  it('skips the 3D look on a device that cannot draw it', async () => {
+  it('skips the looks that the device cannot draw', async () => {
     allowMotion();
-    device.draws = false;
+    Object.assign(device, { solid: false, particles: false });
+
+    const { container } = show();
+
+    await solidArrives();
+    await wait(3000);
+    expect(look(container)).toBe('code');
+    await wait(3000);
+    expect(look(container)).toBe('pixel');
+  });
+
+  it('stays on the sprite on a device that can draw none of them', async () => {
+    allowMotion();
+    Object.assign(device, { solid: false, particles: false, code: false });
 
     const { container } = show();
 
     await solidArrives();
     await wait(9000);
+    expect(look(container)).toBe('pixel');
+  });
+
+  it('stays while someone types on her, and goes on after', async () => {
+    allowMotion();
+    Object.assign(device, { solid: false, particles: false });
+
+    const { container } = show();
+
+    await solidArrives();
+    await wait(3000);
+    expect(look(container)).toBe('code');
+
+    fireEvent.click(screen.getByTestId('type'));
+    await wait(3000);
+    expect(look(container)).toBe('code');
+
+    await wait(3000);
     expect(look(container)).toBe('pixel');
   });
 

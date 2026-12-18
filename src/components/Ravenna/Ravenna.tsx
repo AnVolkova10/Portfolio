@@ -4,50 +4,67 @@ import {
   Suspense,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react';
 import { prefersReducedMotion } from '../../utils/prefersReducedMotion';
-import { LOOKS, type Look } from './looks';
+import { LOOKS, type LateLook, type Look } from './looks';
 import { playPurr } from './purr';
 import { RavennaPixel } from './RavennaPixel';
 
-// Her 3D look brings a library with it: it is fetched apart, after the page.
+// The looks made from her 3D model bring a library with them: they are
+// fetched apart, after the page.
 const RavennaSolid = lazy(() => import('./RavennaSolid'));
+const RavennaParticles = lazy(() => import('./RavennaParticles'));
+const RavennaCode = lazy(() => import('./RavennaCode'));
 
 /** How long each look stays before the next one comes. */
 const TURN_MS = 3000;
+/** How long she stays after a key, while someone types her letters. */
+const PLAY_MS = 4000;
+
+const NONE_DRAWN: Record<LateLook, boolean> = {
+  solid: false,
+  particles: false,
+  code: false,
+};
 
 interface RavennaProps {
   /** Who she is, for whoever cannot see her. */
   label: string;
+  /** What invites to type on the look that is written in code. */
+  typeHint: string;
 }
 
 /**
  * Ravenna, the cat of the first screen, in looks that take turns: a pixel
- * sprite and a 3D model. Each one comes in its own way and answers to
- * something different: the sprite to the scroll, the model to the pointer.
- * Both can be petted, and purr. The turns wait while the pointer is on her,
- * so there is time to play with each one.
+ * sprite, a 3D model, a cloud of points of light and a drawing in letters.
+ * Each one comes in its own way and answers to something different: the
+ * sprite to the scroll, the model to the pointer, the cloud to the pointer
+ * going through it, the letters to the keyboard. All can be petted, and
+ * purr. The turns wait while the pointer is on her, so there is time to
+ * play with each one.
  */
-export const Ravenna = ({ label }: RavennaProps) => {
+export const Ravenna = ({ label, typeHint }: RavennaProps) => {
   const [look, setLook] = useState<Look>('pixel');
   const [held, setHeld] = useState(false);
   const [petted, setPetted] = useState(0);
-  const [solidAsked, setSolidAsked] = useState(false);
-  // The model takes a moment to arrive, and some devices cannot draw it:
-  // until it is there, its turn is skipped.
-  const [solidDrawn, setSolidDrawn] = useState(false);
+  const [asked, setAsked] = useState(false);
+  // The late looks take a moment to arrive, and some devices cannot draw
+  // them: until one is there, its turn is skipped.
+  const [drawn, setDrawn] = useState(NONE_DRAWN);
   const petRef = useRef<HTMLDivElement>(null);
+  const playedAt = useRef(-Infinity);
 
-  // The model is asked for once the page has settled, not with it; and not
-  // at all where less motion was asked for: there the looks take no turns.
+  // The late looks are asked for once the page has settled, not with it;
+  // and not at all where less motion was asked for: there she takes no turns.
   useEffect(() => {
     if (prefersReducedMotion()) {
       return;
     }
 
-    const timer = window.setTimeout(() => setSolidAsked(true), 600);
+    const timer = window.setTimeout(() => setAsked(true), 600);
 
     return () => window.clearTimeout(timer);
   }, []);
@@ -58,19 +75,38 @@ export const Ravenna = ({ label }: RavennaProps) => {
     }
 
     const turns = window.setInterval(() => {
-      if (document.hidden) {
+      // Not behind another tab, and not while someone is typing on her.
+      if (document.hidden || performance.now() - playedAt.current < PLAY_MS) {
         return;
       }
 
       setLook((now) => {
-        const next = LOOKS[(LOOKS.indexOf(now) + 1) % LOOKS.length];
+        const from = LOOKS.indexOf(now);
+        const after = LOOKS.map(
+          (_, step) => LOOKS[(from + 1 + step) % LOOKS.length],
+        );
 
-        return next === 'solid' && !solidDrawn ? now : next;
+        return after.find((next) => next === 'pixel' || drawn[next]) ?? 'pixel';
       });
     }, TURN_MS);
 
     return () => window.clearInterval(turns);
-  }, [held, solidDrawn]);
+  }, [held, drawn]);
+
+  const settled = useMemo(() => {
+    const tell = (late: LateLook) => (isDrawn: boolean) =>
+      setDrawn((before) => ({ ...before, [late]: isDrawn }));
+
+    return {
+      solid: tell('solid'),
+      particles: tell('particles'),
+      code: tell('code'),
+    };
+  }, []);
+
+  const play = useCallback(() => {
+    playedAt.current = performance.now();
+  }, []);
 
   const pet = useCallback(() => {
     setPetted((times) => times + 1);
@@ -109,17 +145,33 @@ export const Ravenna = ({ label }: RavennaProps) => {
           <div className='ravenna__layer ravenna__layer--pixel'>
             <RavennaPixel petted={petted} />
           </div>
-          <div className='ravenna__layer ravenna__layer--solid'>
-            {solidAsked && (
-              <Suspense fallback={null}>
+          {asked && (
+            <Suspense fallback={null}>
+              <div className='ravenna__layer ravenna__layer--solid'>
                 <RavennaSolid
                   active={look === 'solid'}
                   petted={petted}
-                  onSettled={setSolidDrawn}
+                  onSettled={settled.solid}
                 />
-              </Suspense>
-            )}
-          </div>
+              </div>
+              <div className='ravenna__layer ravenna__layer--particles'>
+                <RavennaParticles
+                  active={look === 'particles'}
+                  petted={petted}
+                  onSettled={settled.particles}
+                />
+              </div>
+              <div className='ravenna__layer ravenna__layer--code'>
+                <RavennaCode
+                  active={look === 'code'}
+                  petted={petted}
+                  onSettled={settled.code}
+                  hint={typeHint}
+                  onPlay={play}
+                />
+              </div>
+            </Suspense>
+          )}
         </div>
       </div>
     </div>

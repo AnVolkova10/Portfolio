@@ -1,8 +1,9 @@
 @use '../../styles/theme' as *;
 
 // Her looks share the same box, one on show. Each has its own way in: the
-// model turns in like a card, and the sprite arrives in slices, like a bad
-// signal.
+// sprite arrives in slices, like a bad signal, and the model turns in like
+// a card; the cloud gathers from dust and the letters are typed in, and
+// those two do it themselves.
 .ravenna {
   position: relative;
   width: min(100%, 340px);
@@ -49,6 +50,8 @@
   }
 
   &[data-look='solid'] &__layer--solid,
+  &[data-look='particles'] &__layer--particles,
+  &[data-look='code'] &__layer--code,
   &[data-look='pixel'] &__layer--pixel {
     opacity: 1;
     pointer-events: auto;
