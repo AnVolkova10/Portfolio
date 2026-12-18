@@ -3454,6 +3454,102 @@
     ]
   },
   {
+    "id": "price-radars",
+    "slug": "price-radars",
+    "status": "published",
+    "category": "lab",
+    "featured": false,
+    "order": 1,
+    "date": "2026-11",
+    "aiAssisted": true,
+    "aiUsage": {
+      "agents": [
+        {
+          "tool": "Claude Code",
+          "model": "Opus 5.5 + Fable 5.2"
+        }
+      ],
+      "purpose": {
+        "es": "Desarrollo asistido bajo mi dirección: las búsquedas, las reglas de cuándo avisar y los mails.",
+        "en": "AI-assisted development under my direction: the searches, the rules for when to alert and the emails."
+      }
+    },
+    "title": {
+      "es": "Los radares — Me avisan cuando baja un precio",
+      "en": "Price Radars — They Email Me When a Price Drops"
+    },
+    "summary": {
+      "es": "Dos programas que corren solos en mi compu y me escriben un mail solo cuando hay algo nuevo. Uno revisa todos los días los precios de vuelos para un viaje, con un rango de fechas, varias cantidades de noches y más de un destino, y además lee promos de sitios de viajes. El otro mira dos veces por día el precio de un componente para la PC. Avisan si un precio baja de un tope o marca un nuevo mínimo, lo pasan a pesos con el dólar del día y nunca repiten lo que ya mostraron. Si un día no pueden buscar, también lo dicen. Los armé con Claude Code en noviembre de 2026, y desde entonces los uso. En las imágenes, los datos son inventados.",
+      "en": "Two programs that run on their own on my computer and email me only when there is something new. One checks flight prices for a trip every day, with a range of dates, several lengths of stay and more than one destination, and also reads deals from travel sites. The other looks twice a day at the price of a PC component. They alert me if a price goes below a limit or hits a new low, convert it to pesos at the day’s rate and never repeat what they already showed. If one day they cannot search, they say so too. I built them with Claude Code in November 2026, and I have used them since. In the pictures, the data is made up."
+    },
+    "role": {
+      "es": "Desarrolladora",
+      "en": "Developer"
+    },
+    "stack": [
+      "Python",
+      "SQLite",
+      "SMTP",
+      "RSS",
+      "Windows Task Scheduler"
+    ],
+    "card": {
+      "title": {
+        "es": "Los radares",
+        "en": "Price Radars"
+      },
+      "description": {
+        "es": "Me avisan cuando baja un precio",
+        "en": "They email me when a price drops"
+      },
+      "stack": [
+        "Python",
+        "SQLite",
+        "SMTP"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/price-radars.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "Un mail de ejemplo en una notebook, «Lisboa: desde USD 842 por persona», con una tabla de vuelos; al lado, en un celular, el aviso de que bajó el precio de un monitor",
+          "en": "A sample email on a laptop, in Spanish, “Lisbon: from USD 842 per person”, with a table of flights; beside it, on a phone, the notice that the price of a monitor dropped"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/price-radars.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Un mail de ejemplo en una notebook, «Lisboa: desde USD 842 por persona», con una tabla de vuelos; al lado, en un celular, el aviso de que bajó el precio de un monitor",
+            "en": "A sample email on a laptop, in Spanish, “Lisbon: from USD 842 per person”, with a table of flights; beside it, on a phone, the notice that the price of a monitor dropped"
+          }
+        },
+        {
+          "file": "images/projects/price-radars-mails.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Cuatro mails de ejemplo en dos celulares: la baja de un monitor, un teclado debajo del precio objetivo, el resumen de la semana y un aviso de que ese día no se pudo buscar",
+            "en": "Four sample emails on two phones: a monitor that dropped, a keyboard below the target price, the weekly summary and a notice that the search failed that day"
+          }
+        },
+        {
+          "file": "images/projects/price-radars-code.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El código que evita repetir avisos: algo que ya salió en un mail vuelve solo si bajó de verdad o si pasó mucho tiempo",
+            "en": "The code that avoids repeating alerts: something already sent comes back only if it really dropped or a long time has passed"
+          }
+        }
+      ]
+    }
+  },
+  {
     "id": "football-lab",
     "slug": "football-lab",
     "status": "published",
