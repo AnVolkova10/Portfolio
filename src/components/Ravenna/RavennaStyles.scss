@@ -112,44 +112,6 @@
     animation: ravenna-purr 1.4s $ease-out both;
     pointer-events: none;
   }
-
-  // The three looks by name, to stay on one or go to another.
-  &__looks {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 14px;
-
-    button {
-      padding: 5px 9px;
-      border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
-      color: inherit;
-      font-family: $mono;
-      font-size: 0.66rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      opacity: 0.7;
-      transition:
-        opacity 0.3s,
-        border-color 0.3s,
-        color 0.3s;
-
-      &:hover,
-      &[aria-pressed='true'] {
-        border-color: currentColor;
-        opacity: 1;
-      }
-
-      &[aria-pressed='true'] {
-        color: var(--accent);
-      }
-
-      &:focus-visible {
-        outline: 2px solid $red;
-        outline-offset: 3px;
-      }
-    }
-  }
 }
 
 @keyframes ravenna-float {
@@ -264,26 +226,13 @@
   }
 }
 
-// On a narrow page she and the names of her looks fit in the row the
-// picture has: the names go under her, small.
+// On a narrow page she is as tall as the row the picture has.
 @media (max-width: $tablet) {
   .ravenna {
     width: auto;
 
     &__stage {
-      height: 116px;
-      margin: 0 auto;
-      animation: none;
-    }
-
-    &__looks {
-      gap: 4px;
-      margin-top: 8px;
-
-      button {
-        padding: 3px 6px;
-        font-size: 0.56rem;
-      }
+      height: 140px;
     }
   }
 }

@@ -1,71 +1,142 @@
 @use '../../styles/theme' as *;
 
+// Sizes can be set from where it stands: `--select-size` and `--select-pad`.
 .select {
-  display: inline-flex;
-  align-items: stretch;
-  // Never wider than its row: the longest choice is cut short, not the page.
-  min-width: 0;
-  max-width: 100%;
-  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  position: relative;
   font-family: $mono;
-  font-size: var(--select-size, 0.7rem);
+  font-size: var(--select-size, 0.68rem);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: border-color 0.3s;
 
-  &:hover,
-  &:focus-within {
-    border-color: currentColor;
-  }
-
-  &__label {
+  &__button {
     display: flex;
     align-items: center;
-    padding: 8px 0 8px 11px;
-    opacity: 0.72;
-    white-space: nowrap;
-
-    &::after {
-      content: ':';
-    }
-  }
-
-  select {
-    flex: 1;
-    width: 100%;
-    min-width: 0;
-    text-overflow: ellipsis;
-    // The arrow is drawn here, so it has the colour of the text on both sides.
-    padding: 8px 30px 8px 8px;
-    border: 0;
-    background-color: transparent;
-    background-image:
-      linear-gradient(45deg, transparent 50%, currentColor 50%),
-      linear-gradient(-45deg, transparent 50%, currentColor 50%);
-    background-position:
-      calc(100% - 16px) 52%,
-      calc(100% - 11px) 52%;
-    background-repeat: no-repeat;
-    background-size:
-      5px 5px,
-      5px 5px;
+    gap: 0.6em;
+    padding: var(--select-pad, 7px 10px);
+    border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
     color: inherit;
-    cursor: pointer;
     font: inherit;
     letter-spacing: inherit;
     text-transform: inherit;
-    appearance: none;
+    white-space: nowrap;
+    transition:
+      border-color 0.3s,
+      color 0.3s;
+
+    // The arrow: it turns over while the list is open.
+    &::after {
+      width: 0.5em;
+      height: 0.5em;
+      margin: -0.3em 0.1em 0;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      content: '';
+      opacity: 0.8;
+      transform: rotate(45deg);
+      transition: transform 0.25s $ease-out;
+    }
+
+    &:hover {
+      border-color: currentColor;
+    }
 
     &:focus-visible {
       outline: 2px solid $red;
       outline-offset: 3px;
     }
+  }
 
-    // The open list is the system's: readable on any of them.
-    option {
-      background-color: var(--bg);
-      color: var(--fg);
-      text-transform: none;
+  &__label {
+    opacity: 0.78;
+  }
+
+  // What it is narrowed to, in the colour of the site.
+  &__value {
+    color: var(--accent);
+  }
+
+  &[data-set='true'] &__button,
+  &[data-open='true'] &__button {
+    border-color: var(--accent);
+  }
+
+  &[data-set='true'] &__label::after {
+    content: ':';
+  }
+
+  &[data-open='true'] &__button::after {
+    margin-top: 0.25em;
+    transform: rotate(-135deg);
+  }
+
+  &__list {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 100%;
+    max-height: min(64vh, 440px);
+    // If it ever has to scroll, a thin bar in the colour of the site.
+    scrollbar-color: $red transparent;
+    scrollbar-width: thin;
+    margin: 0;
+    padding: 5px;
+    overflow-y: auto;
+    border: 1px solid color-mix(in srgb, var(--fg) 26%, transparent);
+    background-color: var(--bg);
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.45);
+    list-style: none;
+    animation: select-open 0.22s $ease-out;
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 8px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+
+      // A dot on the one that is chosen.
+      &[aria-selected='true'] {
+        color: var(--accent);
+
+        &::after {
+          width: 5px;
+          height: 5px;
+          border-radius: 50%;
+          background-color: currentColor;
+          content: '';
+        }
+      }
+
+      &[data-lit='true'] {
+        background-color: $red;
+        color: #fff;
+      }
     }
+  }
+
+  // The last ones of a row open towards the left, so they stay on the page.
+  &--end &__list {
+    right: 0;
+    left: auto;
+  }
+}
+
+@keyframes select-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .select__list {
+    animation: none;
+  }
+
+  .select__button::after {
+    transition: none;
   }
 }

@@ -21,7 +21,6 @@ import { Pair } from '../Pair/Pair';
 import { ProjectCard } from '../ProjectCard/ProjectCard';
 import { ProjectDialog } from '../ProjectDialog/ProjectDialog';
 import { Section } from '../Section/Section';
-import { Segmented } from '../Segmented/Segmented';
 import { Select } from '../Select/Select';
 import { useFoldingList } from './useFoldingList';
 
@@ -112,49 +111,52 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
             </button>
           ))}
         </div>
-      </div>
-      <div className='projects__tools'>
-        {works.length > 0 && (
-          <div className='projects__narrow'>
-            <Select
-              label={projectsCopy.work[locale]}
-              options={[
-                { id: 'all', label: projectsCopy.all[locale] },
-                ...works.map((id) => ({
-                  id,
-                  label: projectsCopy.works[id][locale],
-                })),
-              ]}
-              value={filter.work}
-              onChange={(work) => narrow({ work })}
-            />
-            <Select
-              label={projectsCopy.format[locale]}
-              options={[
-                { id: 'all', label: projectsCopy.all[locale] },
-                ...formats.map((id) => ({
-                  id,
-                  label: projectsCopy.formats[id][locale],
-                })),
-              ]}
-              value={filter.format}
-              onChange={(format) => narrow({ format })}
-            />
-          </div>
-        )}
-        <Segmented
-          className='projects__order'
-          label={projectsCopy.order[locale]}
-          options={orders.map((id) => ({
-            id,
-            label: projectsCopy.orders[id][locale],
-          }))}
-          value={order}
-          onChange={(next) => {
-            reset();
-            setAsked(next);
-          }}
-        />
+        <div className='projects__tools'>
+          {works.length > 0 && (
+            <>
+              <Select
+                label={projectsCopy.work[locale]}
+                options={[
+                  { id: 'all', label: projectsCopy.all[locale] },
+                  ...works.map((id) => ({
+                    id,
+                    label: projectsCopy.works[id][locale],
+                  })),
+                ]}
+                value={filter.work}
+                quiet='all'
+                onChange={(work) => narrow({ work })}
+              />
+              <Select
+                label={projectsCopy.format[locale]}
+                options={[
+                  { id: 'all', label: projectsCopy.all[locale] },
+                  ...formats.map((id) => ({
+                    id,
+                    label: projectsCopy.formats[id][locale],
+                  })),
+                ]}
+                value={filter.format}
+                quiet='all'
+                onChange={(format) => narrow({ format })}
+              />
+            </>
+          )}
+          <Select
+            className='select--end'
+            label={projectsCopy.order[locale]}
+            options={orders.map((id) => ({
+              id,
+              label: projectsCopy.orders[id][locale],
+            }))}
+            value={order}
+            quiet='featured'
+            onChange={(next) => {
+              reset();
+              setAsked(next);
+            }}
+          />
+        </div>
       </div>
       {projects.length === 0 && (
         <p className='projects__empty'>

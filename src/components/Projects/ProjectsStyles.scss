@@ -1,31 +1,21 @@
 @use '../../styles/theme' as *;
 
 .projects {
-  // The groups on one end and the order on the other; one under the other
-  // when they do not fit.
+  // One row: the groups on one end; what narrows them and their order on
+  // the other. They go one under the other only when they do not fit.
   &__bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px 28px;
-    margin-top: 36px;
+    gap: 12px 24px;
+    margin-top: 32px;
   }
 
-  // What narrows the group on one end, its order on the other.
   &__tools {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 28px;
-    margin-top: 16px;
-  }
-
-  &__narrow {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
   }
 
   &__empty {
@@ -47,35 +37,27 @@
     }
   }
 
-  &__order {
-    --segmented-pill: var(--fg);
-    --segmented-on: var(--bg);
-    --segmented-size: 0.7rem;
-    --segmented-pad: 8px 11px;
-    --segmented-spacing: 0.08em;
-  }
-
   &__filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
 
     button {
       display: flex;
       align-items: baseline;
-      gap: 8px;
-      padding: 9px 14px;
+      gap: 7px;
+      padding: 7px 11px;
       border: 1px solid var(--rule);
       color: inherit;
       font-family: $mono;
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       letter-spacing: 0.06em;
       transition:
         border-color $ease,
         color 0.3s;
 
       span {
-        font-size: 0.7rem;
+        font-size: 0.66rem;
         opacity: 0.75;
       }
 
@@ -151,20 +133,21 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  // Each list takes a row of its own, as wide as the page.
-  .projects__narrow {
-    width: 100%;
+  // The three groups in one row of a phone, and the three lists in another.
+  .projects__filters {
+    gap: 6px;
 
-    .select {
-      flex: 1 1 100%;
+    button {
+      gap: 5px;
+      padding: 6px 9px;
+      font-size: 0.68rem;
     }
   }
 
-  // Four orders in one row of a phone.
-  .projects__order {
-    --segmented-size: 0.62rem;
-    --segmented-pad: 8px 7px;
-    --segmented-spacing: 0.04em;
+  .projects__tools {
+    --select-size: 0.62rem;
+
+    gap: 6px;
   }
 }
 

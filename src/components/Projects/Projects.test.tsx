@@ -18,6 +18,12 @@ const codePanel = () =>
     document.querySelector<HTMLElement>('.pair__panel--code') ?? document.body,
   );
 
+/** Opens one of the lists of the bar and picks a choice from it. */
+const choose = async (list: RegExp, choice: string) => {
+  await userEvent.click(codePanel().getByRole('combobox', { name: list }));
+  await userEvent.click(codePanel().getByRole('option', { name: choice }));
+};
+
 describe('Projects', () => {
   it('shows the first projects and tells how many there are', () => {
     renderOnPage(<Projects />);
@@ -128,30 +134,33 @@ describe('Projects', () => {
       `See details of ${professional[0].title}`,
     );
 
-    await userEvent.click(codePanel().getByRole('button', { name: 'Newest' }));
+    await choose(/^Sort/, 'Newest');
 
     expect(first()).toHaveAccessibleName(`See details of ${newest.title}`);
-    expect(codePanel().getByRole('button', { name: 'Newest' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    expect(
+      codePanel().getByRole('combobox', { name: 'Sort: Newest' }),
+    ).toBeInTheDocument();
   });
 
   it('offers the order by prizes only where something won', async () => {
     renderOnPage(<Projects />);
 
+    await userEvent.click(codePanel().getByRole('combobox', { name: /^Sort/ }));
     expect(
-      codePanel().getByRole('button', { name: 'Awarded' }),
+      codePanel().getByRole('option', { name: 'Awarded' }),
     ).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
 
     await userEvent.click(
       codePanel().getByRole('button', { name: /^My apps/ }),
     );
 
-    expect(codePanel().queryByRole('button', { name: 'Awarded' })).toBeNull();
+    await userEvent.click(codePanel().getByRole('combobox', { name: /^Sort/ }));
+
+    expect(codePanel().queryByRole('option', { name: 'Awarded' })).toBeNull();
     expect(
-      codePanel().getByRole('button', { name: 'Featured' }),
-    ).toHaveAttribute('aria-pressed', 'true');
+      codePanel().getByRole('option', { name: 'Featured' }),
+    ).toHaveAttribute('aria-selected', 'true');
   });
 
   it('narrows the group by the kind of work and by the format', async () => {
@@ -166,18 +175,12 @@ describe('Projects', () => {
       format: 'phygital',
     });
 
-    await userEvent.selectOptions(
-      codePanel().getByLabelText('Type of work'),
-      'fullstack',
-    );
+    await choose(/^Work/, 'Full stack');
     expect(
       codePanel().getAllByRole('button', { name: /^See details of/ }),
     ).toHaveLength(Math.min(fullStack.length, 6));
 
-    await userEvent.selectOptions(
-      codePanel().getByLabelText('Format'),
-      'phygital',
-    );
+    await choose(/^Format/, 'Phygital');
     expect(
       codePanel().getAllByRole('button', { name: /^See details of/ }),
     ).toHaveLength(both.length);
@@ -190,10 +193,7 @@ describe('Projects', () => {
     await userEvent.click(
       codePanel().getByRole('button', { name: /^My apps/ }),
     );
-    await userEvent.selectOptions(
-      codePanel().getByLabelText('Type of work'),
-      '3d',
-    );
+    await choose(/^Work/, '3D & AR');
     // In this group the only format is the screen, so the two never cross out.
     expect(
       codePanel().queryByText('No projects match those two filters together.'),
@@ -202,14 +202,8 @@ describe('Projects', () => {
     await userEvent.click(
       codePanel().getByRole('button', { name: /^Professional/ }),
     );
-    await userEvent.selectOptions(
-      codePanel().getByLabelText('Type of work'),
-      'onsite',
-    );
-    await userEvent.selectOptions(
-      codePanel().getByLabelText('Format'),
-      'digital',
-    );
+    await choose(/^Work/, 'On-site work');
+    await choose(/^Format/, 'Digital');
     expect(
       codePanel().getByText('No projects match those two filters together.'),
     ).toBeInTheDocument();
@@ -217,7 +211,9 @@ describe('Projects', () => {
     await userEvent.click(
       codePanel().getByRole('button', { name: 'Clear filters' }),
     );
-    expect(codePanel().getByLabelText('Type of work')).toHaveValue('all');
+    expect(
+      codePanel().getByRole('combobox', { name: 'Work: All' }),
+    ).toBeInTheDocument();
     expect(
       codePanel().getAllByRole('button', { name: /^See details of/ }),
     ).toHaveLength(6);

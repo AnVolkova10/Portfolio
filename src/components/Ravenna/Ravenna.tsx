@@ -14,9 +14,6 @@ const TURN_MS = 3000;
 interface RavennaProps {
   /** Who she is, for whoever cannot see her. */
   label: string;
-  /** The name of the group of buttons that choose a look. */
-  pickLabel: string;
-  names: Record<Look, string>;
   /** What she says when the drawing is petted. */
   purr: string;
 }
@@ -25,10 +22,10 @@ interface RavennaProps {
  * Ravenna, the cat of the first screen, in three looks that take turns: the
  * drawing, a 3D model and a pixel sprite. Each one comes in its own way and
  * answers to something different: the drawing to a click, the model to the
- * pointer, the sprite to the scroll. The turns wait while she is being
- * looked at closely, and a look can be chosen by hand.
+ * pointer, the sprite to the scroll. The turns wait while the pointer is on
+ * her, so there is time to play with each one.
  */
-export const Ravenna = ({ label, pickLabel, names, purr }: RavennaProps) => {
+export const Ravenna = ({ label, purr }: RavennaProps) => {
   const [look, setLook] = useState<Look>('drawing');
   const [held, setHeld] = useState(false);
   const [petted, setPetted] = useState(0);
@@ -98,18 +95,6 @@ export const Ravenna = ({ label, pickLabel, names, purr }: RavennaProps) => {
         <div className='ravenna__layer ravenna__layer--pixel'>
           <RavennaPixel />
         </div>
-      </div>
-      <div className='ravenna__looks' role='group' aria-label={pickLabel}>
-        {LOOKS.map((id) => (
-          <button
-            key={id}
-            type='button'
-            aria-pressed={look === id}
-            onClick={() => setLook(id)}
-          >
-            {names[id]}
-          </button>
-        ))}
       </div>
     </div>
   );

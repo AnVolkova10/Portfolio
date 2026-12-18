@@ -70,14 +70,6 @@ export const sideUi = {
     es: 'Ravenna, una gata negra de ojos amarillos',
     en: 'Ravenna, a black cat with yellow eyes',
   },
-  catLooks: {
-    es: 'Cómo se ve Ravenna',
-    en: 'How Ravenna looks',
-  },
-  catDrawing: {
-    es: 'Dibujo',
-    en: 'Drawing',
-  },
   stillsAlt: {
     es: 'Cocucha FC, la colección de juegos de mesa y el corto animado Game Over',
     en: 'Cocucha FC, the board game collection and the animated short Game Over',

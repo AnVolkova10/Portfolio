@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react';
 import {
+  ACESFilmicToneMapping,
   DirectionalLight,
   HemisphereLight,
   PerspectiveCamera,
+  PointLight,
   Scene,
   WebGLRenderer,
 } from 'three';
@@ -63,29 +65,33 @@ const RavennaSolid = ({ active }: RavennaSolidProps) => {
     }
 
     const scene = new Scene();
-    const camera = new PerspectiveCamera(30, 0.74, 0.1, 50);
-    const { cat, head, tail, eyes, pupils } = buildCat();
+    const camera = new PerspectiveCamera(26, 0.86, 0.1, 50);
+    const { cat, head, tail, eyes, ears } = buildCat();
     const still = prefersReducedMotion();
     const look = { x: 0, y: 0, seen: false };
     let frame = 0;
 
-    camera.position.set(0.18, 0.05, 6.4);
-    camera.lookAt(0.18, -0.1, 0);
-    cat.rotation.y = -0.16;
+    camera.position.set(0.16, 0.42, 8.4);
+    camera.lookAt(0.16, 0.16, 0);
+    cat.rotation.y = -0.14;
     scene.add(cat);
-    // Black fur on a black page: a warm light in front and two coloured ones
-    // behind, so her outline shows.
-    scene.add(new HemisphereLight(0xcfd6ff, 0x1a0f1c, 1.5));
+    // Black fur on a black page: a warm light in front, and two coloured ones
+    // behind her that draw her outline.
+    scene.add(new HemisphereLight(0xe6e9ff, 0x140b16, 1.25));
 
-    const key = new DirectionalLight(0xfff0dc, 2.6);
-    const rim = new DirectionalLight(0xff4d6d, 5);
-    const cool = new DirectionalLight(0x7f9cff, 3);
+    const key = new DirectionalLight(0xfff1de, 3.2);
+    const rim = new DirectionalLight(0xff4d79, 4.5);
+    const cool = new DirectionalLight(0x7f9dff, 2.6);
+    const fill = new PointLight(0xffffff, 3, 12);
 
-    key.position.set(2, 3, 5);
-    rim.position.set(-4, 2, -3);
+    key.position.set(2.5, 3, 5);
+    rim.position.set(-4, 2.5, -3.5);
     cool.position.set(4, 3, -3);
-    scene.add(key, rim, cool);
+    fill.position.set(-0.5, -0.4, 3.2);
+    scene.add(key, rim, cool, fill);
 
+    renderer.toneMapping = ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     holder.append(renderer.domElement);
 
@@ -107,18 +113,26 @@ const RavennaSolid = ({ active }: RavennaSolidProps) => {
       head.rotation.y += (wantX * 0.62 - head.rotation.y) * 0.09;
       head.rotation.x += (wantY * 0.34 - head.rotation.x) * 0.09;
       head.rotation.z = -head.rotation.y * 0.18;
-      cat.rotation.y = -0.16 + head.rotation.y * 0.22;
-      pupils.forEach((pupil) => {
-        pupil.position.x += (wantX * 0.045 - pupil.position.x) * 0.15;
-        pupil.position.y += (-wantY * 0.03 - pupil.position.y) * 0.15;
+      cat.rotation.y = -0.14 + head.rotation.y * 0.22;
+      // Her eyes get there before her head does.
+      eyes.forEach((eye, index) => {
+        const rest = (index === 0 ? -1 : 1) * 0.24;
+
+        eye.rotation.y += (rest + wantX * 0.3 - eye.rotation.y) * 0.16;
+        eye.rotation.x += (wantY * 0.22 - eye.rotation.x) * 0.16;
       });
 
       if (!still) {
-        const blink = time % 4.2 < 0.13 ? 0.08 : 1;
+        const blink = time % 4.2 < 0.13 ? 0.06 : 1;
+        // An ear flicks now and then, one after the other.
+        const flick = Math.max(0, Math.sin(time * 2.3) - 0.94) * 4;
 
-        tail.rotation.z = Math.sin(time * 1.7) * 0.13;
+        tail.rotation.z = Math.sin(time * 1.7) * 0.12;
         tail.rotation.x = Math.sin(time * 1.1) * 0.08;
         cat.scale.y = 1 + Math.sin(time * 1.4) * 0.008;
+        ears[0].rotation.z = 0.36 + flick;
+        ears[1].rotation.z =
+          -0.36 - Math.max(0, Math.sin(time * 1.9 + 2) - 0.95) * 4;
         eyes.forEach((eye) => {
           eye.scale.y += (blink - eye.scale.y) * 0.45;
         });

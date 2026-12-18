@@ -52,14 +52,14 @@ export const projectsCopy = {
     'beyond-code': t('Juego y comunidad', 'Play & community'),
     audiovisual: t('Cine', 'Film'),
   } satisfies Record<ProjectCategory, LocalizedText>,
-  order: t('Ordenar proyectos', 'Sort projects'),
+  order: t('Orden', 'Sort'),
   orders: {
     featured: t('Destacados', 'Featured'),
     newest: t('Más nuevos', 'Newest'),
     oldest: t('Más viejos', 'Oldest'),
     awarded: t('Premiados', 'Awarded'),
   },
-  work: t('Tipo de trabajo', 'Type of work'),
+  work: t('Trabajo', 'Work'),
   format: t('Formato', 'Format'),
   all: t('Todos', 'All'),
   works: {

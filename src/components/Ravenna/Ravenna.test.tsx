@@ -9,16 +9,7 @@ vi.mock('./RavennaSolid', () => ({
   ),
 }));
 
-const names = { drawing: 'Drawing', solid: '3D', pixel: 'Pixel' };
-const show = () =>
-  render(
-    <Ravenna
-      label='Ravenna'
-      pickLabel='How she looks'
-      names={names}
-      purr='prrr'
-    />,
-  );
+const show = () => render(<Ravenna label='Ravenna' purr='prrr' />);
 /** The tests run as if less motion had been asked for; these ones do not. */
 const allowMotion = () =>
   vi
@@ -26,11 +17,8 @@ const allowMotion = () =>
     .mockImplementation(
       (query) => ({ matches: false, media: query }) as MediaQueryList,
     );
-const pressed = () =>
-  screen
-    .getAllByRole('button')
-    .find((button) => button.getAttribute('aria-pressed') === 'true')
-    ?.textContent;
+const look = (container: HTMLElement) =>
+  container.querySelector<HTMLElement>('.ravenna')?.dataset.look;
 
 describe('Ravenna', () => {
   beforeEach(() => {
@@ -42,30 +30,31 @@ describe('Ravenna', () => {
     vi.restoreAllMocks();
   });
 
-  it('is one picture, with her name', () => {
-    show();
+  it('is one picture, with her name, and starts as the drawing', () => {
+    const { container } = show();
 
     expect(screen.getByRole('img', { name: 'Ravenna' })).toBeInTheDocument();
-    expect(pressed()).toBe('Drawing');
+    expect(look(container)).toBe('drawing');
   });
 
   it('takes turns between her three looks, and starts over', () => {
     allowMotion();
-    show();
+
+    const { container } = show();
 
     act(() => vi.advanceTimersByTime(3000));
-    expect(pressed()).toBe('3D');
+    expect(look(container)).toBe('solid');
     act(() => vi.advanceTimersByTime(3000));
-    expect(pressed()).toBe('Pixel');
+    expect(look(container)).toBe('pixel');
     act(() => vi.advanceTimersByTime(3000));
-    expect(pressed()).toBe('Drawing');
+    expect(look(container)).toBe('drawing');
   });
 
   it('stays on the drawing when less motion was asked for', () => {
-    show();
+    const { container } = show();
 
     act(() => vi.advanceTimersByTime(9000));
-    expect(pressed()).toBe('Drawing');
+    expect(look(container)).toBe('drawing');
   });
 
   it('waits while the pointer is on her, and goes on after', () => {
@@ -76,19 +65,11 @@ describe('Ravenna', () => {
 
     fireEvent.pointerEnter(cat);
     act(() => vi.advanceTimersByTime(9000));
-    expect(pressed()).toBe('Drawing');
+    expect(look(container)).toBe('drawing');
 
     fireEvent.pointerLeave(cat);
     act(() => vi.advanceTimersByTime(3000));
-    expect(pressed()).toBe('3D');
-  });
-
-  it('goes to the look that is asked for', () => {
-    show();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Pixel' }));
-
-    expect(pressed()).toBe('Pixel');
+    expect(look(container)).toBe('solid');
   });
 
   it('purrs when the drawing is petted', () => {
