@@ -9,13 +9,13 @@ const sendForm = vi.hoisted(() => vi.fn());
 vi.mock('@emailjs/browser', () => ({ default: { sendForm } }));
 
 const fillAndSend = async () => {
-  await userEvent.type(screen.getByLabelText('First name'), 'Ada');
+  await userEvent.type(screen.getByLabelText('Name'), 'Ada');
   await userEvent.type(
     screen.getByLabelText('Email address'),
     'ada@example.com',
   );
   await userEvent.type(screen.getByLabelText('Message'), 'Hello');
-  await userEvent.click(screen.getByRole('button', { name: 'Send' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Send message' }));
 };
 
 describe('Contact', () => {
@@ -51,10 +51,10 @@ describe('Contact', () => {
     await fillAndSend();
 
     expect(await screen.findByRole('status')).toHaveTextContent(
-      'Something went wrong. Please try again.',
+      'Something went wrong. Try again, or email me directly.',
     );
     expect(screen.getByLabelText('Message')).toHaveValue('Hello');
-    expect(screen.getByRole('button', { name: 'Send' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Send message' })).toBeEnabled();
   });
 
   it('does not try to send without its keys', async () => {
@@ -65,7 +65,7 @@ describe('Contact', () => {
 
     expect(sendForm).not.toHaveBeenCalled();
     expect(screen.getByRole('status')).toHaveTextContent(
-      'Something went wrong. Please try again.',
+      'Something went wrong. Try again, or email me directly.',
     );
   });
 });

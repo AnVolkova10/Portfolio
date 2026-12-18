@@ -11,15 +11,21 @@ type Submission = 'idle' | 'sending' | 'sent' | 'failed';
 
 /** How long the button keeps saying that the message was sent. */
 const SENT_FOR = 3000;
+/** How long the address keeps saying that it was copied. */
+const COPIED_FOR = 2000;
 
 /**
  * One contact section for both sides: the form exists once, so it is the same
  * whichever side is showing. `data-section` only marks it as a place the
  * reader can be when the side changes.
+ *
+ * On one side, the ways to reach her directly, a row each; on the other, a
+ * short form: a name, an address to answer to and the message.
  */
 export const Contact = () => {
   const { locale } = useLanguage();
   const [submission, setSubmission] = useState<Submission>('idle');
+  const [copied, setCopied] = useState(false);
   const form = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -31,6 +37,25 @@ export const Contact = () => {
 
     return () => window.clearTimeout(timer);
   }, [submission]);
+
+  useEffect(() => {
+    if (!copied) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => setCopied(false), COPIED_FOR);
+
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
+  const copyEmail = () => {
+    // Where the browser will not hand over the clipboard, the address is
+    // still there to be selected.
+    navigator.clipboard
+      ?.writeText(email)
+      .then(() => setCopied(true))
+      .catch(() => undefined);
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -63,7 +88,7 @@ export const Contact = () => {
       .catch(() => setSubmission('failed'));
   };
 
-  const fields = contactCopy.fields;
+  const { fields, placeholders } = contactCopy;
   const outcome =
     submission === 'sent'
       ? contactCopy.success[locale]
@@ -78,51 +103,82 @@ export const Contact = () => {
           <p className='contact__eyebrow'>{contactCopy.eyebrow[locale]}</p>
           <h2 className='contact__title'>{contactCopy.title[locale]}</h2>
           <p className='contact__lead'>{contactCopy.lead[locale]}</p>
-          <p className='contact__label'>{contactCopy.directLabel[locale]}</p>
-          <ul className='contact__links'>
-            <li>
-              <a href={`mailto:${email}`}>{email}</a>
+          <ul className='contact__ways'>
+            <li className='contact__way'>
+              <span className='contact__kind'>
+                {contactCopy.emailLabel[locale]}
+              </span>
+              <a className='contact__where' href={`mailto:${email}`}>
+                {email}
+              </a>
+              <button
+                className='contact__copy'
+                type='button'
+                onClick={copyEmail}
+                aria-live='polite'
+              >
+                {(copied ? contactCopy.copied : contactCopy.copy)[locale]}
+              </button>
             </li>
             {socialLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href} target='_blank' rel='noreferrer'>
-                  {link.label} <span aria-hidden='true'>↗</span>
+                <a
+                  className='contact__way'
+                  href={link.href}
+                  target='_blank'
+                  rel='noreferrer'
+                >
+                  <span className='contact__kind'>{link.label}</span>
+                  <span className='contact__where'>{link.handle}</span>
+                  <span className='contact__arrow' aria-hidden='true'>
+                    ↗
+                  </span>
                 </a>
               </li>
             ))}
           </ul>
         </div>
         <form className='contact__form' ref={form} onSubmit={handleSubmit}>
-          <label>
-            <span>{fields.firstName[locale]}</span>
+          <p className='contact__form-title'>{contactCopy.formTitle[locale]}</p>
+          <label className='contact__field'>
+            <span>{fields.name[locale]}</span>
             <input
               type='text'
               name='firstName'
-              autoComplete='given-name'
+              autoComplete='name'
+              placeholder={placeholders.name[locale]}
               required
             />
           </label>
-          <label>
-            <span>{fields.lastName[locale]}</span>
-            <input type='text' name='lastName' autoComplete='family-name' />
-          </label>
-          <label>
+          <label className='contact__field'>
             <span>{fields.email[locale]}</span>
-            <input type='email' name='email' autoComplete='email' required />
+            <input
+              type='email'
+              name='email'
+              autoComplete='email'
+              placeholder={placeholders.email[locale]}
+              required
+            />
           </label>
-          <label>
-            <span>
-              {fields.phone[locale]}{' '}
-              <small>({contactCopy.optional[locale]})</small>
-            </span>
-            <input type='tel' name='phone' autoComplete='tel' />
-          </label>
-          <label className='contact__message'>
+          <label className='contact__field contact__field--wide'>
             <span>{fields.message[locale]}</span>
-            <textarea name='message' rows={5} required />
+            <textarea
+              name='message'
+              rows={5}
+              placeholder={placeholders.message[locale]}
+              required
+            />
           </label>
+          {/* The mail that carries the message still has a place for these
+              two: they go empty, so it does not show their raw names. */}
+          <input type='hidden' name='lastName' value='' />
+          <input type='hidden' name='phone' value='' />
           <div className='contact__submit'>
-            <Button disabled={submission === 'sending'} type='submit'>
+            <Button
+              className='contact__send'
+              disabled={submission === 'sending'}
+              type='submit'
+            >
               {contactCopy.submit[submission][locale]}
             </Button>
             <p

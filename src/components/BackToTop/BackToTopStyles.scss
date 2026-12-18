@@ -89,12 +89,24 @@ $ring: 161.8px;
   @include paper-palette;
 }
 
+// Nobody wants the way up while writing: it would sit over what is typed.
+body:has(.contact__form:focus-within) .back-to-top {
+  visibility: hidden;
+  opacity: 0;
+}
+
 @media (max-width: $phone) {
   .back-to-top {
     right: calc(30px + var(--bar-width, 0px));
     bottom: 18px;
     width: 48px;
     height: 48px;
+
+    // The fields of the contact form reach under it here.
+    &.is-over-form {
+      visibility: hidden;
+      opacity: 0;
+    }
   }
 }
 

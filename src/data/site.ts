@@ -21,13 +21,16 @@ export const socialLinks = [
   {
     href: 'https://www.linkedin.com/in/%C3%A1ngela-curzi-572372ba/',
     label: 'LinkedIn',
+    handle: 'Ángela Curzi',
   },
   {
     href: 'https://github.com/AnVolkova10',
     label: 'GitHub',
+    handle: 'AnVolkova10',
   },
   {
     href: 'https://youtube.com/@anvolkova10',
     label: 'YouTube',
+    handle: '@anvolkova10',
   },
 ];

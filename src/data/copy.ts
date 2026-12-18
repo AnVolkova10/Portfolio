@@ -113,6 +113,8 @@ export const projectsCopy = {
   // Each link is named for what it leads to.
   links: {
     video: t('Video del caso', 'Case video'),
+    // The work itself is a video: a film, an episode, a reel.
+    watch: t('Ver el video', 'Watch the video'),
     site: t('Sitio web', 'Website'),
     demo: t('Ver la demo', 'Watch the demo'),
     caseStudy: t('Leer el caso', 'Case study'),

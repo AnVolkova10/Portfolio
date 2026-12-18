@@ -22,6 +22,7 @@ import { withoutVersion } from './stackNames';
 const projectStatuses: ProjectStatus[] = ['draft', 'published', 'archived'];
 const projectLinkKinds: ProjectLinkKind[] = [
   'video',
+  'watch',
   'site',
   'demo',
   'caseStudy',

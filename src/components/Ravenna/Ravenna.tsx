@@ -35,6 +35,8 @@ interface RavennaProps {
   label: string;
   /** What invites to type on the look that is written in code. */
   typeHint: string;
+  /** Whether the page is showing its other side, where she is not seen. */
+  away?: boolean;
 }
 
 /**
@@ -46,7 +48,7 @@ interface RavennaProps {
  * purr. The turns wait while the pointer is on her, so there is time to
  * play with each one.
  */
-export const Ravenna = ({ label, typeHint }: RavennaProps) => {
+export const Ravenna = ({ label, typeHint, away = false }: RavennaProps) => {
   const [look, setLook] = useState<Look>('pixel');
   const [held, setHeld] = useState(false);
   const [petted, setPetted] = useState(0);
@@ -54,8 +56,29 @@ export const Ravenna = ({ label, typeHint }: RavennaProps) => {
   // The late looks take a moment to arrive, and some devices cannot draw
   // them: until one is there, its turn is skipped.
   const [drawn, setDrawn] = useState(NONE_DRAWN);
+  // Scrolled out of the page, or behind the other side, she rests: nothing
+  // is drawn and no turn passes.
+  const [onPage, setOnPage] = useState(true);
+  const seen = onPage && !away;
+  const rootRef = useRef<HTMLDivElement>(null);
   const petRef = useRef<HTMLDivElement>(null);
   const playedAt = useRef(-Infinity);
+
+  useEffect(() => {
+    const root = rootRef.current;
+
+    if (!root || !('IntersectionObserver' in window)) {
+      return;
+    }
+
+    const watcher = new IntersectionObserver(([entry]) =>
+      setOnPage(entry.isIntersecting),
+    );
+
+    watcher.observe(root);
+
+    return () => watcher.disconnect();
+  }, []);
 
   // The late looks are asked for once the page has settled, not with it;
   // and not at all where less motion was asked for: there she takes no turns.
@@ -70,7 +93,7 @@ export const Ravenna = ({ label, typeHint }: RavennaProps) => {
   }, []);
 
   useEffect(() => {
-    if (held || prefersReducedMotion()) {
+    if (held || !seen || prefersReducedMotion()) {
       return;
     }
 
@@ -91,7 +114,7 @@ export const Ravenna = ({ label, typeHint }: RavennaProps) => {
     }, TURN_MS);
 
     return () => window.clearInterval(turns);
-  }, [held, drawn]);
+  }, [held, seen, drawn]);
 
   const settled = useMemo(() => {
     const tell = (late: LateLook) => (isDrawn: boolean) =>
@@ -130,6 +153,7 @@ export const Ravenna = ({ label, typeHint }: RavennaProps) => {
     <div
       className='ravenna'
       data-look={look}
+      ref={rootRef}
       onPointerEnter={() => setHeld(true)}
       onPointerLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
@@ -149,21 +173,21 @@ export const Ravenna = ({ label, typeHint }: RavennaProps) => {
             <Suspense fallback={null}>
               <div className='ravenna__layer ravenna__layer--solid'>
                 <RavennaSolid
-                  active={look === 'solid'}
+                  active={seen && look === 'solid'}
                   petted={petted}
                   onSettled={settled.solid}
                 />
               </div>
               <div className='ravenna__layer ravenna__layer--particles'>
                 <RavennaParticles
-                  active={look === 'particles'}
+                  active={seen && look === 'particles'}
                   petted={petted}
                   onSettled={settled.particles}
                 />
               </div>
               <div className='ravenna__layer ravenna__layer--code'>
                 <RavennaCode
-                  active={look === 'code'}
+                  active={seen && look === 'code'}
                   petted={petted}
                   onSettled={settled.code}
                   hint={typeHint}

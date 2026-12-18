@@ -5953,7 +5953,11 @@
       }
     },
     "links": [
-      { "kind": "site", "url": "https://www.instagram.com/saladillofc.fem/" }
+      {
+        "kind": "site",
+        "url": "https://www.instagram.com/saladillofc.fem/",
+        "label": { "es": "Ver en Instagram", "en": "See on Instagram" }
+      }
     ]
   },
   {
@@ -6001,7 +6005,11 @@
       }
     },
     "links": [
-      { "kind": "site", "url": "https://www.instagram.com/cocuchafc/" }
+      {
+        "kind": "site",
+        "url": "https://www.instagram.com/cocuchafc/",
+        "label": { "es": "Ver en Instagram", "en": "See on Instagram" }
+      }
     ]
   },
   {
@@ -6122,8 +6130,8 @@
         "en": "DeitaLab Data Science Courses"
       },
       "description": {
-        "es": "Editora de video",
-        "en": "Video Editor"
+        "es": "Edición de video",
+        "en": "Video editing"
       },
       "stack": ["Edición de video", "Contenido educativo", "Postproducción audiovisual"]
     },
@@ -6156,8 +6164,8 @@
       "en": "Ministry of Culture — Documentary Series: Weavers of Santiago del Estero"
     },
     "summary": {
-      "es": "Edición de video para la serie documental sobre las teleras de Santiago del Estero.",
-      "en": "Video editing for the documentary series about the weavers of Santiago del Estero."
+      "es": "Edité el video de la serie documental del Ministerio de Cultura sobre las teleras de Santiago del Estero. El primer capítulo, Majada Sud, dura casi 10 minutos.",
+      "en": "I edited the video for the Ministry of Culture documentary series about the weavers of Santiago del Estero. The first episode, Majada Sud, runs almost 10 minutes."
     },
     "role": {
       "es": "Editora de video",
@@ -6170,8 +6178,8 @@
         "en": "Documentary Series: Weavers of Santiago del Estero"
       },
       "description": {
-        "es": "Editora de video",
-        "en": "Video Editor"
+        "es": "Edición de video",
+        "en": "Video editing"
       },
       "stack": ["Edición de video", "Documental", "Postproducción audiovisual"]
     },
@@ -6187,7 +6195,11 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://youtu.be/1t8wTjuZcN8" }
+      {
+        "kind": "watch",
+        "url": "https://youtu.be/1t8wTjuZcN8",
+        "label": { "es": "Ver el capítulo 1", "en": "Watch episode 1" }
+      }
     ]
   },
   {
@@ -6204,8 +6216,8 @@
       "en": "Atlas Academy — Marketing Courses"
     },
     "summary": {
-      "es": "Edición de video para los contenidos formativos de los cursos de marketing de Atlas Academy.",
-      "en": "Video editing for the educational content of Atlas Academy's marketing courses."
+      "es": "Edité los videos de los cursos de marketing de Atlas Academy. El link lleva a un video corto de uno de los cursos.",
+      "en": "I edited the videos for Atlas Academy's marketing courses. The link leads to a short video from one of them."
     },
     "role": {
       "es": "Editora de video",
@@ -6218,8 +6230,8 @@
         "en": "Marketing Courses: Atlas Academy"
       },
       "description": {
-        "es": "Editora de video",
-        "en": "Video Editor"
+        "es": "Edición de video",
+        "en": "Video editing"
       },
       "stack": ["Edición de video", "Contenido educativo", "Postproducción audiovisual"]
     },
@@ -6235,7 +6247,11 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://www.youtube.com/watch?v=s5tn39aShpQ" }
+      {
+        "kind": "watch",
+        "url": "https://www.youtube.com/watch?v=s5tn39aShpQ",
+        "label": { "es": "Ver una muestra", "en": "Watch a sample" }
+      }
     ]
   },
   {
@@ -6266,8 +6282,8 @@
         "en": "Documentary: 8 de Enero"
       },
       "description": {
-        "es": "Montajista",
-        "en": "Film Editor"
+        "es": "Montaje",
+        "en": "Film editing"
       },
       "stack": ["Montaje cinematográfico", "Documental", "Postproducción audiovisual"]
     },
@@ -6283,7 +6299,11 @@
       }
     },
     "links": [
-      { "kind": "caseStudy", "url": "https://www.imdb.com/title/tt27823929/" }
+      {
+        "kind": "site",
+        "url": "https://www.imdb.com/title/tt27823929/",
+        "label": { "es": "Ver la ficha en IMDb", "en": "See it on IMDb" }
+      }
     ]
   },
   {
@@ -6314,8 +6334,8 @@
         "en": "Ads, Reels & Trailers for Social Media & Companies"
       },
       "description": {
-        "es": "Editora de video",
-        "en": "Video Editor"
+        "es": "Edición de video",
+        "en": "Video editing"
       },
       "stack": ["Edición de video", "Contenido para redes sociales", "Postproducción audiovisual"]
     },
@@ -6331,7 +6351,11 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://www.instagram.com/reel/CXw0S_oljFO/" }
+      {
+        "kind": "watch",
+        "url": "https://www.instagram.com/reel/CXw0S_oljFO/",
+        "label": { "es": "Ver un reel", "en": "Watch a reel" }
+      }
     ]
   },
   {
@@ -6348,8 +6372,8 @@
       "en": "Short Film: A Day in a Life"
     },
     "summary": {
-      "es": "Cortometraje en el que trabajé como directora, productora, montajista, directora de fotografía y guionista.",
-      "en": "Short film in which I worked as director, producer, film editor, cinematographer, and writer."
+      "es": "Un corto de 3 minutos, de 2021. Lo dirigí, lo produje, lo escribí, hice la fotografía y lo monté.",
+      "en": "A 3-minute short film from 2021. I directed, produced, wrote, shot and edited it."
     },
     "role": {
       "es": "Directora, productora, montajista, directora de fotografía y guionista",
@@ -6363,7 +6387,7 @@
       },
       "description": {
         "es": "Dirección, producción, montaje, fotografía y guion",
-        "en": "Director, Producer, Film Editor, Cinematographer & Writer"
+        "en": "Directing, production, editing, cinematography and writing"
       },
       "stack": ["Dirección", "Producción", "Montaje", "Dirección de fotografía", "Guion"]
     },
@@ -6379,7 +6403,11 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://www.youtube.com/watch?v=J4g6-nsCGVs" }
+      {
+        "kind": "watch",
+        "url": "https://www.youtube.com/watch?v=J4g6-nsCGVs",
+        "label": { "es": "Ver el corto", "en": "Watch the short film" }
+      }
     ]
   },
   {
@@ -6396,8 +6424,8 @@
       "en": "Animated Short Film: De otro mundo"
     },
     "summary": {
-      "es": "Cortometraje animado en el que trabajé como productora, guionista, animadora y montajista.",
-      "en": "Animated short film in which I worked as producer, writer, animator, and film editor."
+      "es": "Un corto animado de poco más de un minuto, de 2019. Lo produje, lo escribí, lo animé y lo monté.",
+      "en": "An animated short film of just over a minute, from 2019. I produced, wrote, animated and edited it."
     },
     "role": {
       "es": "Productora, guionista, animadora y montajista",
@@ -6411,7 +6439,7 @@
       },
       "description": {
         "es": "Producción, guion, animación y montaje",
-        "en": "Producer, Writer, Animator & Film Editor"
+        "en": "Production, writing, animation and editing"
       },
       "stack": ["Producción", "Guion", "Animación", "Montaje"]
     },
@@ -6427,7 +6455,11 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://youtu.be/JTTjqIs7YlM" }
+      {
+        "kind": "watch",
+        "url": "https://youtu.be/JTTjqIs7YlM",
+        "label": { "es": "Ver el corto", "en": "Watch the short film" }
+      }
     ]
   },
   {
@@ -6444,8 +6476,8 @@
       "en": "Experimental Short Film: DISTANCIA CRÍTICA"
     },
     "summary": {
-      "es": "Cortometraje experimental en el que trabajé como directora, guionista y montajista.",
-      "en": "Experimental short film in which I worked as director, writer, and film editor."
+      "es": "Un corto experimental de 3 minutos, de 2019, con música de Alison Wonderland. Lo dirigí, lo escribí y lo monté.",
+      "en": "A 3-minute experimental short film from 2019, with music by Alison Wonderland. I directed, wrote and edited it."
     },
     "role": {
       "es": "Directora, guionista y montajista",
@@ -6459,7 +6491,7 @@
       },
       "description": {
         "es": "Dirección, guion y montaje",
-        "en": "Director, Writer & Film Editor"
+        "en": "Directing, writing and editing"
       },
       "stack": ["Dirección", "Guion", "Montaje", "Cine experimental"]
     },
@@ -6475,7 +6507,11 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://youtu.be/aNGeJPVGJyI" }
+      {
+        "kind": "watch",
+        "url": "https://youtu.be/aNGeJPVGJyI",
+        "label": { "es": "Ver el corto", "en": "Watch the short film" }
+      }
     ]
   },
   {
@@ -6492,8 +6528,8 @@
       "en": "Short Film: Piquenique"
     },
     "summary": {
-      "es": "Cortometraje en el que trabajé como directora, guionista y montajista.",
-      "en": "Short film in which I worked as director, writer, and film editor."
+      "es": "Un corto de 5 minutos, de 2018. Lo dirigí, lo escribí y lo monté.",
+      "en": "A 5-minute short film from 2018. I directed, wrote and edited it."
     },
     "role": {
       "es": "Directora, guionista y montajista",
@@ -6507,7 +6543,7 @@
       },
       "description": {
         "es": "Dirección, guion y montaje",
-        "en": "Director, Writer & Film Editor"
+        "en": "Directing, writing and editing"
       },
       "stack": ["Dirección", "Guion", "Montaje"]
     },
@@ -6523,7 +6559,11 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://youtu.be/Qpb2eatCaeI" }
+      {
+        "kind": "watch",
+        "url": "https://youtu.be/Qpb2eatCaeI",
+        "label": { "es": "Ver el corto", "en": "Watch the short film" }
+      }
     ]
   },
   {
@@ -6540,8 +6580,8 @@
       "en": "Animated Short Film: Game Over"
     },
     "summary": {
-      "es": "Cortometraje animado en el que trabajé como productora, guionista, animadora y montajista.",
-      "en": "Animated short film in which I worked as producer, writer, animator, and film editor."
+      "es": "Un corto animado de un minuto, de 2018. Lo produje, lo escribí, lo animé y lo monté.",
+      "en": "A one-minute animated short film from 2018. I produced, wrote, animated and edited it."
     },
     "role": {
       "es": "Productora, guionista, animadora y montajista",
@@ -6555,7 +6595,7 @@
       },
       "description": {
         "es": "Producción, guion, animación y montaje",
-        "en": "Producer, Writer, Animator & Film Editor"
+        "en": "Production, writing, animation and editing"
       },
       "stack": ["Producción", "Guion", "Animación", "Montaje"]
     },
@@ -6571,7 +6611,11 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://www.youtube.com/watch?v=eptHG8I0OGw" }
+      {
+        "kind": "watch",
+        "url": "https://www.youtube.com/watch?v=eptHG8I0OGw",
+        "label": { "es": "Ver el corto", "en": "Watch the short film" }
+      }
     ]
   },
   {
@@ -6588,8 +6632,8 @@
       "en": "Short Film: Sopa de Gaviota"
     },
     "summary": {
-      "es": "Cortometraje en el que trabajé como directora, montajista y adaptadora de guion.",
-      "en": "Short film in which I worked as director, film editor, and screenplay adapter."
+      "es": "Un corto de 3 minutos, de 2018. Lo dirigí, lo monté y adapté el guion.",
+      "en": "A 3-minute short film from 2018. I directed it, edited it and adapted the screenplay."
     },
     "role": {
       "es": "Directora, montajista y adaptadora de guion",
@@ -6603,7 +6647,7 @@
       },
       "description": {
         "es": "Dirección, montaje y adaptación de guion",
-        "en": "Director, Film Editor & Screenplay Adapter"
+        "en": "Directing, editing and screenplay adaptation"
       },
       "stack": ["Dirección", "Montaje", "Adaptación de guion"]
     },
@@ -6619,7 +6663,11 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://www.youtube.com/watch?v=Y6RlBPL1vaU" }
+      {
+        "kind": "watch",
+        "url": "https://www.youtube.com/watch?v=Y6RlBPL1vaU",
+        "label": { "es": "Ver el corto", "en": "Watch the short film" }
+      }
     ]
   },
   {
@@ -6636,8 +6684,8 @@
       "en": "One-Shot TV Show: Conscientemente"
     },
     "summary": {
-      "es": "Programa unitario de televisión en el que trabajé como productora, guionista y montajista.",
-      "en": "One-shot television program in which I worked as producer, writer, and film editor."
+      "es": "Un programa de televisión de 23 minutos, de 2017, hecho para la cátedra de Iluminación y Cámara II. Lo produje, lo escribí y lo monté.",
+      "en": "A 23-minute television programme from 2017, made for the Lighting and Camera II course. I produced, wrote and edited it."
     },
     "role": {
       "es": "Productora, guionista y montajista",
@@ -6651,7 +6699,7 @@
       },
       "description": {
         "es": "Producción, guion y montaje",
-        "en": "Producer, Writer & Film Editor"
+        "en": "Production, writing and editing"
       },
       "stack": ["Producción", "Guion", "Montaje", "Televisión"]
     },
@@ -6667,7 +6715,11 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://www.youtube.com/watch?v=jcDuR79r7vo" }
+      {
+        "kind": "watch",
+        "url": "https://www.youtube.com/watch?v=jcDuR79r7vo",
+        "label": { "es": "Ver el programa", "en": "Watch the programme" }
+      }
     ]
   },
   {
@@ -6684,8 +6736,8 @@
       "en": "Short Film: El primer Vórtex"
     },
     "summary": {
-      "es": "Cortometraje en el que trabajé como directora, guionista, montajista y directora de fotografía.",
-      "en": "Short film in which I worked as director, writer, film editor, and cinematographer."
+      "es": "Un corto de 8 minutos, de 2016. Lo dirigí, lo escribí, hice la fotografía y lo monté.",
+      "en": "An 8-minute short film from 2016. I directed, wrote, shot and edited it."
     },
     "role": {
       "es": "Directora, guionista, montajista y directora de fotografía",
@@ -6699,7 +6751,7 @@
       },
       "description": {
         "es": "Dirección, guion, montaje y fotografía",
-        "en": "Director, Writer, Film Editor & Cinematographer"
+        "en": "Directing, writing, editing and cinematography"
       },
       "stack": ["Dirección", "Guion", "Montaje", "Dirección de fotografía"]
     },
@@ -6715,7 +6767,11 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://www.youtube.com/watch?v=QN-BeSt9RUA" }
+      {
+        "kind": "watch",
+        "url": "https://www.youtube.com/watch?v=QN-BeSt9RUA",
+        "label": { "es": "Ver el corto", "en": "Watch the short film" }
+      }
     ]
   },
   {
@@ -6732,8 +6788,8 @@
       "en": "Short Film: My Funny Valentine"
     },
     "summary": {
-      "es": "Cortometraje en el que trabajé como productora y montajista.",
-      "en": "Short film in which I worked as producer and film editor."
+      "es": "Un corto en blanco y negro de menos de 3 minutos, de 2016, hecho para la cátedra de Iluminación y Cámara II. Lo produje y lo monté.",
+      "en": "A black-and-white short film of under 3 minutes, from 2016, made for the Lighting and Camera II course. I produced and edited it."
     },
     "role": {
       "es": "Productora y montajista",
@@ -6747,7 +6803,7 @@
       },
       "description": {
         "es": "Producción y montaje",
-        "en": "Producer & Film Editor"
+        "en": "Production and editing"
       },
       "stack": ["Producción", "Montaje"]
     },
@@ -6763,7 +6819,11 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://www.youtube.com/watch?v=WvjpIZsgQrU" }
+      {
+        "kind": "watch",
+        "url": "https://www.youtube.com/watch?v=WvjpIZsgQrU",
+        "label": { "es": "Ver el corto", "en": "Watch the short film" }
+      }
     ]
   },
   {
@@ -6780,8 +6840,8 @@
       "en": "Documentary Short Film: Un Día de Perros"
     },
     "summary": {
-      "es": "Cortometraje documental en el que trabajé como productora y montajista.",
-      "en": "Documentary short film in which I worked as producer and film editor."
+      "es": "Un corto documental de 4 minutos, de 2016, hecho para la cátedra de Montaje II. Lo produje y lo monté.",
+      "en": "A 4-minute documentary short from 2016, made for the Editing II course. I produced and edited it."
     },
     "role": {
       "es": "Productora y montajista",
@@ -6795,7 +6855,7 @@
       },
       "description": {
         "es": "Producción y montaje",
-        "en": "Producer & Film Editor"
+        "en": "Production and editing"
       },
       "stack": ["Producción", "Montaje", "Documental"]
     },
@@ -6811,7 +6871,11 @@
       }
     },
     "links": [
-      { "kind": "demo", "url": "https://www.youtube.com/watch?v=LhunXPfMcI4" }
+      {
+        "kind": "watch",
+        "url": "https://www.youtube.com/watch?v=LhunXPfMcI4",
+        "label": { "es": "Ver el corto", "en": "Watch the short film" }
+      }
     ]
   }
 ]

@@ -67,10 +67,18 @@ export interface ProjectReference {
 
 /**
  * What a link leads to. Each kind has its own name on the page, so a video
- * of the case is not called a demo and a website is not called a project.
+ * of the case is not called a demo, a film to watch is not called a case,
+ * and a website is not called a project.
  */
 export type ProjectLinkKind =
-  'video' | 'site' | 'demo' | 'caseStudy' | 'press' | 'post' | 'repository';
+  | 'video'
+  | 'watch'
+  | 'site'
+  | 'demo'
+  | 'caseStudy'
+  | 'press'
+  | 'post'
+  | 'repository';
 
 export interface ProjectLink {
   kind: ProjectLinkKind;

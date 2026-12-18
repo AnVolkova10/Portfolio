@@ -79,7 +79,7 @@ const renderBlock = (
 
 const HeroPanel = ({ id }: { id: Side }) => {
   const { locale } = useLanguage();
-  const { side, settle } = useSide();
+  const { side, layoutSide, dragging, settle } = useSide();
   const other = otherSide(id);
   const options = {
     locale,
@@ -107,6 +107,8 @@ const HeroPanel = ({ id }: { id: Side }) => {
             <Ravenna
               label={sideUi.catAlt[locale]}
               typeHint={sideUi.catType[locale]}
+              // At rest on the other side nobody sees her.
+              away={!dragging && side === layoutSide && side !== 'code'}
             />
           ) : (
             <HeroStills

@@ -1,5 +1,5 @@
 import './BackToTopStyles.scss';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { navCopy } from '../../data/copy';
 import { useScrollFrame } from '../../hooks/useScrollFrame';
 import { useLanguage } from '../../i18n/useLanguage';
@@ -17,6 +17,27 @@ export const BackToTop = () => {
   const { side } = useSide();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [shown, setShown] = useState(false);
+  // On a narrow page the button sits over the fields of the contact form
+  // when the form reaches the foot of the window: there it steps aside.
+  const [overForm, setOverForm] = useState(false);
+
+  useEffect(() => {
+    const form = document.querySelector('#connect form');
+
+    if (!form || !('IntersectionObserver' in window)) {
+      return;
+    }
+
+    // Only the foot of the window counts: the strip where the button is.
+    const watcher = new IntersectionObserver(
+      ([entry]) => setOverForm(entry.isIntersecting),
+      { rootMargin: '-88% 0px 0px 0px' },
+    );
+
+    watcher.observe(form);
+
+    return () => watcher.disconnect();
+  }, []);
 
   useScrollFrame(() => {
     const root = document.documentElement;
@@ -33,7 +54,7 @@ export const BackToTop = () => {
 
   return (
     <button
-      className={`back-to-top back-to-top--${side}${shown ? ' is-shown' : ''}`}
+      className={`back-to-top back-to-top--${side}${shown ? ' is-shown' : ''}${overForm ? ' is-over-form' : ''}`}
       type='button'
       ref={buttonRef}
       aria-label={navCopy.backToTop[locale]}
