@@ -1,9 +1,8 @@
 @use '../../styles/theme' as *;
 
 // Her looks share the same box, one on show. Each has its own way in: the
-// sprite arrives in slices, like a bad signal, and the model turns in like
-// a card; the cloud gathers from dust and the letters are typed in, and
-// those two do it themselves.
+// sprite arrives in slices, like a bad signal; every other look plays its
+// own way in itself.
 .ravenna {
   position: relative;
   width: min(100%, 340px);
@@ -49,21 +48,17 @@
     }
   }
 
-  &[data-look='solid'] &__layer--solid,
-  &[data-look='particles'] &__layer--particles,
-  &[data-look='code'] &__layer--code,
-  &[data-look='pixel'] &__layer--pixel {
+  &[data-layer='studio'] &__layer--studio,
+  &[data-layer='particles'] &__layer--particles,
+  &[data-layer='code'] &__layer--code,
+  &[data-layer='pixel'] &__layer--pixel {
     opacity: 1;
     pointer-events: auto;
     visibility: visible;
     transition: none;
   }
 
-  &[data-look='solid'] &__layer--solid {
-    animation: ravenna-turn 0.8s $ease-out both;
-  }
-
-  &[data-look='pixel'] &__layer--pixel {
+  &[data-layer='pixel'] &__layer--pixel {
     animation: ravenna-signal 0.7s steps(1) both;
   }
 
@@ -77,6 +72,12 @@
       width: 100%;
       height: 100%;
     }
+  }
+
+  // The sheet her studio looks are drawn on.
+  &__sheet {
+    position: absolute;
+    inset: 0;
   }
 
   &__pixel {
@@ -124,18 +125,6 @@
 
   50% {
     transform: translateY(10px);
-  }
-}
-
-@keyframes ravenna-turn {
-  from {
-    opacity: 0;
-    transform: perspective(900px) rotateY(-110deg) scale(0.86);
-  }
-
-  to {
-    opacity: 1;
-    transform: perspective(900px) rotateY(0) scale(1);
   }
 }
 

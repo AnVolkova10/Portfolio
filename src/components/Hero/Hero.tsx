@@ -107,6 +107,7 @@ const HeroPanel = ({ id }: { id: Side }) => {
             <Ravenna
               label={sideUi.catAlt[locale]}
               typeHint={sideUi.catType[locale]}
+              locale={locale}
               // At rest on the other side nobody sees her.
               away={!dragging && side === layoutSide && side !== 'code'}
             />

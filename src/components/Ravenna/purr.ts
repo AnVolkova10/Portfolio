@@ -1,8 +1,10 @@
 /** How long a purr lasts, in seconds: a breath in and a breath out. */
-const PURR_SECONDS = 1.9;
+export const PURR_SECONDS = 1.9;
 
 let context: AudioContext | null = null;
 let rumble: AudioBuffer | null = null;
+// What listens to her purr without changing it: the looks that draw it.
+let ear: AnalyserNode | null = null;
 
 /** Two seconds of low noise: what a purr is made of before it is shaped. */
 const rumbleOf = (audio: BaseAudioContext): AudioBuffer => {
@@ -23,12 +25,14 @@ const rumbleOf = (audio: BaseAudioContext): AudioBuffer => {
 /**
  * Builds a purr in an audio context, to start at `at`: a low rumble cut
  * into some twenty-five beats a second, a little faster and brighter while
- * she breathes in than while she breathes out.
+ * she breathes in than while she breathes out. What is given as `heard`
+ * gets the same sound, to read it: it changes nothing of what plays.
  */
 export const shapePurr = (
   audio: BaseAudioContext,
   noise: AudioBuffer,
   at: number,
+  heard?: AudioNode,
 ): void => {
   const source = audio.createBufferSource();
   const body = audio.createBiquadFilter();
@@ -62,6 +66,11 @@ export const shapePurr = (
 
   pulse.connect(depth).connect(beat.gain);
   source.connect(body).connect(beat).connect(breath).connect(audio.destination);
+
+  if (heard) {
+    breath.connect(heard);
+  }
+
   source.start(at);
   pulse.start(at);
   source.stop(at + PURR_SECONDS + 0.05);
@@ -82,6 +91,28 @@ export const playPurr = (): void => {
 
   context ??= new Audio();
   rumble ??= rumbleOf(context);
+
+  if (!ear) {
+    ear = context.createAnalyser();
+    // Long enough to hold a few beats of the purr.
+    ear.fftSize = 4096;
+  }
+
   void context.resume();
-  shapePurr(context, rumble, context.currentTime + 0.02);
+  shapePurr(context, rumble, context.currentTime + 0.02, ear);
+};
+
+/**
+ * Reads the sound of her purr as it is right now into `wave`, a number for
+ * each instant from -1 to 1. False where there is no sound to read: she
+ * never purred yet, or this browser has no audio.
+ */
+export const readPurr = (wave: Float32Array<ArrayBuffer>): boolean => {
+  if (!ear || context?.state !== 'running') {
+    return false;
+  }
+
+  ear.getFloatTimeDomainData(wave);
+
+  return true;
 };

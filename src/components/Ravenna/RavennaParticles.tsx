@@ -24,11 +24,10 @@ import type { LateLookProps } from './looks';
 const DENSITY = 2600;
 /** The side of the picture of her that says what is in front of what. */
 const MASK = 512;
-/** How long the points take to fly out, and to come back, in seconds. */
-const OUT = 0.28;
-const BACK = 1.1;
-/** How long they take to gather when she arrives: her turn is short. */
+/** How long the points take to gather when she arrives: her turn is short. */
 const GATHER = 0.65;
+/** How long a pet goes on in her dust, in seconds. */
+const PET = 2.4;
 
 /** Paints how far each dot of her is from the camera, in two colours. */
 const DEPTH_VERTEX = /* glsl */ `
@@ -54,10 +53,13 @@ const DEPTH_FRAGMENT = /* glsl */ `
 const VERTEX = /* glsl */ `
   attribute vec3 aColor;
   attribute vec3 aSeed;
+  attribute vec3 aOut;
   attribute float aSize;
   uniform float uTime;
   uniform float uBurst;
   uniform float uHeight;
+  uniform float uPet;
+  uniform vec3 uPetAt;
   uniform vec3 uPointer;
   varying vec3 vColor;
   varying float vFade;
@@ -78,16 +80,39 @@ const VERTEX = /* glsl */ `
     float near = smoothstep(0.7, 0.0, length(away));
     spot += normalize(away + 0.0001) * near * 0.3;
 
-    // Thrown, every point goes its own way, and they all come back.
+    // Petted, she fluffs up: a ripple leaves the hand and crosses her, and
+    // lights her dust warm as it goes.
+    float far = distance(position, uPetAt);
+    float ring =
+      exp(-pow((far - uPet * 2.6) / 0.3, 2.0)) * max(0.0, 1.0 - uPet / 1.3);
+    float puff =
+      smoothstep(0.0, 0.12, uPet) * pow(max(0.0, 1.0 - uPet / 1.5), 2.0);
+
+    spot += aOut * (ring * 0.17 + puff * 0.05);
+
+    // A few points let go as the ripple passes, rise like sparks and go
+    // out; they are back in their place when the pet is over.
+    float spark = step(0.972, fract(aSeed.x * 91.7 + aSeed.y * 13.3));
+    float rising = step(uPet, 1.9);
+    float lift = clamp((uPet - far / 2.6) / 1.25, 0.0, 1.0) * rising;
+    float high = 0.45 + 0.5 * fract(aSeed.z * 57.3);
+
+    spot.y += spark * lift * high;
+    spot.x += spark * lift * sin(lift * 7.0 + aSeed.z * 20.0) * 0.07;
+
+    // Arriving, every point comes from its own way out, like gathered dust.
     float reach = 1.0 + 1.0 * fract(aSeed.x * 13.7 + aSeed.y * 7.1);
     spot += aSeed * uBurst * reach;
     spot.y -= uBurst * uBurst * 0.5;
 
     vec4 seen = modelViewMatrix * vec4(spot, 1.0);
+    float glow = ring + spark * lift * (1.0 - lift) * 4.0;
 
     gl_Position = projectionMatrix * seen;
-    gl_PointSize = aSize * (1.0 + uBurst * 0.8) * uHeight / (0.4618 * -seen.z);
-    vColor = aColor;
+    gl_PointSize =
+      aSize * (1.0 + uBurst * 0.8 + min(1.0, glow) * 0.9) * uHeight /
+      (0.4618 * -seen.z);
+    vColor = aColor + vec3(1.0, 0.6, 0.32) * min(1.0, glow) * 0.55;
 
     // Thrown dust thins out towards the edge of what is drawn, so the box
     // it is drawn in never shows.
@@ -95,6 +120,14 @@ const VERTEX = /* glsl */ `
     float atEdge = smoothstep(0.45, 1.0, length(onPage));
 
     vFade = (1.0 - uBurst * 0.45) * (1.0 - atEdge * min(1.0, uBurst * 5.0));
+    // A spark goes out at the top of its rise, and comes back on in place.
+    vFade *= mix(
+      1.0,
+      rising > 0.5
+        ? 1.0 - smoothstep(0.55, 1.0, lift)
+        : smoothstep(1.9, 2.3, uPet),
+      spark
+    );
   }
 `;
 
@@ -108,6 +141,9 @@ const FRAGMENT = /* glsl */ `
     gl_FragColor = vec4(vColor * glow * vFade, glow * vFade);
   }
 `;
+
+/** Between her eyes, in the space of the cloud. */
+const BROW = new Vector3(0, 0.55, 0.6);
 
 /** The area of a part as it sits on her, to give it its share of points. */
 const areaOf = (mesh: Mesh): number => {
@@ -137,7 +173,8 @@ const areaOf = (mesh: Mesh): number => {
  * Ravenna as a cloud of points of light that take her shape from the 3D
  * model: her outline lit, pink on one side and blue on the other, and her
  * eyes. She comes in as dust that gathers; the pointer parts her, and a
- * pet blows her apart before she comes back together.
+ * pet fluffs her up: a warm ripple crosses her from the hand, and a few
+ * sparks rise from her.
  */
 const RavennaParticles = ({ active, petted, onSettled }: LateLookProps) => {
   const holderRef = useRef<HTMLDivElement>(null);
@@ -190,6 +227,7 @@ const RavennaParticles = ({ active, petted, onSettled }: LateLookProps) => {
     const positions: number[] = [];
     const colours: number[] = [];
     const seeds: number[] = [];
+    const outs: number[] = [];
     const sizes: number[] = [];
     const spot = new Vector3();
     const out = new Vector3();
@@ -326,6 +364,10 @@ const RavennaParticles = ({ active, petted, onSettled }: LateLookProps) => {
           .normalize()
           .multiplyScalar(0.35 + Math.random() * 0.65);
         seeds.push(way.x, way.y, way.z);
+        // Her fur fluffs up when she is petted; her whiskers and her eyes
+        // hardly move.
+        out.multiplyScalar(kind === 'whisker' ? 0 : kind === 'eye' ? 0.25 : 1);
+        outs.push(out.x, out.y, out.z);
         sizes.push(size);
       }
     };
@@ -335,6 +377,8 @@ const RavennaParticles = ({ active, petted, onSettled }: LateLookProps) => {
       uTime: { value: 0 },
       uBurst: { value: 1 },
       uHeight: { value: 1 },
+      uPet: { value: PET },
+      uPetAt: { value: new Vector3() },
       uPointer: { value: new Vector3(0, 0, 99) },
     };
     const cloud = new Points(
@@ -356,7 +400,9 @@ const RavennaParticles = ({ active, petted, onSettled }: LateLookProps) => {
     let frame = 0;
     let scattering = 0;
     let thrownAt = -Infinity;
-    let back = BACK;
+    let pettedAt = -Infinity;
+    // Where a hand was last on her, and when: a tap is gone before its pet.
+    const touched = { at: new Vector3(), when: -Infinity };
 
     cloud.frustumCulled = false;
     scene.add(cloud);
@@ -374,25 +420,21 @@ const RavennaParticles = ({ active, petted, onSettled }: LateLookProps) => {
       }
     };
     const draw = (now: number) => {
-      const since = (now - thrownAt) / 1000;
-      // Out fast, back slowly.
-      const burst =
-        since < OUT
-          ? 1 - (1 - since / OUT) ** 3
-          : Math.max(0, 1 - (since - OUT) / back) ** 2.4;
+      // She gathers from dust, fast at first and gently at the end.
+      const burst = Math.max(0, 1 - (now - thrownAt) / 1000 / GATHER) ** 2.4;
 
       lean.x += (lean.want - lean.x) * 0.06;
       cloud.rotation.y = -0.14 + Math.sin(now / 2100) * 0.1 + lean.x * 0.3;
       uniforms.uTime.value = now / 1000;
       uniforms.uBurst.value = burst;
+      uniforms.uPet.value = Math.min(PET, (now - pettedAt) / 1000);
       renderer.render(scene, camera);
       frame = activeRef.current ? requestAnimationFrame(draw) : 0;
     };
     const wake = (arriving: boolean) => {
-      // She comes in as dust that gathers: the way back of a throw.
+      // She comes in as dust that gathers.
       if (arriving) {
-        thrownAt = performance.now() - OUT * 1000;
-        back = GATHER;
+        thrownAt = performance.now();
       }
 
       if (!frame) {
@@ -419,6 +461,8 @@ const RavennaParticles = ({ active, petted, onSettled }: LateLookProps) => {
       if (ray.ray.intersectPlane(wall, spot)) {
         // The cloud is turned: the pointer goes into its own space.
         uniforms.uPointer.value.copy(cloud.worldToLocal(spot));
+        touched.at.copy(uniforms.uPointer.value);
+        touched.when = performance.now();
       }
 
       lean.want = where.x;
@@ -447,29 +491,48 @@ const RavennaParticles = ({ active, petted, onSettled }: LateLookProps) => {
         'aSeed',
         new BufferAttribute(new Float32Array(seeds), 3),
       );
+      dust.setAttribute('aOut', new BufferAttribute(new Float32Array(outs), 3));
       dust.setAttribute(
         'aSize',
         new BufferAttribute(new Float32Array(sizes), 1),
       );
       settledRef.current(true);
     };
+    // A finger that lifts is no longer there to part her.
+    const lift = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') {
+        uniforms.uPointer.value.set(0, 0, 99);
+        lean.want = 0;
+      }
+    };
     const observer = new ResizeObserver(fit);
 
     wakeRef.current = wake;
     petRef.current = () => {
-      thrownAt = performance.now();
-      back = BACK;
+      pettedAt = performance.now();
+      // The ripple leaves from under the hand; with no hand to go by, from
+      // between her eyes.
+      uniforms.uPetAt.value.copy(
+        pettedAt - touched.when < 1500 ? touched.at : BROW,
+      );
     };
     scattering = window.setTimeout(scatterNext, 0);
     fit();
     observer.observe(holder);
     window.addEventListener('pointermove', follow, { passive: true });
+    // A tap is a pointer too, and may be the only one a phone ever sends.
+    window.addEventListener('pointerdown', follow, { passive: true });
+    window.addEventListener('pointerup', lift, { passive: true });
+    window.addEventListener('pointercancel', lift, { passive: true });
 
     return () => {
       cancelAnimationFrame(frame);
       window.clearTimeout(scattering);
       observer.disconnect();
       window.removeEventListener('pointermove', follow);
+      window.removeEventListener('pointerdown', follow);
+      window.removeEventListener('pointerup', lift);
+      window.removeEventListener('pointercancel', lift);
       wakeRef.current = () => undefined;
       petRef.current = () => undefined;
       dust.dispose();

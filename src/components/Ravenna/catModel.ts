@@ -43,6 +43,8 @@ export interface CatModel {
   fur: Record<FurPart, Fur>;
   /** The time her fur goes by, in seconds: it stirs a little on its own. */
   clock: { value: number };
+  /** How much of her fur has grown, from none to all of it. */
+  grown: { value: number };
   /**
    * Her fur, still to grow: each of these grows it on one part of her. To
    * be called in order, a few at a time, so the page is never held.
@@ -246,7 +248,11 @@ const shadowTexture = (): CanvasTexture => {
  * and its tip is pushed by its weight and by how the part moves, more the
  * longer it is, while its root stays put.
  */
-const coatOf = (fur: Fur, clock: { value: number }): Material => {
+const coatOf = (
+  fur: Fur,
+  clock: { value: number },
+  grown: { value: number },
+): Material => {
   const coat = new MeshStandardMaterial({
     color: 0x2a262e,
     roughness: 0.55,
@@ -256,13 +262,15 @@ const coatOf = (fur: Fur, clock: { value: number }): Material => {
   coat.onBeforeCompile = (shader) => {
     shader.uniforms.uPush = { value: fur.push };
     shader.uniforms.uClock = clock;
+    shader.uniforms.uGrown = grown;
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
         `#include <common>
         attribute vec3 aSkin;
         uniform vec3 uPush;
-        uniform float uClock;`,
+        uniform float uClock;
+        uniform float uGrown;`,
       )
       .replace(
         '#include <defaultnormal_vertex>',
@@ -273,8 +281,11 @@ const coatOf = (fur: Fur, clock: { value: number }): Material => {
       )
       .replace(
         '#include <project_vertex>',
-        `vec4 mvPosition = instanceMatrix * vec4(transformed, 1.0);
-        vec3 root = instanceMatrix[3].xyz;
+        `vec3 root = instanceMatrix[3].xyz;
+        // Growing, no two hairs start at the same time.
+        float late = fract(sin(dot(root, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+        float lengthNow = smoothstep(0.0, 1.0, clamp(uGrown * 1.7 - late * 0.7, 0.0, 1.0));
+        vec4 mvPosition = instanceMatrix * vec4(transformed * vec3(1.0, lengthNow, 1.0), 1.0);
         float reach = length(instanceMatrix[1].xyz);
         float tip = position.y * position.y;
         // A little air: no two hairs stir at the same time.
@@ -329,15 +340,16 @@ const placed = <Part extends Mesh | Group>(
 export const buildCat = (share = 1): CatModel => {
   const skin = new MeshStandardMaterial({ color: SKIN, roughness: 0.9 });
   const clock = { value: 0 };
+  const grown = { value: 1 };
   const fur: Record<FurPart, Fur> = {
     body: { push: new Vector3() },
     head: { push: new Vector3() },
     tail: { push: new Vector3() },
   };
   const coats: Record<FurPart, Material> = {
-    body: coatOf(fur.body, clock),
-    head: coatOf(fur.head, clock),
-    tail: coatOf(fur.tail, clock),
+    body: coatOf(fur.body, clock, grown),
+    head: coatOf(fur.head, clock, grown),
+    tail: coatOf(fur.tail, clock, grown),
   };
   const pink = new MeshStandardMaterial({ color: PINK, roughness: 0.6 });
   const leather = new MeshPhysicalMaterial({
@@ -468,8 +480,10 @@ export const buildCat = (share = 1): CatModel => {
     flow: [0, -0.95, 0.05],
     grow: (spot) => (spot.z > 0.05 && spot.y > -0.75 ? 1.7 : 1),
   });
-  // The ruff: the long fur under her chin.
-  furry(cat, placed(ball(0.42, skin, [1.22, 0.7, 1.05]), 0, 0, 0.06), {
+  // The ruff: the long fur under her chin. What it grows on stays inside
+  // the line from her chest to her head: the fur is the collar, not a ring
+  // of its own around her neck.
+  furry(cat, placed(ball(0.36, skin, [1.0, 0.62, 0.96]), 0, -0.02, 0.05), {
     hairs: 7000,
     length: 0.34,
     flow: [0, -0.8, 0.15],
@@ -567,11 +581,13 @@ export const buildCat = (share = 1): CatModel => {
     },
     'head',
   );
-  // Her cheeks, and the two bumps of the muzzle.
+  // Her cheeks only fill the side of her face out, at the height of the
+  // cheekbone: they do not hang under it. The pads her whiskers grow from
+  // are small and flat, close together, with her chin under them.
   [-1, 1].forEach((side) => {
     furry(
       head,
-      placed(ball(0.3, skin, [1.1, 0.85, 0.9]), side * 0.4, -0.2, 0.16),
+      placed(ball(0.24, skin, [1.05, 0.68, 0.8]), side * 0.46, -0.2, 0.1),
       {
         hairs: 3800,
         length: 0.26,
@@ -583,18 +599,24 @@ export const buildCat = (share = 1): CatModel => {
     );
     furry(
       head,
-      placed(ball(0.14, skin, [1.05, 0.8, 0.75]), side * 0.1, -0.25, 0.56),
+      placed(ball(0.1, skin, [1.2, 0.74, 0.62]), side * 0.082, -0.245, 0.575),
       {
-        hairs: 1100,
-        length: 0.05,
+        hairs: 900,
+        length: 0.04,
         flow: [side * 0.3, -0.3, 0.3],
         mess: 0.2,
         grow: (spot) =>
-          Math.hypot(spot.x, spot.y + 0.17, spot.z - 0.62) < 0.08 ? 0 : 1,
+          Math.hypot(spot.x, spot.y + 0.175, spot.z - 0.62) < 0.07 ? 0 : 1,
       },
       'head',
     );
   });
+  furry(
+    head,
+    placed(ball(0.09, skin, [1.25, 0.7, 0.8]), 0, -0.345, 0.5),
+    { hairs: 500, length: 0.05, flow: [0, -0.5, 0.2], mess: 0.2 },
+    'head',
+  );
 
   [-1, 1].forEach((side) => {
     const torn = side === -1;
@@ -676,23 +698,23 @@ export const buildCat = (share = 1): CatModel => {
   });
 
   // Her nose, of leather, and the mouth under it.
-  head.add(placed(ball(0.055, leather, [1.15, 0.72, 0.7]), 0, -0.17, 0.665));
+  head.add(placed(ball(0.05, leather, [1.15, 0.72, 0.7]), 0, -0.175, 0.635));
 
   [-1, 1].forEach((side) => {
     const smile = new Mesh(
-      new TorusGeometry(0.07, 0.009, 8, 20, Math.PI),
+      new TorusGeometry(0.055, 0.008, 8, 20, Math.PI),
       leather,
     );
 
     smile.rotation.z = Math.PI;
-    head.add(placed(smile, side * 0.07, -0.235, 0.655));
+    head.add(placed(smile, side * 0.055, -0.24, 0.632));
   });
 
   [-1, 1].forEach((side) => {
     // Whiskers on each side of the muzzle, and two over each eye.
     [0.2, 0.05, -0.1, -0.24].forEach((rise) => {
       const path = new QuadraticBezierCurve3(
-        new Vector3(side * 0.2, -0.24, 0.62),
+        new Vector3(side * 0.16, -0.245, 0.61),
         new Vector3(side * 0.7, -0.2 + rise * 0.6, 0.66),
         new Vector3(side * 1.18, -0.3 + rise, 0.42),
       );
@@ -724,5 +746,5 @@ export const buildCat = (share = 1): CatModel => {
   shadow.rotation.x = -Math.PI / 2;
   cat.add(placed(shadow, 0.14, -1.35, 0.1));
 
-  return { cat, head, tail, eyes, ears, fur, clock, grow };
+  return { cat, head, tail, eyes, ears, fur, clock, grown, grow };
 };
