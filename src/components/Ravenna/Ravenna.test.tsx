@@ -94,7 +94,7 @@ describe('Ravenna', () => {
     expect(screen.getByTestId('solid')).toBeInTheDocument();
 
     for (const next of ['solid', 'particles', 'code', 'pixel', 'solid']) {
-      await wait(3000);
+      await wait(2000);
       expect(look(container)).toBe(next);
     }
   });
@@ -106,9 +106,9 @@ describe('Ravenna', () => {
     const { container } = show();
 
     await solidArrives();
-    await wait(3000);
+    await wait(2000);
     expect(look(container)).toBe('code');
-    await wait(3000);
+    await wait(2000);
     expect(look(container)).toBe('pixel');
   });
 
@@ -130,14 +130,14 @@ describe('Ravenna', () => {
     const { container } = show();
 
     await solidArrives();
-    await wait(3000);
+    await wait(2000);
     expect(look(container)).toBe('code');
 
     fireEvent.click(screen.getByTestId('type'));
-    await wait(3000);
+    await wait(2000);
     expect(look(container)).toBe('code');
 
-    await wait(3000);
+    await wait(2000);
     expect(look(container)).toBe('pixel');
   });
 
@@ -163,7 +163,7 @@ describe('Ravenna', () => {
     expect(look(container)).toBe('pixel');
 
     fireEvent.pointerLeave(cat);
-    await wait(3000);
+    await wait(2000);
     expect(look(container)).toBe('solid');
   });
 

@@ -27,6 +27,8 @@ const MASK = 512;
 /** How long the points take to fly out, and to come back, in seconds. */
 const OUT = 0.28;
 const BACK = 1.1;
+/** How long they take to gather when she arrives: her turn is short. */
+const GATHER = 0.65;
 
 /** Paints how far each dot of her is from the camera, in two colours. */
 const DEPTH_VERTEX = /* glsl */ `
@@ -354,6 +356,7 @@ const RavennaParticles = ({ active, petted, onSettled }: LateLookProps) => {
     let frame = 0;
     let scattering = 0;
     let thrownAt = -Infinity;
+    let back = BACK;
 
     cloud.frustumCulled = false;
     scene.add(cloud);
@@ -376,7 +379,7 @@ const RavennaParticles = ({ active, petted, onSettled }: LateLookProps) => {
       const burst =
         since < OUT
           ? 1 - (1 - since / OUT) ** 3
-          : Math.max(0, 1 - (since - OUT) / BACK) ** 2.4;
+          : Math.max(0, 1 - (since - OUT) / back) ** 2.4;
 
       lean.x += (lean.want - lean.x) * 0.06;
       cloud.rotation.y = -0.14 + Math.sin(now / 2100) * 0.1 + lean.x * 0.3;
@@ -389,6 +392,7 @@ const RavennaParticles = ({ active, petted, onSettled }: LateLookProps) => {
       // She comes in as dust that gathers: the way back of a throw.
       if (arriving) {
         thrownAt = performance.now() - OUT * 1000;
+        back = GATHER;
       }
 
       if (!frame) {
@@ -454,6 +458,7 @@ const RavennaParticles = ({ active, petted, onSettled }: LateLookProps) => {
     wakeRef.current = wake;
     petRef.current = () => {
       thrownAt = performance.now();
+      back = BACK;
     };
     scattering = window.setTimeout(scatterNext, 0);
     fit();

@@ -20,7 +20,7 @@ const RavennaParticles = lazy(() => import('./RavennaParticles'));
 const RavennaCode = lazy(() => import('./RavennaCode'));
 
 /** How long each look stays before the next one comes. */
-const TURN_MS = 3000;
+const TURN_MS = 2000;
 /** How long she stays after a key, while someone types her letters. */
 const PLAY_MS = 4000;
 

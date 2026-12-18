@@ -183,7 +183,7 @@ const RavennaCode = ({
       renderer.readRenderTargetPixels(target, 0, 0, columns, rows, pixels);
 
       // She is written from the top down when she arrives.
-      shown = Math.min(rows, shown + 3);
+      shown = Math.min(rows, shown + 5);
       pen.clearRect(0, 0, page.width, page.height);
       pen.font = `600 ${Math.floor(line * 1.02)}px 'JetBrains Mono Variable', Consolas, monospace`;
       pen.textAlign = 'center';
