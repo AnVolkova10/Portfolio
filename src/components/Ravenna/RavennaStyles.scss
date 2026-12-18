@@ -1,0 +1,298 @@
+@use '../../styles/theme' as *;
+
+// Three looks in the same box, one on show. Each look has its own way in:
+// the drawing opens like an iris, the model turns in like a card, and the
+// sprite arrives in slices, like a bad signal.
+.ravenna {
+  position: relative;
+  width: min(100%, 340px);
+
+  &__stage {
+    position: relative;
+    aspect-ratio: 739 / 1000;
+    animation: ravenna-float 5s ease-in-out infinite;
+  }
+
+  &__layer {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    // The look that leaves fades under the one that comes.
+    transition:
+      opacity 0.35s,
+      visibility 0s 0.35s;
+
+    img,
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  &[data-look='drawing'] &__layer--drawing,
+  &[data-look='solid'] &__layer--solid,
+  &[data-look='pixel'] &__layer--pixel {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    transition: none;
+  }
+
+  &[data-look='drawing'] &__layer--drawing {
+    animation: ravenna-iris 0.8s $ease-out both;
+    cursor: pointer;
+  }
+
+  &[data-look='solid'] &__layer--solid {
+    animation: ravenna-turn 0.8s $ease-out both;
+  }
+
+  &[data-look='pixel'] &__layer--pixel {
+    animation: ravenna-signal 0.7s steps(1) both;
+  }
+
+  &__solid {
+    position: absolute;
+    // Room around the box: her tail and her whiskers go past it.
+    inset: -6% -14%;
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__pixel {
+    // The sprite is wider than the drawing: it keeps its own shape.
+    padding: 6% 0 0;
+    image-rendering: pixelated;
+  }
+
+  // One frame of the tail and one place of the eyes show at a time; the
+  // scroll says which.
+  &__tail,
+  &__slits {
+    display: none;
+  }
+
+  @for $frame from 0 through 2 {
+    &__pixel[data-tail='#{$frame}'] &__tail--#{$frame} {
+      display: inline;
+    }
+  }
+
+  &__pixel[data-eyes='up'] &__slits--up,
+  &__pixel[data-eyes='down'] &__slits--down {
+    display: inline;
+  }
+
+  &__lids {
+    animation: ravenna-blink 4.6s steps(1) infinite;
+  }
+
+  .is-petted {
+    animation: ravenna-wiggle 0.6s $ease-out;
+  }
+
+  &__purr {
+    position: absolute;
+    top: 6%;
+    right: 2%;
+    color: $red;
+    font-family: var(--title-font);
+    font-size: 1.3rem;
+    font-style: italic;
+    animation: ravenna-purr 1.4s $ease-out both;
+    pointer-events: none;
+  }
+
+  // The three looks by name, to stay on one or go to another.
+  &__looks {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+
+    button {
+      padding: 5px 9px;
+      border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+      color: inherit;
+      font-family: $mono;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition:
+        opacity 0.3s,
+        border-color 0.3s,
+        color 0.3s;
+
+      &:hover,
+      &[aria-pressed='true'] {
+        border-color: currentColor;
+        opacity: 1;
+      }
+
+      &[aria-pressed='true'] {
+        color: var(--accent);
+      }
+
+      &:focus-visible {
+        outline: 2px solid $red;
+        outline-offset: 3px;
+      }
+    }
+  }
+}
+
+@keyframes ravenna-float {
+  0%,
+  100% {
+    transform: translateY(-10px);
+  }
+
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+@keyframes ravenna-iris {
+  from {
+    clip-path: circle(0% at 50% 30%);
+  }
+
+  to {
+    clip-path: circle(120% at 50% 30%);
+  }
+}
+
+@keyframes ravenna-turn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-110deg) scale(0.86);
+  }
+
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0) scale(1);
+  }
+}
+
+@keyframes ravenna-signal {
+  0% {
+    clip-path: inset(0 0 86% 0);
+    transform: translateX(-14px);
+  }
+
+  16% {
+    clip-path: inset(34% 0 40% 0);
+    transform: translateX(12px);
+  }
+
+  32% {
+    clip-path: inset(8% 0 62% 0);
+    transform: translateX(-8px);
+  }
+
+  48% {
+    clip-path: inset(58% 0 6% 0);
+    transform: translateX(9px);
+  }
+
+  64% {
+    clip-path: inset(0 0 30% 0);
+    transform: translateX(-5px);
+  }
+
+  80% {
+    clip-path: inset(20% 0 0 0);
+    transform: translateX(3px);
+  }
+
+  100% {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+
+@keyframes ravenna-blink {
+  0%,
+  96% {
+    opacity: 0;
+  }
+
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ravenna-wiggle {
+  20% {
+    transform: rotate(-3deg) scale(1.03);
+  }
+
+  50% {
+    transform: rotate(3deg) scale(1.03);
+  }
+
+  80% {
+    transform: rotate(-1deg);
+  }
+}
+
+@keyframes ravenna-purr {
+  from {
+    opacity: 0;
+    transform: translateY(10px) rotate(-6deg);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-36px) rotate(4deg);
+  }
+}
+
+// On a narrow page she and the names of her looks fit in the row the
+// picture has: the names go under her, small.
+@media (max-width: $tablet) {
+  .ravenna {
+    width: auto;
+
+    &__stage {
+      height: 116px;
+      margin: 0 auto;
+      animation: none;
+    }
+
+    &__looks {
+      gap: 4px;
+      margin-top: 8px;
+
+      button {
+        padding: 3px 6px;
+        font-size: 0.56rem;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ravenna__stage,
+  .ravenna__layer,
+  .ravenna__lids,
+  .ravenna .is-petted {
+    animation: none !important;
+  }
+}

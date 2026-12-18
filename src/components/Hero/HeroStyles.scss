@@ -140,22 +140,6 @@
     justify-content: center;
     height: 0;
   }
-
-  &__cat {
-    width: min(100%, 340px);
-    animation: hero-float 5s ease-in-out infinite;
-  }
-}
-
-@keyframes hero-float {
-  0%,
-  100% {
-    transform: translateY(-10px);
-  }
-
-  50% {
-    transform: translateY(10px);
-  }
 }
 
 @media (max-width: $tablet) {
@@ -176,16 +160,5 @@
       justify-content: flex-start;
       height: 150px;
     }
-
-    &__cat {
-      width: auto;
-      height: 140px;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__cat {
-    animation: none;
   }
 }

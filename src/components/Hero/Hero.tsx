@@ -1,6 +1,5 @@
 import './HeroStyles.scss';
 import type { ReactNode } from 'react';
-import catImg from '../../assets/img/header-img.png';
 import { beyondStills, sideCopy, sideUi } from '../../data/sides';
 import { useLanguage } from '../../i18n/useLanguage';
 import { otherSide, useSide, type Side } from '../../side/sideContext';
@@ -9,6 +8,7 @@ import { resolvePublicAsset } from '../../utils/resolvePublicAsset';
 import { Button } from '../Button/Button';
 import { HeroStills } from './HeroStills';
 import { Pair } from '../Pair/Pair';
+import { Ravenna } from '../Ravenna/Ravenna';
 
 const BLOCKS = ['eyebrow', 'title', 'lead', 'tags', 'actions'] as const;
 
@@ -104,10 +104,15 @@ const HeroPanel = ({ id }: { id: Side }) => {
         </div>
         <div className='hero__visual'>
           {id === 'code' ? (
-            <img
-              className='hero__cat'
-              src={catImg}
-              alt={sideUi.catAlt[locale]}
+            <Ravenna
+              label={sideUi.catAlt[locale]}
+              pickLabel={sideUi.catLooks[locale]}
+              names={{
+                drawing: sideUi.catDrawing[locale],
+                solid: '3D',
+                pixel: 'Pixel',
+              }}
+              purr='prrr'
             />
           ) : (
             <HeroStills
