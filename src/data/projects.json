@@ -3542,6 +3542,93 @@
     }
   },
   {
+    "id": "smile-lab",
+    "slug": "smile-lab",
+    "status": "published",
+    "category": "lab",
+    "featured": false,
+    "order": 4,
+    "date": "2026-10",
+    "aiAssisted": false,
+    "title": {
+      "es": "Sonrisa Lab — Lee la marca y mide tu sonrisa",
+      "en": "Smile Lab — Reads the Brand, Measures Your Smile"
+    },
+    "summary": {
+      "es": "Un prototipo para el celular: apuntás la cámara a una publicidad, reconoce el nombre de la marca y, si aparece una cara, le pone un número a la sonrisa. Con las dos cosas juntas, muestra un cupón de demostración. Todo corre en el navegador: las fotos no salen del teléfono y, una vez cargado, funciona sin conexión. Lo hice sola, en octubre de 2026. La marca se lee como texto y se compara con una lista que se edita sin entrenar nada; para la cara usé MediaPipe. Comparé cuatro motores de lectura y dejé un panel con los tiempos de cada uno. Quedó en prototipo. En las imágenes, la marca del aviso es inventada y la de la foto soy yo.",
+      "en": "A prototype for the phone: you point the camera at an advert, it recognises the brand name and, if there is a face, it gives the smile a number. With both together, it shows a demo coupon. Everything runs in the browser: the photos never leave the phone and, once loaded, it works offline. I made it on my own, in October 2026. The brand is read as text and compared with a list that can be edited without training anything; for the face I used MediaPipe. I compared four reading engines and left a panel with the timings of each one. It stayed a prototype. In the pictures, the brand on the advert is invented and the person in the photo is me."
+    },
+    "role": {
+      "es": "Desarrolladora Frontend",
+      "en": "Frontend Developer"
+    },
+    "stack": [
+      "React 19",
+      "TypeScript",
+      "MediaPipe",
+      "PaddleOCR",
+      "Tesseract.js",
+      "Web Workers",
+      "Service Worker",
+      "Vite"
+    ],
+    "card": {
+      "title": {
+        "es": "Sonrisa Lab",
+        "en": "Smile Lab"
+      },
+      "description": {
+        "es": "Lee la marca y mide tu sonrisa",
+        "en": "Reads the brand, measures your smile"
+      },
+      "stack": [
+        "MediaPipe",
+        "PaddleOCR",
+        "React 19"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/smile-lab.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "Tres celulares: un aviso de prueba con la marca inventada «Volkova» recuadrada y la cara de Ángela con el contorno y la boca marcados; el resultado, 71% de sonrisa y un cupón de demostración; y el panel técnico con los tiempos de cada motor",
+          "en": "Three phones: a test advert with the invented brand “Volkova” boxed and Ángela’s face with its outline and mouth marked; the result, a 71% smile and a demo coupon; and the technical panel with the timings of each engine"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/smile-lab.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Tres celulares: un aviso de prueba con la marca inventada «Volkova» recuadrada y la cara de Ángela con el contorno y la boca marcados; el resultado, 71% de sonrisa y un cupón de demostración; y el panel técnico con los tiempos de cada motor",
+            "en": "Three phones: a test advert with the invented brand “Volkova” boxed and Ángela’s face with its outline and mouth marked; the result, a 71% smile and a demo coupon; and the technical panel with the timings of each engine"
+          }
+        },
+        {
+          "file": "images/projects/smile-lab-faces.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El mismo aviso con dos fotos: sonrisa con la boca cerrada, 71%, y con la boca abierta, 80%",
+            "en": "The same advert with two photos: a closed-mouth smile, 71%, and an open-mouth one, 80%"
+          }
+        },
+        {
+          "file": "images/projects/smile-lab-panel.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El resultado, con el cupón de demostración, y el panel técnico: cuánto tarda en cargar y en leer cada motor, y los ajustes",
+            "en": "The result, with the demo coupon, and the technical panel: how long each engine takes to load and to read, and the settings"
+          }
+        }
+      ]
+    }
+  },
+  {
     "id": "freestyle-on-screen",
     "slug": "freestyle-on-screen",
     "status": "published",
