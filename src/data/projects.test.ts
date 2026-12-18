@@ -151,8 +151,9 @@ describe('the published projects', () => {
       cards(locale)
         .filter((card) => card.side === 'beyond')
         .flatMap((card) => card.stack.map((item) => `${card.id}: ${item}`));
-    // Names (a game, a football format) read the same in both languages.
-    const names = /VALORANT|Dungeons & Dragons/;
+    // Names (a game, a football format, a board) read the same in both
+    // languages.
+    const names = /VALORANT|Dungeons & Dragons|ESP32/;
     const untranslated = spanish('en').filter(
       (item, index) => item === spanish('es')[index] && !names.test(item),
     );

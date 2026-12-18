@@ -20,6 +20,8 @@ import { resolvePublicAsset } from '../utils/resolvePublicAsset';
 import { withoutVersion } from '../utils/stackNames';
 import { validateProjects } from '../utils/validateProjects';
 
+const HAND_ORDERED: ProjectCategory[] = ['own', 'beyond-code'];
+
 const compareProjects = (first: Project, second: Project): number => {
   // One category at a time: each has its own rule, and mixing them in one sort
   // would leave no order that fits them all.
@@ -31,7 +33,9 @@ const compareProjects = (first: Project, second: Project): number => {
     return first.featured ? -1 : 1;
   }
 
-  if (first.category === 'own' && first.order !== second.order) {
+  // My own apps and what I do away from code go in the order I gave them:
+  // there, the newest is not always what should come first.
+  if (HAND_ORDERED.includes(first.category) && first.order !== second.order) {
     return first.order - second.order;
   }
 

@@ -54,6 +54,8 @@ export const stackLabels: Record<string, LocalizedText> = {
   Televisión: { es: 'Televisión', en: 'Television' },
   Tournaments: { es: 'Torneos', en: 'Tournaments' },
   'Trabajo en equipo': { es: 'Trabajo en equipo', en: 'Teamwork' },
+  Protoboard: { es: 'Protoboard', en: 'Breadboard' },
+  Soldadura: { es: 'Soldadura', en: 'Soldering' },
   Worldbuilding: { es: 'Construcción de mundos', en: 'Worldbuilding' },
 };
 

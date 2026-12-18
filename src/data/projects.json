@@ -5869,7 +5869,7 @@
     "status": "published",
     "category": "beyond-code",
     "featured": false,
-    "order": 26,
+    "order": 28,
     "date": "2023-03",
     "aiAssisted": false,
     "title": {
@@ -5914,7 +5914,7 @@
     "status": "published",
     "category": "beyond-code",
     "featured": false,
-    "order": 27,
+    "order": 26,
     "date": "2026-02",
     "aiAssisted": false,
     "title": {
@@ -5959,6 +5959,53 @@
         "label": { "es": "Ver en Instagram", "en": "See on Instagram" }
       }
     ]
+  },
+  {
+    "id": "electronics-first-steps",
+    "slug": "electronics-first-steps-esp32",
+    "status": "published",
+    "category": "beyond-code",
+    "featured": false,
+    "order": 27,
+    "date": "2026-12",
+    "aiAssisted": false,
+    "workInProgress": true,
+    "title": {
+      "es": "Electrónica · Primeros pasos",
+      "en": "Electronics · First Steps"
+    },
+    "summary": {
+      "es": "Empecé a aprender electrónica. Hice un curso teórico corto y armé mi banco de trabajo: una placa ESP32, protoboard, sensores, soldador y tester. Todavía no armé nada: lo que sigue es mi primer circuito.",
+      "en": "I started learning electronics. I took a short theory course and set up my bench: an ESP32 board, a breadboard, sensors, a soldering iron and a multimeter. I have not built anything yet: my first circuit comes next."
+    },
+    "role": {
+      "es": "Principiante",
+      "en": "Beginner"
+    },
+    "stack": ["ESP32", "Protoboard", "Soldadura"],
+    "card": {
+      "title": {
+        "es": "Electrónica",
+        "en": "Electronics"
+      },
+      "description": {
+        "es": "ESP32 · Primeros pasos",
+        "en": "ESP32 · First Steps"
+      },
+      "stack": ["ESP32", "Protoboard", "Soldadura"]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/electronica-primeros-pasos.jpg",
+        "width": 1280,
+        "height": 720,
+        "alt": {
+          "es": "Mi kit de electrónica recién abierto: a la izquierda, la funda con el tester, el desoldador y el estaño; a la derecha, la caja con los cables y los componentes todavía en sus bolsas",
+          "en": "My freshly opened electronics kit: on the left, the pouch with the multimeter, the desoldering pump and the solder; on the right, the box with the jumper wires and the components still in their bags"
+        }
+      }
+    },
+    "links": []
   },
   {
     "id": "cocucha-fc",
@@ -6063,7 +6110,7 @@
     "status": "published",
     "category": "beyond-code",
     "featured": false,
-    "order": 28,
+    "order": 29,
     "date": "2023-03",
     "aiAssisted": false,
     "title": {
@@ -6108,7 +6155,7 @@
     "status": "published",
     "category": "audiovisual",
     "featured": false,
-    "order": 29,
+    "order": 30,
     "date": "2023-05",
     "aiAssisted": false,
     "title": {
@@ -6156,7 +6203,7 @@
     "status": "published",
     "category": "audiovisual",
     "featured": false,
-    "order": 30,
+    "order": 31,
     "date": "2023-04",
     "aiAssisted": false,
     "title": {
@@ -6208,7 +6255,7 @@
     "status": "published",
     "category": "audiovisual",
     "featured": false,
-    "order": 31,
+    "order": 32,
     "date": "2022-03",
     "aiAssisted": false,
     "title": {
@@ -6312,7 +6359,7 @@
     "status": "published",
     "category": "audiovisual",
     "featured": false,
-    "order": 33,
+    "order": 34,
     "date": "2021-12",
     "aiAssisted": false,
     "title": {
@@ -6364,7 +6411,7 @@
     "status": "published",
     "category": "audiovisual",
     "featured": false,
-    "order": 34,
+    "order": 35,
     "date": "2021-07",
     "aiAssisted": false,
     "title": {
@@ -6416,7 +6463,7 @@
     "status": "published",
     "category": "audiovisual",
     "featured": false,
-    "order": 35,
+    "order": 36,
     "date": "2019-02",
     "aiAssisted": false,
     "title": {
@@ -6468,7 +6515,7 @@
     "status": "published",
     "category": "audiovisual",
     "featured": false,
-    "order": 36,
+    "order": 37,
     "date": "2019-01",
     "aiAssisted": false,
     "title": {
@@ -6520,7 +6567,7 @@
     "status": "published",
     "category": "audiovisual",
     "featured": false,
-    "order": 37,
+    "order": 38,
     "date": "2018-10",
     "aiAssisted": false,
     "title": {
@@ -6572,7 +6619,7 @@
     "status": "published",
     "category": "audiovisual",
     "featured": false,
-    "order": 38,
+    "order": 39,
     "date": "2018-07",
     "aiAssisted": false,
     "title": {
@@ -6676,7 +6723,7 @@
     "status": "published",
     "category": "audiovisual",
     "featured": false,
-    "order": 40,
+    "order": 41,
     "date": "2017-01",
     "aiAssisted": false,
     "title": {
@@ -6728,7 +6775,7 @@
     "status": "published",
     "category": "audiovisual",
     "featured": false,
-    "order": 41,
+    "order": 42,
     "date": "2016-09",
     "aiAssisted": false,
     "title": {
@@ -6780,7 +6827,7 @@
     "status": "published",
     "category": "audiovisual",
     "featured": false,
-    "order": 42,
+    "order": 43,
     "date": "2016-08",
     "aiAssisted": false,
     "title": {
