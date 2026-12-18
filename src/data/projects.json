@@ -3542,6 +3542,94 @@
     }
   },
   {
+    "id": "freestyle-on-screen",
+    "slug": "freestyle-on-screen",
+    "status": "published",
+    "category": "lab",
+    "featured": false,
+    "order": 5,
+    "date": "2026-10",
+    "aiAssisted": false,
+    "title": {
+      "es": "Freestyle en pantalla — Las rimas se ven mientras suenan",
+      "en": "Freestyle on Screen — Rhymes You See as They Sound"
+    },
+    "summary": {
+      "es": "Un prototipo para batallas de freestyle: lo que rapea cada uno aparece en la pantalla gigante, palabra por palabra, mientras todavía suena. Lo difícil es la velocidad, porque si la palabra llega tarde se rompe el efecto. Lo hice sola, en octubre de 2026. Armé un laboratorio que escucha un audio o el micrófono y funciona sin conexión, donde comparé diez modelos de reconocimiento de voz. También diseñé dos formas de mostrar las palabras: encadenadas, como un afiche, o sueltas, que entran de golpe y flotan. Se puede cargar una lista de palabras bloqueadas. Quedó en prototipo: nunca llegó a un escenario, y la imagen del escenario es una recreación.",
+      "en": "A prototype for freestyle rap battles: what each rapper says appears on the big screen, word by word, while it is still sounding. The hard part is speed, because if the word arrives late the effect breaks. I made it on my own, in October 2026. I built a lab that listens to an audio file or the microphone and works offline, where I compared ten speech recognition models. I also designed two ways to show the words: chained, like a poster, or loose, popping in and floating. A list of blocked words can be loaded. It stayed a prototype: it never reached a stage, and the picture of the stage is a mock-up."
+    },
+    "role": {
+      "es": "Desarrolladora Frontend",
+      "en": "Frontend Developer"
+    },
+    "stack": [
+      "React 19",
+      "TypeScript",
+      "Vosk",
+      "Whisper",
+      "Moonshine",
+      "Web Audio API",
+      "Web Workers",
+      "CSS Modules",
+      "Vite"
+    ],
+    "card": {
+      "title": {
+        "es": "Freestyle en pantalla",
+        "en": "Freestyle on Screen"
+      },
+      "description": {
+        "es": "Las rimas se ven mientras suenan",
+        "en": "Rhymes you see as they sound"
+      },
+      "stack": [
+        "React 19",
+        "Vosk",
+        "Whisper"
+      ]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/freestyle-on-screen.jpg",
+        "width": 1557,
+        "height": 1140,
+        "alt": {
+          "es": "Dos pantallas: detrás, el laboratorio «El flow se ve», con sus controles; delante, palabras sueltas como «palabra», «brilla», «flow» y «estalla» en carteles rojos, negros y amarillos sobre azul",
+          "en": "Two screens: behind, the lab titled “El flow se ve” with its controls; in front, loose words in Spanish on red, black and yellow labels over blue"
+        }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/freestyle-on-screen.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Dos pantallas: detrás, el laboratorio «El flow se ve», con sus controles; delante, palabras sueltas como «palabra», «brilla», «flow» y «estalla» en carteles rojos, negros y amarillos sobre azul",
+            "en": "Two screens: behind, the lab titled “El flow se ve” with its controls; in front, loose words in Spanish on red, black and yellow labels over blue"
+          }
+        },
+        {
+          "file": "images/projects/freestyle-on-screen-stage.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Recreación de un escenario: una pantalla gigante azul con las palabras en carteles, dos luces y el reflejo en el piso",
+            "en": "A mock-up of a stage: a giant blue screen with the words on labels, two spotlights and the reflection on the floor"
+          }
+        },
+        {
+          "file": "images/projects/freestyle-on-screen-lab.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "El laboratorio en una notebook: a la izquierda, el micrófono, el motor y lo que aparece; a la derecha, la rima encadenada en letras blancas sobre azul, con la última palabra en amarillo",
+            "en": "The lab on a laptop: on the left, the microphone, the engine and what is shown; on the right, the chained rhyme in white letters over blue, with the last word in yellow"
+          }
+        }
+      ]
+    }
+  },
+  {
     "id": "estela",
     "slug": "estela-voice-offering",
     "status": "published",
