@@ -1,0 +1,153 @@
+@use '../../styles/theme' as *;
+
+// A strip of 35 mm film. Every measure hangs from the width of the strip, so
+// it keeps its proportions at any size: a frame, the gap between two frames
+// and the holes on each edge. One frame and its gap make a step; the holes
+// repeat four times in a step, so the film can loop three steps on with no
+// seam.
+.hero-stills {
+  --edge: 9cqw;
+  --frame-height: 51.25cqw;
+  --gap: 4cqw;
+  --step: calc(var(--frame-height) + var(--gap));
+  --tilt-x: 0;
+  --tilt-y: 0;
+
+  container-type: inline-size;
+  // Sized by the window height too, so it never crowds the nav on a laptop.
+  width: min(100%, 300px, 38vh);
+  perspective: 900px;
+
+  // The gate: three frames show at a time.
+  &__gate {
+    position: relative;
+    height: calc(var(--step) * 3 + var(--gap));
+    overflow: hidden;
+    background-color: $ink;
+    box-shadow: 0 22px 40px rgb(28 24 21 / 0.28);
+    transform: rotate(-3deg) rotateX(calc(var(--tilt-y) * -9deg))
+      rotateY(calc(var(--tilt-x) * 12deg));
+    transition: transform 0.5s $ease-out;
+  }
+
+  &__film {
+    position: absolute;
+    inset: 0 0 auto;
+    display: grid;
+    gap: var(--gap);
+    padding: var(--gap) var(--edge) 0;
+    animation: hero-stills-run 26s linear infinite;
+
+    // The holes of each edge, cut out to the paper behind.
+    &::before,
+    &::after {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 4.4cqw;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 calc(var(--step) * 0.07),
+        var(--bg) calc(var(--step) * 0.07) calc(var(--step) * 0.18),
+        transparent calc(var(--step) * 0.18) calc(var(--step) * 0.25)
+      );
+      border-radius: 1px;
+      content: '';
+      opacity: 0.92;
+    }
+
+    &::before {
+      left: 2.3cqw;
+    }
+
+    &::after {
+      right: 2.3cqw;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: var(--frame-height);
+      object-fit: cover;
+    }
+  }
+
+  &:hover &__film {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes hero-stills-run {
+  to {
+    transform: translateY(calc(var(--step) * -3));
+  }
+}
+
+// On a narrow page the strip lies down: three frames in a row, still, with
+// the holes above and below.
+@media (max-width: $tablet) {
+  .hero-stills {
+    --edge: 3.4cqw;
+    --frame-width: 29cqw;
+    --gap: 2.6cqw;
+
+    width: min(100%, 320px);
+
+    &__gate {
+      height: auto;
+      transform: rotate(-2deg);
+    }
+
+    &__film {
+      position: static;
+      grid-template-columns: repeat(3, var(--frame-width));
+      justify-content: center;
+      padding: var(--edge) 0;
+      animation: none;
+
+      &::before,
+      &::after {
+        top: auto;
+        right: 0;
+        bottom: auto;
+        left: 0;
+        width: auto;
+        height: 1.6cqw;
+        background: repeating-linear-gradient(
+          to right,
+          transparent 0 1.6cqw,
+          var(--bg) 1.6cqw 4cqw,
+          transparent 4cqw 5.6cqw
+        );
+      }
+
+      &::before {
+        top: 0.9cqw;
+      }
+
+      &::after {
+        bottom: 0.9cqw;
+      }
+
+      img {
+        height: auto;
+        aspect-ratio: 16 / 10;
+
+        // The second run is only there for the loop.
+        &:nth-child(n + 4) {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stills__film {
+    animation: none;
+  }
+
+  .hero-stills__gate {
+    transition: none;
+  }
+}

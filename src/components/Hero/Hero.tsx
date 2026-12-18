@@ -7,6 +7,7 @@ import { otherSide, useSide, type Side } from '../../side/sideContext';
 import type { Locale } from '../../types/project';
 import { resolvePublicAsset } from '../../utils/resolvePublicAsset';
 import { Button } from '../Button/Button';
+import { HeroStills } from './HeroStills';
 import { Pair } from '../Pair/Pair';
 
 const BLOCKS = ['eyebrow', 'title', 'lead', 'tags', 'actions'] as const;
@@ -109,15 +110,10 @@ const HeroPanel = ({ id }: { id: Side }) => {
               alt={sideUi.catAlt[locale]}
             />
           ) : (
-            <div
-              className='hero__stills'
-              role='img'
-              aria-label={sideUi.stillsAlt[locale]}
-            >
-              {beyondStills.map((file) => (
-                <img key={file} src={resolvePublicAsset(file)} alt='' />
-              ))}
-            </div>
+            <HeroStills
+              pictures={beyondStills.map(resolvePublicAsset)}
+              label={sideUi.stillsAlt[locale]}
+            />
           )}
         </div>
       </div>

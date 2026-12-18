@@ -145,23 +145,6 @@
     width: min(100%, 340px);
     animation: hero-float 5s ease-in-out infinite;
   }
-
-  &__stills {
-    display: grid;
-    gap: 10px;
-    // Sized by the window height too, so it never crowds the nav on a laptop.
-    width: min(100%, 300px, 38vh);
-    padding: 12px;
-    background-color: $ink;
-    transform: rotate(-3deg);
-
-    img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-    }
-  }
 }
 
 @keyframes hero-float {
@@ -197,14 +180,6 @@
     &__cat {
       width: auto;
       height: 140px;
-    }
-
-    &__stills {
-      grid-template-columns: repeat(3, 1fr);
-      width: min(100%, 300px);
-      padding: 8px;
-      gap: 6px;
-      transform: rotate(-2deg);
     }
   }
 }
