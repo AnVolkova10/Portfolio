@@ -60,6 +60,7 @@ Element.prototype.animate = () =>
     finished: Promise.resolve(),
     cancel: vi.fn(),
     finish: vi.fn(),
+    addEventListener: vi.fn(),
   }) as unknown as Animation;
 
 // jsdom knows the dialog element but not how to open it as a modal.

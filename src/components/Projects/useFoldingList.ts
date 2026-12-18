@@ -5,6 +5,14 @@ import { prefersReducedMotion } from '../../utils/prefersReducedMotion';
 interface Fold {
   animation: Animation;
   hold: () => void;
+  /** Lets go of the list: the animation is cancelled and its cut lifted. */
+  drop: () => void;
+}
+
+/** An animation of the height of an element, and how to end it early. */
+interface Eased {
+  animation: Animation;
+  drop: () => void;
 }
 
 export interface FoldingList<
@@ -28,27 +36,68 @@ export interface FoldingList<
   reset: () => void;
 }
 
+/** How many height animations are cutting each element right now. */
+const cuts = new WeakMap<HTMLElement, number>();
+
 /**
- * Eases the height of an element from one size to another. It leaves no
- * style behind unless told to hold the last frame.
+ * Eases the height of an element from one size to another, cutting what
+ * does not fit meanwhile. It leaves no style behind once it is over: when
+ * it ends, or, if told to hold the last frame, when it is dropped.
+ *
+ * The cut is a style on the element and not a step of the animation: a cut
+ * that an animation leaves behind when it is cancelled keeps the browser
+ * from taking clicks on what is inside, though it is back on show.
  */
 const easeHeight = (
   element: HTMLElement,
   from: number,
   to: number,
   fill: FillMode = 'none',
-) =>
-  element.animate(
-    [
-      { height: `${from}px`, overflow: 'clip' },
-      { height: `${to}px`, overflow: 'clip' },
-    ],
+): Eased => {
+  const animation = element.animate(
+    [{ height: `${from}px` }, { height: `${to}px` }],
     {
       duration: Math.min(Math.max(Math.abs(to - from) * 0.4, 450), 950),
       easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
       fill,
     },
   );
+  let over = false;
+  const uncut = () => {
+    if (over) {
+      return;
+    }
+
+    over = true;
+
+    const left = (cuts.get(element) ?? 1) - 1;
+
+    cuts.set(element, left);
+
+    // Another animation may have taken over: the last one lifts the cut.
+    if (left <= 0) {
+      element.style.overflow = '';
+    }
+  };
+
+  cuts.set(element, (cuts.get(element) ?? 0) + 1);
+  element.style.overflow = 'clip';
+  animation.addEventListener('cancel', uncut);
+
+  // One that holds its last frame still cuts after it has finished.
+  if (fill === 'none') {
+    animation.addEventListener('finish', uncut);
+  }
+
+  return {
+    animation,
+    // Not left to the event of the cancelling: it can come late.
+    drop: () => {
+      animation.cancel();
+      uncut();
+    },
+  };
+};
 
 /**
  * A list that shows its first items and opens to show them all. Opening,
@@ -82,7 +131,7 @@ export const useFoldingList = <
     // The folded list held its last height until its items were gone. Now
     // they are: let go of it, with the anchor still in its place.
     if (folded) {
-      folded.animation.cancel();
+      folded.drop();
       folded.hold();
     }
 
@@ -132,9 +181,14 @@ export const useFoldingList = <
         window.scrollBy({ top: drift, behavior: 'instant' });
       }
     };
-    const animation = easeHeight(list, list.offsetHeight, to, 'forwards');
+    const { animation, drop } = easeHeight(
+      list,
+      list.offsetHeight,
+      to,
+      'forwards',
+    );
 
-    fold.current = { animation, hold };
+    fold.current = { animation, hold, drop };
 
     if (prefersReducedMotion()) {
       animation.finish();
@@ -158,7 +212,7 @@ export const useFoldingList = <
 
   const reset = () => {
     // A list caught folding is dropped where it is.
-    fold.current?.animation.cancel();
+    fold.current?.drop();
     fold.current = null;
     remember();
     setExpanded(false);
