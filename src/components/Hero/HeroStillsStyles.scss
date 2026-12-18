@@ -3,13 +3,15 @@
 // A strip of 35 mm film. Every measure hangs from the width of the strip, so
 // it keeps its proportions at any size: a frame, the gap between two frames
 // and the holes on each edge. One frame and its gap make a step; the holes
-// repeat four times in a step, so the film can loop three steps on with no
-// seam.
+// repeat four times in a step, so the film can loop a whole run on (as many
+// steps as it has pictures) with no seam.
 .hero-stills {
   --edge: 9cqw;
   --frame-height: 51.25cqw;
   --gap: 4cqw;
   --step: calc(var(--frame-height) + var(--gap));
+  // Set by the component: how many pictures a run has.
+  --count: 3;
   --tilt-x: 0;
   --tilt-y: 0;
 
@@ -36,7 +38,8 @@
     display: grid;
     gap: var(--gap);
     padding: var(--gap) var(--edge) 0;
-    animation: hero-stills-run 26s linear infinite;
+    // The same pace however many pictures there are.
+    animation: hero-stills-run calc(var(--count) * 7s) linear infinite;
 
     // The holes of each edge, cut out to the paper behind.
     &::before,
@@ -79,17 +82,24 @@
 
 @keyframes hero-stills-run {
   to {
-    transform: translateY(calc(var(--step) * -3));
+    transform: translateY(calc(var(--step) * var(--count) * -1));
   }
 }
 
-// On a narrow page the strip lies down: three frames in a row, still, with
-// the holes above and below.
+@keyframes hero-stills-run-across {
+  to {
+    transform: translateX(calc(var(--step) * var(--count) * -1));
+  }
+}
+
+// On a narrow page the strip lies down: three frames in a row, with the
+// holes above and below, and it runs sideways.
 @media (max-width: $tablet) {
   .hero-stills {
     --edge: 3.4cqw;
     --frame-width: 29cqw;
     --gap: 2.6cqw;
+    --step: calc(var(--frame-width) + var(--gap));
 
     width: min(100%, 320px);
 
@@ -99,11 +109,13 @@
     }
 
     &__film {
-      position: static;
-      grid-template-columns: repeat(3, var(--frame-width));
-      justify-content: center;
-      padding: var(--edge) 0;
-      animation: none;
+      position: relative;
+      inset: auto;
+      grid-auto-columns: var(--frame-width);
+      grid-auto-flow: column;
+      width: max-content;
+      padding: var(--edge) 0 var(--edge) var(--gap);
+      animation: hero-stills-run-across calc(var(--count) * 5s) linear infinite;
 
       &::before,
       &::after {
@@ -113,11 +125,12 @@
         left: 0;
         width: auto;
         height: 1.6cqw;
+        // Six holes to a step, so the run has no seam here either.
         background: repeating-linear-gradient(
           to right,
-          transparent 0 1.6cqw,
-          var(--bg) 1.6cqw 4cqw,
-          transparent 4cqw 5.6cqw
+          transparent 0 calc(var(--step) * 0.05),
+          var(--bg) calc(var(--step) * 0.05) calc(var(--step) * 0.12),
+          transparent calc(var(--step) * 0.12) calc(var(--step) / 6)
         );
       }
 
@@ -132,11 +145,6 @@
       img {
         height: auto;
         aspect-ratio: 16 / 10;
-
-        // The second run is only there for the loop.
-        &:nth-child(n + 4) {
-          display: none;
-        }
       }
     }
   }

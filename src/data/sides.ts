@@ -1,7 +1,7 @@
 import type { Locale, LocalizedText } from '../types/project';
 import type { Side } from '../side/sideContext';
 import { t } from './localized';
-import { projects } from './projects';
+import { projects, sideCategories } from './projects';
 
 export interface SideCopy {
   /** Who is speaking on this side: the handle on one, the first name on the other. */
@@ -71,8 +71,8 @@ export const sideUi = {
     en: 'Ravenna, a black cat with yellow eyes',
   },
   stillsAlt: {
-    es: 'Cocucha FC, la colección de juegos de mesa y el corto animado Game Over',
-    en: 'Cocucha FC, the board game collection and the animated short Game Over',
+    es: 'Fotos de Más allá del código: fútbol, juegos de mesa, rol y cine',
+    en: 'Pictures from Beyond code: football, board games, role-playing and film',
   },
 } satisfies Record<string, LocalizedText>;
 
@@ -85,17 +85,48 @@ export const handleCall: Record<Locale, [string, string]> = {
   en: ['Meet me beyond', 'the code'],
 };
 
-/** The three pictures of Beyond code: the covers of these entries, in this order. */
-export const beyondStills = [
+/** The three pictures that open the strip of Beyond code, in this order. */
+const OPENING_STILLS = [
   'cocucha-fc',
   'board-game-collection',
   'game-over-animated-short-film',
-].map((id) => {
-  const image = projects.find((project) => project.id === id)?.media.image;
+];
+/** After the opening, a picture of play comes after every this many of film. */
+const FILMS_PER_PLAY = 4;
 
-  if (!image) {
-    throw new Error(`[sides] No cover for "${id}".`);
-  }
+/**
+ * The pictures of Beyond code: the cover of every entry of that side. The
+ * opening three first, then the rest as the page orders them, with play and
+ * film mixed so the strip does not run one kind after the other.
+ */
+export const beyondStills = (() => {
+  const shown = projects.filter(
+    (project) =>
+      project.status === 'published' &&
+      sideCategories.beyond.includes(project.category),
+  );
+  const opening = OPENING_STILLS.map((id) => {
+    const project = shown.find((entry) => entry.id === id);
 
-  return image.file;
-});
+    if (!project) {
+      throw new Error(`[sides] No cover for "${id}".`);
+    }
+
+    return project;
+  });
+  const rest = shown
+    .filter((project) => !opening.includes(project))
+    .sort((one, other) => one.order - other.order);
+  const play = rest.filter((project) => project.category === 'beyond-code');
+  const film = rest.filter((project) => project.category !== 'beyond-code');
+  const mixed = film.flatMap((project, index) =>
+    (index + 1) % FILMS_PER_PLAY === 0
+      ? [project, ...play.splice(0, 1)]
+      : [project],
+  );
+
+  // An entry with no cover has nothing to show here.
+  return [...opening, ...mixed, ...play].flatMap((project) =>
+    project.media.image ? [project.media.image.file] : [],
+  );
+})();

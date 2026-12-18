@@ -1,5 +1,5 @@
 import './HeroStillsStyles.scss';
-import { useRef } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import { usePointerTilt } from '../../hooks/usePointerTilt';
 
 interface HeroStillsProps {
@@ -11,8 +11,8 @@ interface HeroStillsProps {
 
 /**
  * The pictures of Beyond code as a strip of film that keeps running through
- * its gate and leans towards the pointer. It stops while it is looked at
- * closely: under the pointer.
+ * its gate, three at a time, and leans towards the pointer. It stops while
+ * it is looked at closely: under the pointer.
  */
 export const HeroStills = ({ pictures, label }: HeroStillsProps) => {
   const stripRef = useRef<HTMLDivElement>(null);
@@ -20,7 +20,14 @@ export const HeroStills = ({ pictures, label }: HeroStillsProps) => {
   usePointerTilt(stripRef);
 
   return (
-    <div className='hero-stills' role='img' aria-label={label} ref={stripRef}>
+    <div
+      className='hero-stills'
+      role='img'
+      aria-label={label}
+      ref={stripRef}
+      // How many pictures there are: how far a whole run of the film goes.
+      style={{ '--count': pictures.length } as CSSProperties}
+    >
       <div className='hero-stills__gate'>
         <div className='hero-stills__film'>
           {/* Twice over: the second run takes the place of the first, so the
