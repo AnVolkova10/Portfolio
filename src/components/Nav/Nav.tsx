@@ -77,55 +77,58 @@ export const Nav = () => {
           aria-controls='nav-panel'
           onClick={() => setOpen((value) => !value)}
         >
-          {navCopy.menu[locale]}
+          {navCopy[open ? 'closeMenu' : 'menu'][locale]}
         </button>
         <div className='nav__panel' id='nav-panel'>
-          <nav className='nav__links' aria-label={navCopy.links[locale]}>
-            <a href='#projects' onClick={close}>
-              {navCopy.projects[locale]}
-            </a>
-            <a href='#skills' onClick={close}>
-              {navCopy.skills[locale]}
-            </a>
-            <a href='#about' onClick={close}>
-              {navCopy.about[locale]}
-            </a>
-            <a
-              href={resolvePublicAsset(`cvs/${cvFile}`)}
-              download={cvDownloadName}
+          {/* On a narrow page this is what unrolls under the bar. */}
+          <div className='nav__sheet'>
+            <nav className='nav__links' aria-label={navCopy.links[locale]}>
+              <a href='#projects' onClick={close}>
+                {navCopy.projects[locale]}
+              </a>
+              <a href='#skills' onClick={close}>
+                {navCopy.skills[locale]}
+              </a>
+              <a href='#about' onClick={close}>
+                {navCopy.about[locale]}
+              </a>
+              <a
+                href={resolvePublicAsset(`cvs/${cvFile}`)}
+                download={cvDownloadName}
+                onClick={close}
+              >
+                {navCopy.resume[locale]}
+                {/* An arrow into a tray: this link downloads a file. */}
+                <svg
+                  className='nav__download'
+                  viewBox='0 0 12 14'
+                  aria-hidden='true'
+                >
+                  <path d='M6 1v8.5M2.5 6L6 9.5 9.5 6' />
+                  <path d='M1.5 12.5h9' />
+                </svg>
+              </a>
+            </nav>
+            <Segmented
+              className='nav__lang'
+              label={navCopy.language[locale]}
+              options={LOCALES.map((id) => ({
+                id,
+                label: id.toUpperCase(),
+                lang: id,
+              }))}
+              value={locale}
+              onChange={setLocale}
+            />
+            <Button
+              className='nav__contact'
+              href='#connect'
+              size='small'
               onClick={close}
             >
-              {navCopy.resume[locale]}
-              {/* An arrow into a tray: this link downloads a file. */}
-              <svg
-                className='nav__download'
-                viewBox='0 0 12 14'
-                aria-hidden='true'
-              >
-                <path d='M6 1v8.5M2.5 6L6 9.5 9.5 6' />
-                <path d='M1.5 12.5h9' />
-              </svg>
-            </a>
-          </nav>
-          <Segmented
-            className='nav__lang'
-            label={navCopy.language[locale]}
-            options={LOCALES.map((id) => ({
-              id,
-              label: id.toUpperCase(),
-              lang: id,
-            }))}
-            value={locale}
-            onChange={setLocale}
-          />
-          <Button
-            className='nav__contact'
-            href='#connect'
-            size='small'
-            onClick={close}
-          >
-            {navCopy.contact[locale]}
-          </Button>
+              {navCopy.contact[locale]}
+            </Button>
+          </div>
         </div>
       </div>
     </header>

@@ -87,6 +87,12 @@
     gap: clamp(16px, 2.6vw, 40px);
   }
 
+  // On a wide page the sheet is not a box of its own: what it holds sits
+  // in the bar.
+  &__sheet {
+    display: contents;
+  }
+
   &__links {
     display: flex;
     gap: clamp(14px, 2.2vw, 34px);
@@ -163,52 +169,130 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .nav *,
-  .nav *::before {
-    transition: none;
+@keyframes nav-item {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
 @media (max-width: $nav-folds) {
   .nav {
-    // When the menu opens, the bar grows downwards with its links.
-    &.is-open {
-      height: auto;
-    }
+    // The bar is as tall as what it holds. Its first row keeps its height,
+    // so nothing in it moves when the menu unrolls under it.
+    height: auto;
 
     &__bar {
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-rows: $nav-height auto;
+      grid-template-columns: auto auto 1fr;
       gap: 0 14px;
       height: auto;
-      min-height: $nav-height;
       padding: 0 34px;
     }
 
     &__menu {
       display: block;
+      justify-self: end;
+      // Wide enough for either word, so it does not change size with them.
+      min-width: 5.6em;
+      margin-left: 0;
     }
 
+    // Closed, the row of the menu has no height; open, it has that of what
+    // it holds, and the bar grows with it.
     &__panel {
-      display: none;
-      flex: none;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 22px;
-      width: 100%;
-      padding: 10px 0 30px;
+      display: grid;
+      grid-template-rows: 0fr;
+      grid-template-columns: 1fr;
+      grid-column: 1 / -1;
+      // On a wide page the panel packs its things to the right: not here.
+      align-items: stretch;
+      justify-content: stretch;
+      // Out of reach of the keyboard once it has rolled up.
+      visibility: hidden;
+      transition:
+        grid-template-rows 0.5s $ease-out,
+        visibility 0s 0.5s;
     }
 
     &.is-open &__panel {
-      display: flex;
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition:
+        grid-template-rows 0.5s $ease-out,
+        visibility 0s;
+    }
+
+    &__sheet {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      min-height: 0;
+      overflow: hidden;
     }
 
     &__links {
       flex-direction: column;
-      gap: 14px;
+      grid-column: 1 / -1;
+      gap: 0;
       margin-right: 0;
-      font-size: 1.15rem;
+      font-size: 1.5rem;
+
+      a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 0;
+        // A hairline under each, light on the dark side and dark on paper.
+        border-bottom: 1px solid rgb(255 255 255 / 18%);
+        background: none;
+      }
     }
+
+    &__lang,
+    &__contact {
+      margin: 22px 0 28px;
+    }
+
+    &__lang {
+      justify-self: start;
+    }
+
+    // What the menu holds comes down one after the other.
+    &.is-open &__links a,
+    &.is-open &__lang,
+    &.is-open &__contact {
+      animation: nav-item 0.5s $ease-out both;
+    }
+
+    @for $place from 1 through 4 {
+      &.is-open &__links a:nth-child(#{$place}) {
+        animation-delay: #{0.04 + $place * 0.05}s;
+      }
+    }
+
+    &.is-open &__lang {
+      animation-delay: 0.3s;
+    }
+
+    &.is-open &__contact {
+      animation-delay: 0.35s;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .nav *,
+  .nav *::before {
+    animation: none !important;
+    transition: none;
   }
 }
 

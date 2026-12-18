@@ -32,6 +32,7 @@ export const navCopy = {
   side: t('Lado del portfolio', 'Portfolio side'),
   language: t('Idioma', 'Language'),
   menu: t('Menú', 'Menu'),
+  closeMenu: t('Cerrar', 'Close'),
   backToTop: t('Volver arriba', 'Back to top'),
 };
 
