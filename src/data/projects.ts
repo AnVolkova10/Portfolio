@@ -8,11 +8,14 @@ import type {
   ProjectAward,
   ProjectAwardView,
   ProjectCategory,
+  ProjectFormat,
   ProjectImage,
   ProjectMetal,
   ProjectPicture,
   ProjectView,
+  ProjectWork,
 } from '../types/project';
+import { PROJECT_FORMATS, PROJECT_WORKS } from '../types/project';
 import { resolvePublicAsset } from '../utils/resolvePublicAsset';
 import { withoutVersion } from '../utils/stackNames';
 import { validateProjects } from '../utils/validateProjects';
@@ -153,6 +156,35 @@ export const ordersFor = (list: ProjectView[]): ProjectOrder[] =>
       order !== 'awarded' || list.some((project) => prizes(project) > 0),
   );
 
+/** What a group is narrowed down to. `all` leaves that side of it alone. */
+export interface ProjectFilter {
+  work: ProjectWork | 'all';
+  format: ProjectFormat | 'all';
+}
+
+/** The projects of a group that took a kind of work and live in a format. */
+export const filterProjects = (
+  list: ProjectView[],
+  { work, format }: ProjectFilter,
+): ProjectView[] =>
+  list.filter(
+    (project) =>
+      (work === 'all' || project.work.includes(work)) &&
+      (format === 'all' || project.format === format),
+  );
+
+/** The kinds of work found in a group, in the order the filter lists them. */
+export const worksIn = (list: ProjectView[]): ProjectWork[] =>
+  PROJECT_WORKS.filter((work) =>
+    list.some((project) => project.work.includes(work)),
+  );
+
+/** The formats found in a group, from the screen to the place. */
+export const formatsIn = (list: ProjectView[]): ProjectFormat[] =>
+  PROJECT_FORMATS.filter((format) =>
+    list.some((project) => project.format === format),
+  );
+
 /** How many of the core stack items fit on a card before it gets noisy. */
 const CARD_STACK = 3;
 
@@ -182,6 +214,8 @@ const toProjectView = (project: Project, locale: Locale): ProjectView => {
     description: project.card.description[locale],
     date: formatDate(project.date),
     sortDate: project.date,
+    work: project.work ?? [],
+    format: project.format,
     summary: project.summary[locale],
     role: project.role[locale],
     client: project.client,

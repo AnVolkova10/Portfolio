@@ -3,10 +3,14 @@ import { useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { projectsCopy } from '../../data/copy';
 import {
+  filterProjects,
+  formatsIn,
   getProjectsByCategory,
   orderProjects,
   ordersFor,
   sideCategories,
+  worksIn,
+  type ProjectFilter,
   type ProjectOrder,
 } from '../../data/projects';
 import { useLanguage } from '../../i18n/useLanguage';
@@ -18,7 +22,10 @@ import { ProjectCard } from '../ProjectCard/ProjectCard';
 import { ProjectDialog } from '../ProjectDialog/ProjectDialog';
 import { Section } from '../Section/Section';
 import { Segmented } from '../Segmented/Segmented';
+import { Select } from '../Select/Select';
 import { useFoldingList } from './useFoldingList';
+
+const NO_FILTER: ProjectFilter = { work: 'all', format: 'all' };
 
 /** Cards shown before "show all": two rows on a wide screen. */
 const FIRST_CARDS = 6;
@@ -34,6 +41,7 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
     sideCategories[side][0],
   );
   const [asked, setAsked] = useState<ProjectOrder>('featured');
+  const [wanted, setWanted] = useState<ProjectFilter>(NO_FILTER);
   const { listRef, anchorRef, expanded, open, showAll, showFewer, reset } =
     useFoldingList<HTMLUListElement, HTMLDivElement>(FIRST_CARDS, category);
   const groups = useMemo(
@@ -48,13 +56,33 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
     () => groups.find((group) => group.id === category)?.projects ?? [],
     [groups, category],
   );
-  const orders = useMemo(() => ordersFor(inGroup), [inGroup]);
+  const works = useMemo(() => worksIn(inGroup), [inGroup]);
+  const formats = useMemo(() => formatsIn(inGroup), [inGroup]);
+  // What another group was narrowed to may not exist in this one.
+  const filter = useMemo<ProjectFilter>(
+    () => ({
+      work: works.some((work) => work === wanted.work) ? wanted.work : 'all',
+      format: formats.some((format) => format === wanted.format)
+        ? wanted.format
+        : 'all',
+    }),
+    [works, formats, wanted],
+  );
+  const matching = useMemo(
+    () => filterProjects(inGroup, filter),
+    [inGroup, filter],
+  );
+  const orders = useMemo(() => ordersFor(matching), [matching]);
   // A group without prizes cannot be put in order by them: the usual order.
   const order = orders.includes(asked) ? asked : 'featured';
   const projects = useMemo(
-    () => orderProjects(inGroup, order),
-    [inGroup, order],
+    () => orderProjects(matching, order),
+    [matching, order],
   );
+  const narrow = (next: Partial<ProjectFilter>) => {
+    reset();
+    setWanted({ ...filter, ...next });
+  };
   const shown = open ? projects : projects.slice(0, FIRST_CARDS);
 
   return (
@@ -84,6 +112,36 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
             </button>
           ))}
         </div>
+      </div>
+      <div className='projects__tools'>
+        {works.length > 0 && (
+          <div className='projects__narrow'>
+            <Select
+              label={projectsCopy.work[locale]}
+              options={[
+                { id: 'all', label: projectsCopy.all[locale] },
+                ...works.map((id) => ({
+                  id,
+                  label: projectsCopy.works[id][locale],
+                })),
+              ]}
+              value={filter.work}
+              onChange={(work) => narrow({ work })}
+            />
+            <Select
+              label={projectsCopy.format[locale]}
+              options={[
+                { id: 'all', label: projectsCopy.all[locale] },
+                ...formats.map((id) => ({
+                  id,
+                  label: projectsCopy.formats[id][locale],
+                })),
+              ]}
+              value={filter.format}
+              onChange={(format) => narrow({ format })}
+            />
+          </div>
+        )}
         <Segmented
           className='projects__order'
           label={projectsCopy.order[locale]}
@@ -98,11 +156,19 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
           }}
         />
       </div>
+      {projects.length === 0 && (
+        <p className='projects__empty'>
+          {projectsCopy.empty[locale]}{' '}
+          <button type='button' onClick={() => narrow(NO_FILTER)}>
+            {projectsCopy.clear[locale]}
+          </button>
+        </p>
+      )}
       <ul className='projects__grid' ref={listRef}>
         {shown.map((project, index) => (
           <li
             // A new order is a new list: the cards come in again.
-            key={`${order}-${project.id}`}
+            key={`${order}-${filter.work}-${filter.format}-${project.id}`}
             // Its turn to come in, within its own row of six.
             style={{ '--order': index % FIRST_CARDS } as CSSProperties}
           >

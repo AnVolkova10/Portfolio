@@ -5,6 +5,33 @@ export type ProjectStatus = 'draft' | 'published' | 'archived';
 export type ProjectCategory =
   'professional' | 'own' | 'lab' | 'audiovisual' | 'beyond-code';
 
+/** The kinds of work a project took, in the order the filter lists them. */
+export const PROJECT_WORKS = [
+  'frontend',
+  'fullstack',
+  'integration',
+  'realtime',
+  'ai',
+  'vision',
+  'voice',
+  '3d',
+  'games',
+  'design',
+  'onsite',
+  'automation',
+  'learning',
+] as const;
+
+export type ProjectWork = (typeof PROJECT_WORKS)[number];
+
+/**
+ * Where a project lives: on a screen anyone opens, in a place, or joining a
+ * place or an object with a phone.
+ */
+export const PROJECT_FORMATS = ['digital', 'phygital', 'physical'] as const;
+
+export type ProjectFormat = (typeof PROJECT_FORMATS)[number];
+
 export interface LocalizedText {
   es: string;
   en: string;
@@ -99,6 +126,9 @@ export interface Project {
   featured: boolean;
   order: number;
   date: string;
+  /** The kinds of work it took. Only the Code side is sorted this way. */
+  work?: ProjectWork[];
+  format?: ProjectFormat;
   client?: string;
   agency?: string;
   productionCompany?: string;
@@ -157,6 +187,9 @@ export interface ProjectView {
   date: string;
   /** The same date as `YYYY-MM`, to put projects in order. */
   sortDate: string;
+  /** The kinds of work it took. Empty where projects are not sorted so. */
+  work: ProjectWork[];
+  format?: ProjectFormat;
   summary: string;
   role: string;
   client?: string;

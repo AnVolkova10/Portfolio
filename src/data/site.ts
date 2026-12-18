@@ -4,12 +4,12 @@ import type { Locale } from '../types/project';
 export const siteMeta: Record<Locale, { title: string; description: string }> =
   {
     es: {
-      title: 'Ángela Curzi · Creative Developer',
+      title: 'Ángela Curzi · Dev',
       description:
         'Portfolio de Ángela Curzi (Volkova), creative developer: activaciones de marca, experiencias en tiempo real, instalaciones interactivas y 3D.',
     },
     en: {
-      title: 'Ángela Curzi · Creative Developer',
+      title: 'Ángela Curzi · Dev',
       description:
         'Portfolio of Ángela Curzi (Volkova), creative developer: brand activations, real-time experiences, interactive installations and 3D.',
     },

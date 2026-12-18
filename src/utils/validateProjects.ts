@@ -5,6 +5,7 @@ import type {
   ProjectAiUsage,
   ProjectAward,
   ProjectCategory,
+  ProjectFormat,
   ProjectImage,
   ProjectLink,
   ProjectLinkKind,
@@ -13,7 +14,9 @@ import type {
   ProjectReference,
   ProjectStatus,
   ProjectVideo,
+  ProjectWork,
 } from '../types/project';
+import { PROJECT_FORMATS, PROJECT_WORKS } from '../types/project';
 import { withoutVersion } from './stackNames';
 
 const projectStatuses: ProjectStatus[] = ['draft', 'published', 'archived'];
@@ -331,6 +334,28 @@ const requireProject = (value: unknown, path: string): Project => {
       ? undefined
       : requireAiUsage(project.aiUsage, `${path}.aiUsage`);
   const aiAssisted = requireBoolean(project.aiAssisted, `${path}.aiAssisted`);
+  const work =
+    project.work === undefined
+      ? undefined
+      : requireStringArray(project.work, `${path}.work`).map((item, index) =>
+          (PROJECT_WORKS as readonly string[]).includes(item)
+            ? (item as ProjectWork)
+            : validationError(
+                `${path}.work[${index}]`,
+                `must be one of: ${PROJECT_WORKS.join(', ')}.`,
+              ),
+        );
+
+  if (
+    project.format !== undefined &&
+    !(PROJECT_FORMATS as readonly unknown[]).includes(project.format)
+  ) {
+    return validationError(
+      `${path}.format`,
+      `must be one of: ${PROJECT_FORMATS.join(', ')}.`,
+    );
+  }
+
   const workInProgress =
     project.workInProgress === undefined
       ? false
@@ -372,6 +397,8 @@ const requireProject = (value: unknown, path: string): Project => {
     featured: requireBoolean(project.featured, `${path}.featured`),
     order: requireNonNegativeInteger(project.order, `${path}.order`),
     date,
+    work,
+    format: project.format as ProjectFormat | undefined,
     client: requireOptionalString(project.client, `${path}.client`),
     agency: requireOptionalString(project.agency, `${path}.agency`),
     productionCompany: requireOptionalString(

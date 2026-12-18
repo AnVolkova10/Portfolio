@@ -1,7 +1,11 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { getProjectsByCategory, orderProjects } from '../../data/projects';
+import {
+  filterProjects,
+  getProjectsByCategory,
+  orderProjects,
+} from '../../data/projects';
 import { renderOnPage } from '../../test/render';
 import { Projects } from './Projects';
 
@@ -148,6 +152,75 @@ describe('Projects', () => {
     expect(
       codePanel().getByRole('button', { name: 'Featured' }),
     ).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('narrows the group by the kind of work and by the format', async () => {
+    renderOnPage(<Projects />);
+
+    const fullStack = filterProjects(professional, {
+      work: 'fullstack',
+      format: 'all',
+    });
+    const both = filterProjects(professional, {
+      work: 'fullstack',
+      format: 'phygital',
+    });
+
+    await userEvent.selectOptions(
+      codePanel().getByLabelText('Type of work'),
+      'fullstack',
+    );
+    expect(
+      codePanel().getAllByRole('button', { name: /^See details of/ }),
+    ).toHaveLength(Math.min(fullStack.length, 6));
+
+    await userEvent.selectOptions(
+      codePanel().getByLabelText('Format'),
+      'phygital',
+    );
+    expect(
+      codePanel().getAllByRole('button', { name: /^See details of/ }),
+    ).toHaveLength(both.length);
+    expect(both.length).toBeGreaterThan(0);
+  });
+
+  it('says so when two filters leave nothing, and offers the way back', async () => {
+    renderOnPage(<Projects />);
+
+    await userEvent.click(
+      codePanel().getByRole('button', { name: /^My apps/ }),
+    );
+    await userEvent.selectOptions(
+      codePanel().getByLabelText('Type of work'),
+      '3d',
+    );
+    // In this group the only format is the screen, so the two never cross out.
+    expect(
+      codePanel().queryByText('No projects match those two filters together.'),
+    ).toBeNull();
+
+    await userEvent.click(
+      codePanel().getByRole('button', { name: /^Professional/ }),
+    );
+    await userEvent.selectOptions(
+      codePanel().getByLabelText('Type of work'),
+      'onsite',
+    );
+    await userEvent.selectOptions(
+      codePanel().getByLabelText('Format'),
+      'digital',
+    );
+    expect(
+      codePanel().getByText('No projects match those two filters together.'),
+    ).toBeInTheDocument();
+
+    await userEvent.click(
+      codePanel().getByRole('button', { name: 'Clear filters' }),
+    );
+    expect(codePanel().getByLabelText('Type of work')).toHaveValue('all');
+    expect(
+      codePanel().getAllByRole('button', { name: /^See details of/ }),
+    ).toHaveLength(6);
   });
 
   it('writes the section in Spanish too', () => {

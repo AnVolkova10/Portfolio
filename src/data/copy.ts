@@ -1,8 +1,10 @@
 import type {
   LocalizedText,
   ProjectCategory,
+  ProjectFormat,
   ProjectLinkKind,
   ProjectMetal,
+  ProjectWork,
 } from '../types/project';
 import type { Side } from '../side/sideContext';
 import { t } from './localized';
@@ -57,6 +59,34 @@ export const projectsCopy = {
     oldest: t('Más viejos', 'Oldest'),
     awarded: t('Premiados', 'Awarded'),
   },
+  work: t('Tipo de trabajo', 'Type of work'),
+  format: t('Formato', 'Format'),
+  all: t('Todos', 'All'),
+  works: {
+    frontend: t('Frontend', 'Frontend'),
+    fullstack: t('Full stack', 'Full stack'),
+    integration: t('Integraciones', 'Integrations'),
+    realtime: t('Tiempo real', 'Real time'),
+    ai: t('IA', 'AI'),
+    vision: t('Visión por computadora', 'Computer vision'),
+    voice: t('Voz', 'Voice'),
+    '3d': t('3D y AR', '3D & AR'),
+    games: t('Juegos', 'Games'),
+    design: t('Diseño de producto', 'Product design'),
+    onsite: t('Trabajo en el lugar', 'On-site work'),
+    automation: t('Automatización', 'Automation'),
+    learning: t('Primeros pasos', 'First steps'),
+  } satisfies Record<ProjectWork, LocalizedText>,
+  formats: {
+    digital: t('Digital', 'Digital'),
+    phygital: t('Phygital', 'Phygital'),
+    physical: t('Físico', 'Physical'),
+  } satisfies Record<ProjectFormat, LocalizedText>,
+  empty: t(
+    'No hay proyectos con esos dos filtros juntos.',
+    'No projects match those two filters together.',
+  ),
+  clear: t('Quitar filtros', 'Clear filters'),
   showAll: t('Ver los', 'Show all'),
   showLess: t('Ver menos', 'Show fewer'),
   open: t('Ver detalle de', 'See details of'),

@@ -12,6 +12,41 @@
     margin-top: 36px;
   }
 
+  // What narrows the group on one end, its order on the other.
+  &__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 28px;
+    margin-top: 16px;
+  }
+
+  &__narrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &__empty {
+    margin-top: 40px;
+    font-size: 0.95rem;
+    opacity: 0.85;
+
+    button {
+      padding: 0;
+      color: var(--accent);
+      font: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+
+      &:focus-visible {
+        outline: 2px solid $red;
+        outline-offset: 3px;
+      }
+    }
+  }
+
   &__order {
     --segmented-pill: var(--fg);
     --segmented-on: var(--bg);
@@ -114,6 +149,15 @@
 @media (max-width: $phone) {
   .projects__grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  // Each list takes a row of its own, as wide as the page.
+  .projects__narrow {
+    width: 100%;
+
+    .select {
+      flex: 1 1 100%;
+    }
   }
 
   // Four orders in one row of a phone.
