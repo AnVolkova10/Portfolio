@@ -2,7 +2,6 @@ import {
   BufferAttribute,
   CanvasTexture,
   Color,
-  CapsuleGeometry,
   CatmullRomCurve3,
   CircleGeometry,
   ConeGeometry,
@@ -489,16 +488,7 @@ export const buildCat = (share = 1): CatModel => {
       },
     );
 
-    const leg = placed(
-      new Mesh(new CapsuleGeometry(0.115, 0.92, 8, 24), skin),
-      side * 0.18,
-      -0.78,
-      0.5,
-    );
-
-    leg.rotation.x = 0.07;
-    furry(cat, leg, { hairs: 2600, length: 0.09, flow: [0, -1.3, 0.1] });
-    // Paws: front and hind.
+    // Paws, front and hind: her legs are under the fur of her chest.
     furry(
       cat,
       placed(ball(0.15, skin, [1.05, 0.62, 1.3]), side * 0.18, -1.26, 0.62),
