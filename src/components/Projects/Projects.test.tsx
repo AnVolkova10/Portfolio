@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { getProjectsByCategory } from '../../data/projects';
+import { getProjectsByCategory, orderProjects } from '../../data/projects';
 import { renderOnPage } from '../../test/render';
 import { Projects } from './Projects';
 
@@ -52,7 +52,7 @@ describe('Projects', () => {
   it('changes group with its filter', async () => {
     renderOnPage(<Projects />);
 
-    const filter = codePanel().getByRole('button', { name: /^My own/ });
+    const filter = codePanel().getByRole('button', { name: /^My apps/ });
 
     await userEvent.click(filter);
 
@@ -111,6 +111,43 @@ describe('Projects', () => {
     expect(dialog).toHaveTextContent(
       /Premio \+Digital 2026 · Silver and 3\sBronzes/,
     );
+  });
+
+  it('puts the group in the order asked for', async () => {
+    renderOnPage(<Projects />);
+
+    const first = () =>
+      codePanel().getAllByRole('button', { name: /^See details of/ })[0];
+    const newest = orderProjects(professional, 'newest')[0];
+
+    expect(first()).toHaveAccessibleName(
+      `See details of ${professional[0].title}`,
+    );
+
+    await userEvent.click(codePanel().getByRole('button', { name: 'Newest' }));
+
+    expect(first()).toHaveAccessibleName(`See details of ${newest.title}`);
+    expect(codePanel().getByRole('button', { name: 'Newest' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+
+  it('offers the order by prizes only where something won', async () => {
+    renderOnPage(<Projects />);
+
+    expect(
+      codePanel().getByRole('button', { name: 'Awarded' }),
+    ).toBeInTheDocument();
+
+    await userEvent.click(
+      codePanel().getByRole('button', { name: /^My apps/ }),
+    );
+
+    expect(codePanel().queryByRole('button', { name: 'Awarded' })).toBeNull();
+    expect(
+      codePanel().getByRole('button', { name: 'Featured' }),
+    ).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('writes the section in Spanish too', () => {

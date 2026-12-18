@@ -1,11 +1,29 @@
 @use '../../styles/theme' as *;
 
 .projects {
+  // The groups on one end and the order on the other; one under the other
+  // when they do not fit.
+  &__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 28px;
+    margin-top: 36px;
+  }
+
+  &__order {
+    --segmented-pill: var(--fg);
+    --segmented-on: var(--bg);
+    --segmented-size: 0.7rem;
+    --segmented-pad: 8px 11px;
+    --segmented-spacing: 0.08em;
+  }
+
   &__filters {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 36px;
 
     button {
       display: flex;
@@ -96,6 +114,13 @@
 @media (max-width: $phone) {
   .projects__grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  // Four orders in one row of a phone.
+  .projects__order {
+    --segmented-size: 0.62rem;
+    --segmented-pad: 8px 7px;
+    --segmented-spacing: 0.04em;
   }
 }
 

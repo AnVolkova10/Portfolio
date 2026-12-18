@@ -155,6 +155,8 @@ export interface ProjectView {
   description: string;
   /** Month and year, as `MM/YYYY`. */
   date: string;
+  /** The same date as `YYYY-MM`, to put projects in order. */
+  sortDate: string;
   summary: string;
   role: string;
   client?: string;

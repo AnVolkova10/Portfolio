@@ -108,6 +108,51 @@ export const sideCategories: Record<Side, ProjectCategory[]> = {
   beyond: ['beyond-code', 'audiovisual'],
 };
 
+/** The ways a group of projects can be put in order, the usual one first. */
+export const PROJECT_ORDERS = [
+  'featured',
+  'newest',
+  'oldest',
+  'awarded',
+] as const;
+
+export type ProjectOrder = (typeof PROJECT_ORDERS)[number];
+
+const prizes = (project: ProjectView): number =>
+  project.awards.reduce((total, award) => total + award.count, 0);
+
+/**
+ * A group of projects in the order asked for. `featured` is the order of the
+ * catalogue. The others keep it between projects that tie, so a list never
+ * shuffles what it has no reason to move.
+ */
+export const orderProjects = (
+  list: ProjectView[],
+  order: ProjectOrder,
+): ProjectView[] => {
+  switch (order) {
+    case 'newest':
+      return [...list].sort((first, second) =>
+        second.sortDate.localeCompare(first.sortDate),
+      );
+    case 'oldest':
+      return [...list].sort((first, second) =>
+        first.sortDate.localeCompare(second.sortDate),
+      );
+    case 'awarded':
+      return [...list].sort((first, second) => prizes(second) - prizes(first));
+    default:
+      return list;
+  }
+};
+
+/** The orders a group offers: the prizes one only where something won. */
+export const ordersFor = (list: ProjectView[]): ProjectOrder[] =>
+  PROJECT_ORDERS.filter(
+    (order) =>
+      order !== 'awarded' || list.some((project) => prizes(project) > 0),
+  );
+
 /** How many of the core stack items fit on a card before it gets noisy. */
 const CARD_STACK = 3;
 
@@ -136,6 +181,7 @@ const toProjectView = (project: Project, locale: Locale): ProjectView => {
     title: project.card.title[locale],
     description: project.card.description[locale],
     date: formatDate(project.date),
+    sortDate: project.date,
     summary: project.summary[locale],
     role: project.role[locale],
     client: project.client,

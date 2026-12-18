@@ -2,7 +2,13 @@ import './ProjectsStyles.scss';
 import { useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { projectsCopy } from '../../data/copy';
-import { getProjectsByCategory, sideCategories } from '../../data/projects';
+import {
+  getProjectsByCategory,
+  orderProjects,
+  ordersFor,
+  sideCategories,
+  type ProjectOrder,
+} from '../../data/projects';
 import { useLanguage } from '../../i18n/useLanguage';
 import type { Side } from '../../side/sideContext';
 import type { ProjectView, ProjectCategory } from '../../types/project';
@@ -11,6 +17,7 @@ import { Pair } from '../Pair/Pair';
 import { ProjectCard } from '../ProjectCard/ProjectCard';
 import { ProjectDialog } from '../ProjectDialog/ProjectDialog';
 import { Section } from '../Section/Section';
+import { Segmented } from '../Segmented/Segmented';
 import { useFoldingList } from './useFoldingList';
 
 /** Cards shown before "show all": two rows on a wide screen. */
@@ -26,6 +33,7 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
   const [category, setCategory] = useState<ProjectCategory>(
     sideCategories[side][0],
   );
+  const [asked, setAsked] = useState<ProjectOrder>('featured');
   const { listRef, anchorRef, expanded, open, showAll, showFewer, reset } =
     useFoldingList<HTMLUListElement, HTMLDivElement>(FIRST_CARDS, category);
   const groups = useMemo(
@@ -36,8 +44,17 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
       })),
     [side, locale],
   );
-  const projects =
-    groups.find((group) => group.id === category)?.projects ?? [];
+  const inGroup = useMemo(
+    () => groups.find((group) => group.id === category)?.projects ?? [],
+    [groups, category],
+  );
+  const orders = useMemo(() => ordersFor(inGroup), [inGroup]);
+  // A group without prizes cannot be put in order by them: the usual order.
+  const order = orders.includes(asked) ? asked : 'featured';
+  const projects = useMemo(
+    () => orderProjects(inGroup, order),
+    [inGroup, order],
+  );
   const shown = open ? projects : projects.slice(0, FIRST_CARDS);
 
   return (
@@ -46,30 +63,46 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
       eyebrow={projectsCopy.eyebrow[locale]}
       title={projectsCopy.title[side][locale]}
     >
-      <div
-        className='projects__filters'
-        role='group'
-        aria-label={projectsCopy.filters[locale]}
-      >
-        {groups.map((group) => (
-          <button
-            key={group.id}
-            type='button'
-            aria-pressed={category === group.id}
-            onClick={() => {
-              reset();
-              setCategory(group.id);
-            }}
-          >
-            {projectsCopy.categories[group.id][locale]}
-            <span>{group.projects.length}</span>
-          </button>
-        ))}
+      <div className='projects__bar'>
+        <div
+          className='projects__filters'
+          role='group'
+          aria-label={projectsCopy.filters[locale]}
+        >
+          {groups.map((group) => (
+            <button
+              key={group.id}
+              type='button'
+              aria-pressed={category === group.id}
+              onClick={() => {
+                reset();
+                setCategory(group.id);
+              }}
+            >
+              {projectsCopy.categories[group.id][locale]}
+              <span>{group.projects.length}</span>
+            </button>
+          ))}
+        </div>
+        <Segmented
+          className='projects__order'
+          label={projectsCopy.order[locale]}
+          options={orders.map((id) => ({
+            id,
+            label: projectsCopy.orders[id][locale],
+          }))}
+          value={order}
+          onChange={(next) => {
+            reset();
+            setAsked(next);
+          }}
+        />
       </div>
       <ul className='projects__grid' ref={listRef}>
         {shown.map((project, index) => (
           <li
-            key={project.id}
+            // A new order is a new list: the cards come in again.
+            key={`${order}-${project.id}`}
             // Its turn to come in, within its own row of six.
             style={{ '--order': index % FIRST_CARDS } as CSSProperties}
           >
