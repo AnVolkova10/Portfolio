@@ -1,13 +1,28 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Ravenna } from './Ravenna';
 
-// Her 3D look needs a graphics card: here it is only a mark of where it goes.
-vi.mock('./RavennaSolid', () => ({
-  default: ({ active }: { active: boolean }) => (
-    <div data-testid='solid' data-active={active} />
-  ),
-}));
+/** Whether the device of the test can draw her 3D look. */
+const device = { draws: true };
+
+// Her 3D look needs a graphics card: here it is only a mark of where it
+// goes, that says at once whether it could be drawn.
+vi.mock('./RavennaSolid', () => {
+  const Solid = ({
+    active,
+    onSettled,
+  }: {
+    active: boolean;
+    onSettled: (drawn: boolean) => void;
+  }) => {
+    useEffect(() => onSettled(device.draws), [onSettled]);
+
+    return <div data-testid='solid' data-active={active} />;
+  };
+
+  return { default: Solid };
+});
 
 const show = () => render(<Ravenna label='Ravenna' purr='prrr' />);
 /** The tests run as if less motion had been asked for; these ones do not. */
@@ -19,10 +34,23 @@ const allowMotion = () =>
     );
 const look = (container: HTMLElement) =>
   container.querySelector<HTMLElement>('.ravenna')?.dataset.look;
+/** Lets time pass, and what was waiting on it arrive. */
+const wait = async (ms: number) => {
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(ms);
+  });
+};
+/** Her 3D look is asked for after the page, and takes a moment to come. */
+const solidArrives = async () => {
+  await wait(600);
+  await vi.dynamicImportSettled();
+  await wait(0);
+};
 
 describe('Ravenna', () => {
   beforeEach(() => {
     vi.useFakeTimers();
+    device.draws = true;
   });
 
   afterEach(() => {
@@ -30,53 +58,74 @@ describe('Ravenna', () => {
     vi.restoreAllMocks();
   });
 
-  it('is one picture, with her name, and starts as the drawing', () => {
+  it('is one picture, with her name, and starts as the sprite', () => {
     const { container } = show();
 
     expect(screen.getByRole('img', { name: 'Ravenna' })).toBeInTheDocument();
-    expect(look(container)).toBe('drawing');
+    expect(look(container)).toBe('pixel');
   });
 
-  it('takes turns between her three looks, and starts over', () => {
+  it('takes turns between her looks, and starts over', async () => {
     allowMotion();
 
     const { container } = show();
 
-    act(() => vi.advanceTimersByTime(3000));
+    await solidArrives();
+    expect(screen.getByTestId('solid')).toBeInTheDocument();
+
+    await wait(3000);
     expect(look(container)).toBe('solid');
-    act(() => vi.advanceTimersByTime(3000));
+    await wait(3000);
     expect(look(container)).toBe('pixel');
-    act(() => vi.advanceTimersByTime(3000));
-    expect(look(container)).toBe('drawing');
+    await wait(3000);
+    expect(look(container)).toBe('solid');
   });
 
-  it('stays on the drawing when less motion was asked for', () => {
+  it('skips the 3D look on a device that cannot draw it', async () => {
+    allowMotion();
+    device.draws = false;
+
     const { container } = show();
 
-    act(() => vi.advanceTimersByTime(9000));
-    expect(look(container)).toBe('drawing');
+    await solidArrives();
+    await wait(9000);
+    expect(look(container)).toBe('pixel');
   });
 
-  it('waits while the pointer is on her, and goes on after', () => {
+  it('stays on the sprite when less motion was asked for', async () => {
+    const { container } = show();
+
+    await solidArrives();
+    await wait(9000);
+    expect(look(container)).toBe('pixel');
+  });
+
+  it('waits while the pointer is on her, and goes on after', async () => {
     allowMotion();
 
     const { container } = show();
     const cat = container.querySelector('.ravenna') as HTMLElement;
 
+    await solidArrives();
     fireEvent.pointerEnter(cat);
-    act(() => vi.advanceTimersByTime(9000));
-    expect(look(container)).toBe('drawing');
+    await wait(9000);
+    expect(look(container)).toBe('pixel');
 
     fireEvent.pointerLeave(cat);
-    act(() => vi.advanceTimersByTime(3000));
+    await wait(3000);
     expect(look(container)).toBe('solid');
   });
 
-  it('purrs when the drawing is petted', () => {
-    show();
+  it('purrs when she is petted, and shuts her eyes for a moment', async () => {
+    const { container } = show();
+    const sprite = container.querySelector<SVGElement>('.ravenna__pixel');
 
     fireEvent.click(screen.getByRole('img', { name: 'Ravenna' }));
 
     expect(screen.getByText('prrr')).toBeInTheDocument();
+    expect(sprite?.dataset.happy).toBe('true');
+
+    await wait(900);
+    expect(sprite?.dataset.happy).toBeUndefined();
   });
 });

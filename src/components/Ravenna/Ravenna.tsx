@@ -1,6 +1,12 @@
 import './RavennaStyles.scss';
-import { lazy, Suspense, useEffect, useState } from 'react';
-import catImg from '../../assets/img/header-img.png';
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { prefersReducedMotion } from '../../utils/prefersReducedMotion';
 import { LOOKS, type Look } from './looks';
 import { RavennaPixel } from './RavennaPixel';
@@ -14,22 +20,26 @@ const TURN_MS = 3000;
 interface RavennaProps {
   /** Who she is, for whoever cannot see her. */
   label: string;
-  /** What she says when the drawing is petted. */
+  /** What she says when she is petted. */
   purr: string;
 }
 
 /**
- * Ravenna, the cat of the first screen, in three looks that take turns: the
- * drawing, a 3D model and a pixel sprite. Each one comes in its own way and
- * answers to something different: the drawing to a click, the model to the
- * pointer, the sprite to the scroll. The turns wait while the pointer is on
- * her, so there is time to play with each one.
+ * Ravenna, the cat of the first screen, in looks that take turns: a pixel
+ * sprite and a 3D model. Each one comes in its own way and answers to
+ * something different: the sprite to the scroll, the model to the pointer.
+ * Both can be petted. The turns wait while the pointer is on her, so there
+ * is time to play with each one.
  */
 export const Ravenna = ({ label, purr }: RavennaProps) => {
-  const [look, setLook] = useState<Look>('drawing');
+  const [look, setLook] = useState<Look>('pixel');
   const [held, setHeld] = useState(false);
   const [petted, setPetted] = useState(0);
   const [solidAsked, setSolidAsked] = useState(false);
+  // The model takes a moment to arrive, and some devices cannot draw it:
+  // until it is there, its turn is skipped.
+  const [solidDrawn, setSolidDrawn] = useState(false);
+  const petRef = useRef<HTMLDivElement>(null);
 
   // The model is asked for once the page has settled, not with it.
   useEffect(() => {
@@ -44,13 +54,36 @@ export const Ravenna = ({ label, purr }: RavennaProps) => {
     }
 
     const turns = window.setInterval(() => {
-      if (!document.hidden) {
-        setLook((now) => LOOKS[(LOOKS.indexOf(now) + 1) % LOOKS.length]);
+      if (document.hidden) {
+        return;
       }
+
+      setLook((now) => {
+        const next = LOOKS[(LOOKS.indexOf(now) + 1) % LOOKS.length];
+
+        return next === 'solid' && !solidDrawn ? now : next;
+      });
     }, TURN_MS);
 
     return () => window.clearInterval(turns);
-  }, [held]);
+  }, [held, solidDrawn]);
+
+  const pet = useCallback(() => {
+    setPetted((times) => times + 1);
+
+    if (!prefersReducedMotion()) {
+      // She leans into the hand. Not every browser can play it: no harm.
+      petRef.current?.animate?.(
+        [
+          { transform: 'rotate(0) scale(1)' },
+          { transform: 'rotate(-3deg) scale(1.03)' },
+          { transform: 'rotate(2deg) scale(1.01)' },
+          { transform: 'rotate(0) scale(1)' },
+        ],
+        { duration: 600, easing: 'ease-out' },
+      );
+    }
+  }, []);
 
   return (
     <div
@@ -65,36 +98,33 @@ export const Ravenna = ({ label, purr }: RavennaProps) => {
         className='ravenna__stage'
         role='img'
         aria-label={label}
-        onClick={() => look === 'drawing' && setPetted((times) => times + 1)}
+        onClick={pet}
       >
-        <div className='ravenna__layer ravenna__layer--drawing'>
-          {/* A new key on every pet: the wiggle plays again. */}
-          <img
-            key={petted}
-            className={petted ? 'is-petted' : undefined}
-            src={catImg}
-            alt=''
-          />
-          {petted > 0 && (
-            <span
-              className='ravenna__purr'
-              key={`purr-${petted}`}
-              aria-hidden='true'
-            >
-              {purr}
-            </span>
-          )}
+        <div className='ravenna__pet' ref={petRef}>
+          <div className='ravenna__layer ravenna__layer--pixel'>
+            <RavennaPixel petted={petted} />
+          </div>
+          <div className='ravenna__layer ravenna__layer--solid'>
+            {solidAsked && (
+              <Suspense fallback={null}>
+                <RavennaSolid
+                  active={look === 'solid'}
+                  petted={petted}
+                  onSettled={setSolidDrawn}
+                />
+              </Suspense>
+            )}
+          </div>
         </div>
-        <div className='ravenna__layer ravenna__layer--solid'>
-          {solidAsked && (
-            <Suspense fallback={null}>
-              <RavennaSolid active={look === 'solid'} />
-            </Suspense>
-          )}
-        </div>
-        <div className='ravenna__layer ravenna__layer--pixel'>
-          <RavennaPixel />
-        </div>
+        {petted > 0 && (
+          <span
+            className='ravenna__purr'
+            key={`purr-${petted}`}
+            aria-hidden='true'
+          >
+            {purr}
+          </span>
+        )}
       </div>
     </div>
   );

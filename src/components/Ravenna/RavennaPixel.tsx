@@ -1,97 +1,20 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useScrollFrame } from '../../hooks/useScrollFrame';
+import {
+  EYES,
+  GAZES,
+  LID,
+  PIXEL_BODY,
+  PIXEL_COLOURS,
+  PIXEL_COLUMNS,
+  PIXEL_ROWS,
+  PIXEL_TAILS,
+} from './pixelCat';
 
-/** Ravenna in 22 by 26 pixels. A letter is a colour; a dot is nothing. */
-const BODY = [
-  '.k.k...........k......',
-  '.kkk..........kkk.....',
-  '.kpkk.......kkpkkk....',
-  '.kppkk.....kkppkk.....',
-  '.kpppkkkkkkkkpppk.....',
-  '.kkkkkkkkkkkkkkkk.....',
-  'kkkkkkkkkkkkkkkkkk....',
-  'kkyyyykkkkkkyyyykk....',
-  'kyyyyyykkkkyyyyyyk....',
-  'kybyyyykkkkyyyyyyk....',
-  'kkyyybkknnkkyyyykk....',
-  'wkkkkkkkknkkkkkkkw....',
-  '.kkkkkkkkkkkkkkkk.....',
-  '..kkkkkkkkkkkkkk......',
-  '...kkkkkkkkkkkk.......',
-  '...kkkkkkkkkkkk.......',
-  '..kkkkkkkkkkkkkk......',
-  '..kkkkkkkkkkkkkk......',
-  '.kkkkkkkkkkkkkkkk.....',
-  '.kkkkkkkkkkkkkkkk.....',
-  '.kkkkkkkkkkkkkkkk.....',
-  '.kkkkkkkkkkkkkkkk.....',
-  '.kkkkdkkkkkkdkkkk.....',
-  '.kkkkdkkkkkkdkkkk.....',
-  '.kkkkdkkkkkkdkkkk.....',
-  '..kkk.kkk..kkk.kkk....',
-];
-
-/** Where her tail is in each frame: the last six columns, from row 12 down. */
-const TAILS = [
-  [
-    '...kk.',
-    '..kkkk',
-    '..kkkk',
-    '...kkk',
-    '...kkk',
-    '...kkk',
-    '..kkk.',
-    '..kkk.',
-    '.kkk..',
-    'kkkk..',
-    'kkk...',
-    'kk....',
-  ],
-  [
-    '......',
-    '......',
-    '......',
-    '....kk',
-    '...kkk',
-    '...kkk',
-    '...kkk',
-    '..kkk.',
-    '.kkkk.',
-    'kkkk..',
-    'kkk...',
-    'kk....',
-  ],
-  [
-    '......',
-    '......',
-    '......',
-    '......',
-    '......',
-    '......',
-    '......',
-    '.....k',
-    '...kkk',
-    '.kkkkk',
-    'kkkkk.',
-    'kk....',
-  ],
-];
-
-const COLOURS: Record<string, string> = {
-  k: '#2b2733',
-  d: '#131017',
-  p: '#e25a78',
-  n: '#e25a78',
-  y: '#f4c531',
-  b: '#7a4318',
-  w: '#cfc9d6',
-};
-
-const COLUMNS = BODY[0].length;
-const TAIL_ROW = 12;
-const TAIL_COLUMN = COLUMNS - 6;
-/** How far the page moves between two frames of the tail. */
+/** How far the page moves between two places of the tail. */
 const SCROLL_STEP = 26;
+/** How long she keeps her eyes shut when she is petted. */
+const HAPPY_MS = 900;
 
 interface Run {
   x: number;
@@ -106,7 +29,7 @@ const runs = (rows: string[], left = 0, top = 0): Run[] =>
     const found: Run[] = [];
 
     [...row].forEach((letter, x) => {
-      const colour = COLOURS[letter];
+      const colour = PIXEL_COLOURS[letter];
       const last = found.at(-1);
 
       if (!colour) {
@@ -135,19 +58,27 @@ const Pixels = ({ of }: { of: Run[] }) =>
     />
   ));
 
-/** Her slits, as two pixels by two, at a row of each eye. */
-const Slits = ({ row, className }: { row: number; className: string }) => (
-  <g className={className} fill='#160d10'>
-    <rect x={3} y={row} width={2} height={2} />
-    <rect x={13} y={row} width={2} height={2} />
+/** The same pixels on both of her eyes. */
+const OnEyes = ({ rows, className }: { rows: string[]; className: string }) => (
+  <g className={className}>
+    <Pixels of={runs(rows, EYES.left, EYES.top)} />
+    <Pixels of={runs(rows, EYES.right, EYES.top)} />
   </g>
 );
 
+const BODY = runs(PIXEL_BODY);
+const TAILS = PIXEL_TAILS.map((tail) => runs(tail));
+
+interface RavennaPixelProps {
+  /** How many times she was petted: each one shuts her eyes for a moment. */
+  petted?: number;
+}
+
 /**
- * Ravenna in pixels. She answers to the scroll: her tail moves a frame every
+ * Ravenna in pixels. She answers to the scroll: her tail moves a place every
  * few steps of the page, and her eyes drop to follow it down.
  */
-export const RavennaPixel = () => {
+export const RavennaPixel = ({ petted = 0 }: RavennaPixelProps) => {
   const spriteRef = useRef<SVGSVGElement>(null);
 
   useScrollFrame(() => {
@@ -161,28 +92,41 @@ export const RavennaPixel = () => {
     }
   });
 
+  useEffect(() => {
+    const sprite = spriteRef.current;
+
+    if (!sprite || !petted) {
+      return;
+    }
+
+    sprite.dataset.happy = 'true';
+
+    const timer = window.setTimeout(() => {
+      delete sprite.dataset.happy;
+    }, HAPPY_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [petted]);
+
   return (
     <svg
       className='ravenna__pixel'
-      viewBox={`0 0 ${COLUMNS} ${BODY.length}`}
+      viewBox={`0 0 ${PIXEL_COLUMNS} ${PIXEL_ROWS}`}
       shapeRendering='crispEdges'
       data-tail='0'
       data-eyes='up'
       ref={spriteRef}
     >
-      <Pixels of={runs(BODY)} />
-      {TAILS.map((tail, frame) => (
-        <g className={`ravenna__tail ravenna__tail--${frame}`} key={frame}>
-          <Pixels of={runs(tail, TAIL_COLUMN, TAIL_ROW)} />
+      {TAILS.map((tail, place) => (
+        <g className={`ravenna__tail ravenna__tail--${place}`} key={place}>
+          <Pixels of={tail} />
         </g>
       ))}
-      <Slits row={8} className='ravenna__slits ravenna__slits--up' />
-      <Slits row={9} className='ravenna__slits ravenna__slits--down' />
+      <Pixels of={BODY} />
+      <OnEyes rows={GAZES.up} className='ravenna__gaze ravenna__gaze--up' />
+      <OnEyes rows={GAZES.down} className='ravenna__gaze ravenna__gaze--down' />
       {/* Her eyelids: they close for a frame now and then. */}
-      <g className='ravenna__lids' fill={COLOURS.k}>
-        <rect x={1} y={7} width={6} height={4} />
-        <rect x={11} y={7} width={6} height={4} />
-      </g>
+      <OnEyes rows={LID} className='ravenna__lids' />
     </svg>
   );
 };

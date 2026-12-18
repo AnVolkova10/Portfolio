@@ -1,8 +1,8 @@
 @use '../../styles/theme' as *;
 
-// Three looks in the same box, one on show. Each look has its own way in:
-// the drawing opens like an iris, the model turns in like a card, and the
-// sprite arrives in slices, like a bad signal.
+// Her looks share the same box, one on show. Each has its own way in: the
+// model turns in like a card, and the sprite arrives in slices, like a bad
+// signal.
 .ravenna {
   position: relative;
   width: min(100%, 340px);
@@ -11,6 +11,19 @@
     position: relative;
     aspect-ratio: 739 / 1000;
     animation: ravenna-float 5s ease-in-out infinite;
+    // She can be petted: an open hand over her, closed while it presses.
+    cursor: grab;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  // What leans when she is petted, apart from the float of the stage.
+  &__pet {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 90%;
   }
 
   &__layer {
@@ -35,18 +48,12 @@
     }
   }
 
-  &[data-look='drawing'] &__layer--drawing,
   &[data-look='solid'] &__layer--solid,
   &[data-look='pixel'] &__layer--pixel {
     opacity: 1;
     pointer-events: auto;
     visibility: visible;
     transition: none;
-  }
-
-  &[data-look='drawing'] &__layer--drawing {
-    animation: ravenna-iris 0.8s $ease-out both;
-    cursor: pointer;
   }
 
   &[data-look='solid'] &__layer--solid {
@@ -70,7 +77,7 @@
   }
 
   &__pixel {
-    // The sprite is wider than the drawing: it keeps its own shape.
+    // The sprite is wider than its box: it keeps its own shape.
     padding: 6% 0 0;
     image-rendering: pixelated;
   }
@@ -78,18 +85,18 @@
   // One frame of the tail and one place of the eyes show at a time; the
   // scroll says which.
   &__tail,
-  &__slits {
+  &__gaze {
     display: none;
   }
 
-  @for $frame from 0 through 2 {
+  @for $frame from 0 through 3 {
     &__pixel[data-tail='#{$frame}'] &__tail--#{$frame} {
       display: inline;
     }
   }
 
-  &__pixel[data-eyes='up'] &__slits--up,
-  &__pixel[data-eyes='down'] &__slits--down {
+  &__pixel[data-eyes='up'] &__gaze--up,
+  &__pixel[data-eyes='down'] &__gaze--down {
     display: inline;
   }
 
@@ -97,8 +104,10 @@
     animation: ravenna-blink 4.6s steps(1) infinite;
   }
 
-  .is-petted {
-    animation: ravenna-wiggle 0.6s $ease-out;
+  // Petted, she keeps them shut a moment.
+  &__pixel[data-happy] &__lids {
+    opacity: 1;
+    animation: none;
   }
 
   &__purr {
@@ -122,16 +131,6 @@
 
   50% {
     transform: translateY(10px);
-  }
-}
-
-@keyframes ravenna-iris {
-  from {
-    clip-path: circle(0% at 50% 30%);
-  }
-
-  to {
-    clip-path: circle(120% at 50% 30%);
   }
 }
 
@@ -193,20 +192,6 @@
   97%,
   100% {
     opacity: 1;
-  }
-}
-
-@keyframes ravenna-wiggle {
-  20% {
-    transform: rotate(-3deg) scale(1.03);
-  }
-
-  50% {
-    transform: rotate(3deg) scale(1.03);
-  }
-
-  80% {
-    transform: rotate(-1deg);
   }
 }
 
