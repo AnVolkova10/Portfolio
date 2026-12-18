@@ -7,7 +7,7 @@ import { rootPixels } from '../../utils/rootToken';
 
 /** How often the line sways, and how long its words stay. */
 const CALL_EVERY = 9500;
-const CALL_FIRST = 1400;
+const CALL_FIRST = 4400;
 const CALL_HOLD = 3800;
 /**
  * On a narrow page the words sit next to the picture, at the top. There they
