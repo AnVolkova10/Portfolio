@@ -89,9 +89,9 @@ const RavennaSolid = ({ active, petted, onSettled }: RavennaSolidProps) => {
 
     const scene = new Scene();
     const camera = new PerspectiveCamera(26, 0.86, 0.1, 50);
-    // A small screen shows her small: less than half the fur is enough there.
-    const share = window.matchMedia('(max-width: 860px)').matches ? 0.4 : 1;
-    const { cat, head, tail, eyes, ears, fur, clock } = buildCat(share);
+    // A small screen shows her small: a third of the fur is enough there.
+    const share = window.matchMedia('(max-width: 860px)').matches ? 0.32 : 1;
+    const { cat, head, tail, eyes, ears, fur, clock, grow } = buildCat(share);
     const still = prefersReducedMotion();
     const look = { x: 0, y: 0, seen: false };
     // Her fur lags behind what it grows on, and swings back: a spring for
@@ -104,6 +104,7 @@ const RavennaSolid = ({ active, petted, onSettled }: RavennaSolidProps) => {
     const stroke = new Vector3();
     const before = { headX: 0, headY: 0, catY: -0.14, tailZ: 0 };
     let frame = 0;
+    let growing = 0;
     let happyUntil = 0;
 
     FUR_PARTS.forEach((part) => fur[part].push.set(0, WEIGHT, 0));
@@ -244,9 +245,22 @@ const RavennaSolid = ({ active, petted, onSettled }: RavennaSolidProps) => {
     };
     const observer = new ResizeObserver(fit);
 
+    // Her fur grows a part at a time, between two frames of the page, and
+    // she is only said to be there once she has all of it.
+    const growNext = () => {
+      const next = grow.shift();
+
+      if (next) {
+        next();
+        growing = window.setTimeout(growNext, 0);
+      } else {
+        settledRef.current(true);
+      }
+    };
+
     wakeRef.current = wake;
     petRef.current = pet;
-    settledRef.current(true);
+    growing = window.setTimeout(growNext, 0);
     fit();
     observer.observe(holder);
     window.addEventListener('pointermove', follow, { passive: true });
@@ -254,6 +268,7 @@ const RavennaSolid = ({ active, petted, onSettled }: RavennaSolidProps) => {
 
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(growing);
       observer.disconnect();
       window.removeEventListener('pointermove', follow);
       wakeRef.current = () => undefined;

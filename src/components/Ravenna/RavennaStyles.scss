@@ -100,7 +100,9 @@
     display: inline;
   }
 
+  // Her eyes are open unless something shuts them: a blink, or a hand.
   &__lids {
+    opacity: 0;
     animation: ravenna-blink 4.6s steps(1) infinite;
   }
 
@@ -225,8 +227,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ravenna__stage,
   .ravenna__layer,
-  .ravenna__lids,
-  .ravenna .is-petted {
+  .ravenna__lids {
     animation: none !important;
   }
 }

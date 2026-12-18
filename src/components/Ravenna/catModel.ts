@@ -44,6 +44,11 @@ export interface CatModel {
   fur: Record<FurPart, Fur>;
   /** The time her fur goes by, in seconds: it stirs a little on its own. */
   clock: { value: number };
+  /**
+   * Her fur, still to grow: each of these grows it on one part of her. To
+   * be called in order, a few at a time, so the page is never held.
+   */
+  grow: (() => void)[];
 }
 
 export type FurPart = 'body' | 'head' | 'tail';
@@ -350,13 +355,26 @@ export const buildCat = (share = 1): CatModel => {
   const hair = hairGeometry();
   const random = seeded(2026);
 
-  /** Adds a part of her to a group and grows its fur on it. */
+  const grow: (() => void)[] = [];
+
+  /**
+   * Adds a part of her to a group, and leaves its fur to be grown after:
+   * growing all of it in one go would hold the page for a moment.
+   */
   const furry = <Part extends Mesh>(
     home: Group,
     part: Part,
     cover: Coat,
     coat: FurPart = 'body',
   ): Part => {
+    home.add(part);
+    part.updateMatrix();
+    grow.push(() => pelt(home, part, cover, coat));
+
+    return part;
+  };
+  /** Grows the fur of a part: a hair on each of the spots picked on it. */
+  const pelt = (home: Group, part: Mesh, cover: Coat, coat: FurPart): void => {
     const sampler = new MeshSurfaceSampler(part);
 
     // Its types do not list this yet: the same hairs on every visit.
@@ -364,7 +382,7 @@ export const buildCat = (share = 1): CatModel => {
     sampler.build();
     const hairs = Math.round(cover.hairs * share);
     const strands = hair.clone();
-    const pelt = new InstancedMesh(strands, coats[coat], hairs);
+    const fleece = new InstancedMesh(strands, coats[coat], hairs);
     const skins = new Float32Array(hairs * 3);
     const shade = new Color();
     const spot = new Vector3();
@@ -376,10 +394,6 @@ export const buildCat = (share = 1): CatModel => {
     const flow = new Vector3(...cover.flow);
     const mess = cover.mess ?? 0.3;
     let grown = 0;
-
-    home.add(part);
-    part.updateMatrix();
-
     const facing = new Matrix3().getNormalMatrix(part.matrix);
 
     for (let index = 0; index < hairs; index += 1) {
@@ -403,7 +417,7 @@ export const buildCat = (share = 1): CatModel => {
           0.007 + random() * 0.006,
         );
         place.compose(spot, turn, size);
-        pelt.setMatrixAt(grown, place);
+        fleece.setMatrixAt(grown, place);
         out.toArray(skins, grown * 3);
         // No two hairs the same black, and a few of them rusty or grey.
         const tone = (0.55 + random() * 0.45) * (cover.light ?? 1);
@@ -417,18 +431,16 @@ export const buildCat = (share = 1): CatModel => {
           shade.setRGB(tone, tone, tone * 1.04);
         }
 
-        pelt.setColorAt(grown, shade);
+        fleece.setColorAt(grown, shade);
         grown += 1;
       }
     }
 
-    pelt.count = grown;
+    fleece.count = grown;
     strands.setAttribute('aSkin', new InstancedBufferAttribute(skins, 3));
     // Her hairs go past the box of one of them: she is always drawn.
-    pelt.frustumCulled = false;
-    home.add(pelt);
-
-    return part;
+    fleece.frustumCulled = false;
+    home.add(fleece);
   };
 
   const cat = new Group();
@@ -722,5 +734,5 @@ export const buildCat = (share = 1): CatModel => {
   shadow.rotation.x = -Math.PI / 2;
   cat.add(placed(shadow, 0.14, -1.35, 0.1));
 
-  return { cat, head, tail, eyes, ears, fur, clock };
+  return { cat, head, tail, eyes, ears, fur, clock, grow };
 };

@@ -98,6 +98,8 @@ describe('Ravenna', () => {
     await solidArrives();
     await wait(9000);
     expect(look(container)).toBe('pixel');
+    // Her 3D look is not even fetched: it would never have its turn.
+    expect(screen.queryByTestId('solid')).not.toBeInTheDocument();
   });
 
   it('waits while the pointer is on her, and goes on after', async () => {

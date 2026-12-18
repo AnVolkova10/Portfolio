@@ -2,6 +2,9 @@ import './HeroStillsStyles.scss';
 import { useRef, type CSSProperties } from 'react';
 import { usePointerTilt } from '../../hooks/usePointerTilt';
 
+/** How many pictures the gate shows at a time. */
+const GATE_FRAMES = 3;
+
 interface HeroStillsProps {
   /** The pictures, in the order they pass. */
   pictures: string[];
@@ -33,7 +36,14 @@ export const HeroStills = ({ pictures, label }: HeroStillsProps) => {
           {/* Twice over: the second run takes the place of the first, so the
               loop has no seam. */}
           {[...pictures, ...pictures].map((url, index) => (
-            <img key={`${url}-${index}`} src={url} alt='' />
+            <img
+              key={`${url}-${index}`}
+              src={url}
+              alt=''
+              decoding='async'
+              // Only what the gate shows at first hurries.
+              fetchPriority={index < GATE_FRAMES ? 'auto' : 'low'}
+            />
           ))}
         </div>
       </div>

@@ -41,8 +41,13 @@ export const Ravenna = ({ label, purr }: RavennaProps) => {
   const [solidDrawn, setSolidDrawn] = useState(false);
   const petRef = useRef<HTMLDivElement>(null);
 
-  // The model is asked for once the page has settled, not with it.
+  // The model is asked for once the page has settled, not with it; and not
+  // at all where less motion was asked for: there the looks take no turns.
   useEffect(() => {
+    if (prefersReducedMotion()) {
+      return;
+    }
+
     const timer = window.setTimeout(() => setSolidAsked(true), 600);
 
     return () => window.clearTimeout(timer);
