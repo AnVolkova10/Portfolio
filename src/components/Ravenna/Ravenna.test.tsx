@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { playPurr } from './purr';
 import { Ravenna } from './Ravenna';
 
 /** Whether the device of the test can draw her 3D look. */
@@ -24,7 +25,10 @@ vi.mock('./RavennaSolid', () => {
   return { default: Solid };
 });
 
-const show = () => render(<Ravenna label='Ravenna' purr='prrr' />);
+// Her purr is a sound: here it is enough to know it was asked for.
+vi.mock('./purr', () => ({ playPurr: vi.fn() }));
+
+const show = () => render(<Ravenna label='Ravenna' />);
 /** The tests run as if less motion had been asked for; these ones do not. */
 const allowMotion = () =>
   vi
@@ -124,7 +128,7 @@ describe('Ravenna', () => {
 
     fireEvent.click(screen.getByRole('img', { name: 'Ravenna' }));
 
-    expect(screen.getByText('prrr')).toBeInTheDocument();
+    expect(playPurr).toHaveBeenCalledOnce();
     expect(sprite?.dataset.happy).toBe('true');
 
     await wait(900);

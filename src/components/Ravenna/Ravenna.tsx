@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { prefersReducedMotion } from '../../utils/prefersReducedMotion';
 import { LOOKS, type Look } from './looks';
+import { playPurr } from './purr';
 import { RavennaPixel } from './RavennaPixel';
 
 // Her 3D look brings a library with it: it is fetched apart, after the page.
@@ -20,18 +21,16 @@ const TURN_MS = 3000;
 interface RavennaProps {
   /** Who she is, for whoever cannot see her. */
   label: string;
-  /** What she says when she is petted. */
-  purr: string;
 }
 
 /**
  * Ravenna, the cat of the first screen, in looks that take turns: a pixel
  * sprite and a 3D model. Each one comes in its own way and answers to
  * something different: the sprite to the scroll, the model to the pointer.
- * Both can be petted. The turns wait while the pointer is on her, so there
- * is time to play with each one.
+ * Both can be petted, and purr. The turns wait while the pointer is on her,
+ * so there is time to play with each one.
  */
-export const Ravenna = ({ label, purr }: RavennaProps) => {
+export const Ravenna = ({ label }: RavennaProps) => {
   const [look, setLook] = useState<Look>('pixel');
   const [held, setHeld] = useState(false);
   const [petted, setPetted] = useState(0);
@@ -75,6 +74,7 @@ export const Ravenna = ({ label, purr }: RavennaProps) => {
 
   const pet = useCallback(() => {
     setPetted((times) => times + 1);
+    playPurr();
 
     if (!prefersReducedMotion()) {
       // She leans into the hand. Not every browser can play it: no harm.
@@ -121,15 +121,6 @@ export const Ravenna = ({ label, purr }: RavennaProps) => {
             )}
           </div>
         </div>
-        {petted > 0 && (
-          <span
-            className='ravenna__purr'
-            key={`purr-${petted}`}
-            aria-hidden='true'
-          >
-            {purr}
-          </span>
-        )}
       </div>
     </div>
   );

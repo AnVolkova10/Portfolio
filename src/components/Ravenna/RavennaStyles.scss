@@ -111,18 +111,6 @@
     opacity: 1;
     animation: none;
   }
-
-  &__purr {
-    position: absolute;
-    top: 6%;
-    right: 2%;
-    color: $red;
-    font-family: var(--title-font);
-    font-size: 1.3rem;
-    font-style: italic;
-    animation: ravenna-purr 1.4s $ease-out both;
-    pointer-events: none;
-  }
 }
 
 @keyframes ravenna-float {
@@ -194,22 +182,6 @@
   97%,
   100% {
     opacity: 1;
-  }
-}
-
-@keyframes ravenna-purr {
-  from {
-    opacity: 0;
-    transform: translateY(10px) rotate(-6deg);
-  }
-
-  25% {
-    opacity: 1;
-  }
-
-  to {
-    opacity: 0;
-    transform: translateY(-36px) rotate(4deg);
   }
 }
 

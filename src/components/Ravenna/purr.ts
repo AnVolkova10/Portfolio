@@ -1,0 +1,86 @@
+/** How long a purr lasts, in seconds: a breath in and a breath out. */
+const PURR_SECONDS = 1.9;
+
+let context: AudioContext | null = null;
+let rumble: AudioBuffer | null = null;
+
+/** Two seconds of low noise: what a purr is made of before it is shaped. */
+const rumbleOf = (audio: BaseAudioContext): AudioBuffer => {
+  const buffer = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate);
+  const samples = buffer.getChannelData(0);
+  let last = 0;
+
+  for (let index = 0; index < samples.length; index += 1) {
+    // Each sample stays near the one before: the hiss goes, the rumble stays.
+    last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+    samples[index] = last * 2.8;
+  }
+
+  return buffer;
+};
+
+/**
+ * Builds a purr in an audio context, to start at `at`: a low rumble cut
+ * into some twenty-five beats a second, a little faster and brighter while
+ * she breathes in than while she breathes out.
+ */
+export const shapePurr = (
+  audio: BaseAudioContext,
+  noise: AudioBuffer,
+  at: number,
+): void => {
+  const source = audio.createBufferSource();
+  const body = audio.createBiquadFilter();
+  const beat = audio.createGain();
+  const pulse = audio.createOscillator();
+  const depth = audio.createGain();
+  const breath = audio.createGain();
+  const half = PURR_SECONDS / 2;
+
+  source.buffer = noise;
+  source.loop = true;
+  body.type = 'lowpass';
+  body.Q.value = 1.2;
+  // In: quicker and brighter. Out: slower and deeper.
+  body.frequency.setValueAtTime(520, at);
+  body.frequency.linearRampToValueAtTime(340, at + half + 0.15);
+  pulse.type = 'sawtooth';
+  pulse.frequency.setValueAtTime(27, at);
+  pulse.frequency.setValueAtTime(27, at + half - 0.1);
+  pulse.frequency.linearRampToValueAtTime(23, at + half + 0.15);
+  // The beat opens and shuts the rumble: that is the "rrr".
+  beat.gain.value = 0.5;
+  depth.gain.value = 0.5;
+  breath.gain.setValueAtTime(0, at);
+  breath.gain.linearRampToValueAtTime(1.15, at + 0.16);
+  breath.gain.linearRampToValueAtTime(1, at + half - 0.12);
+  // The turn of the breath: she almost stops.
+  breath.gain.linearRampToValueAtTime(0.3, at + half);
+  breath.gain.linearRampToValueAtTime(1.3, at + half + 0.16);
+  breath.gain.linearRampToValueAtTime(0, at + PURR_SECONDS);
+
+  pulse.connect(depth).connect(beat.gain);
+  source.connect(body).connect(beat).connect(breath).connect(audio.destination);
+  source.start(at);
+  pulse.start(at);
+  source.stop(at + PURR_SECONDS + 0.05);
+  pulse.stop(at + PURR_SECONDS + 0.05);
+};
+
+/**
+ * Ravenna purrs: a sound made here, with no file to fetch. It is asked for
+ * by a click, so the browser lets it play; where there is no sound to make
+ * it with, nothing happens.
+ */
+export const playPurr = (): void => {
+  const Audio = window.AudioContext;
+
+  if (!Audio) {
+    return;
+  }
+
+  context ??= new Audio();
+  rumble ??= rumbleOf(context);
+  void context.resume();
+  shapePurr(context, rumble, context.currentTime + 0.02);
+};
