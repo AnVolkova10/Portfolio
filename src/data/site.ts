@@ -19,7 +19,7 @@ export const email = 'curzi.angela@gmail.com';
 
 export const socialLinks = [
   {
-    href: 'https://www.linkedin.com/in/%C3%A1ngela-curzi-572372ba/',
+    href: 'https://www.linkedin.com/in/angela-curzi/',
     label: 'LinkedIn',
     handle: 'Ángela Curzi',
   },
