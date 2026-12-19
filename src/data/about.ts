@@ -8,7 +8,7 @@ export interface AboutPoint {
   text: LocalizedText;
 }
 
-/** How the work gets done, in the words of the CV. */
+/** How the work gets done, in the words of the CV: six points, in two rows. */
 export const workPoints: AboutPoint[] = [
   {
     id: 'end-to-end',
@@ -27,11 +27,27 @@ export const workPoints: AboutPoint[] = [
     ),
   },
   {
+    id: 'prototypes',
+    title: t('Prototipos e investigación', 'Prototypes and research'),
+    text: t(
+      'Desde 2025 pruebo si una idea se puede hacer antes de producirla: más de una docena de prototipos de visión por computadora, voz, OCR y WebGPU en el navegador. Están en Lab.',
+      'Since 2025 I find out whether an idea can be built before it is produced: more than a dozen prototypes for computer vision, speech, OCR and WebGPU in the browser. They are in Lab.',
+    ),
+  },
+  {
     id: 'process',
     title: t('Con proceso propio', 'With my own process'),
     text: t(
       'Trabajo con agentes de IA bajo un proceso de especificaciones escritas, pruebas automatizadas y revisión de código.',
       'I work with AI agents under a process of written specs, automated tests and code review.',
+    ),
+  },
+  {
+    id: 'detail',
+    title: t('Con cuidado por el detalle', 'With care for detail'),
+    text: t(
+      'Me importa que funcione, y también cómo se ve y cómo se siente usarlo. Siempre que puedo dejo un easter egg para quien mire dos veces.',
+      'I care that it works, and also how it looks and how it feels to use. Whenever I can, I leave an easter egg for whoever looks twice.',
     ),
   },
   {

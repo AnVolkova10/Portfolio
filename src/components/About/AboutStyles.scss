@@ -3,8 +3,9 @@
 .about {
   &__points {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(24px, 3vw, 44px);
+    // Six points: three to a row, so no row is left with one alone.
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(32px, 3.4vw, 52px) clamp(24px, 3vw, 44px);
     margin: 52px 0 0;
     padding: 0;
     list-style: none;
