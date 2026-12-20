@@ -5303,7 +5303,7 @@
     "status": "published",
     "category": "own",
     "featured": false,
-    "order": 3,
+    "order": 4,
     "date": "2026-08",
     "work": ["frontend", "3d", "design"],
     "format": "digital",
@@ -5501,7 +5501,7 @@
     "status": "published",
     "category": "own",
     "featured": false,
-    "order": 4,
+    "order": 5,
     "date": "2026-09",
     "work": ["frontend", "design"],
     "format": "digital",
@@ -5601,9 +5601,9 @@
     "status": "published",
     "category": "own",
     "featured": false,
-    "order": 5,
+    "order": 3,
     "date": "2026-12",
-    "work": ["frontend", "design"],
+    "work": ["fullstack", "design", "3d", "games"],
     "format": "digital",
     "aiAssisted": true,
     "workInProgress": true,
@@ -5615,42 +5615,46 @@
         }
       ],
       "purpose": {
-        "es": "Desarrollo asistido bajo mi dirección: el importador de la colección, el servidor de prueba y las pruebas de diseño.",
-        "en": "AI-assisted development under my direction: the importer for the collection, the test backend and the design tests."
+        "es": "Desarrollo asistido bajo mi dirección, a partir de especificaciones: la app, el servidor en Google Apps Script, la mini app de BLEFF y las pruebas.",
+        "en": "AI-assisted development under my direction, from written specs: the app, the Google Apps Script backend, the BLEFF mini app and the tests."
       }
     },
     "title": {
-      "es": "Volko's Ludoteca — Mi colección de juegos de mesa",
-      "en": "Volko's Ludoteca — My Board Game Collection"
+      "es": "Volkoteca — Mi colección de juegos de mesa",
+      "en": "Volkoteca — My Board Game Collection"
     },
     "summary": {
-      "es": "Tengo más de cien juegos de mesa y los llevaba en una base de Notion. Esta app es para tener toda la ludoteca a mano en el celular: cada juego con su caja dibujada, cuántas personas juegan, cuánto dura y quién lo tiene ahora. También va a ayudar a responder la pregunta de siempre: ¿qué jugamos? Recién empieza: la colección ya está importada y hay dos pruebas de diseño andando en mi computadora. Falta elegir una y publicarla.",
-      "en": "I have more than a hundred board games and I kept them in a Notion database. This app is for having the whole collection at hand on the phone: each game with a drawing of its box, how many people play, how long it takes and who has it now. It will also help answer the eternal question: what shall we play? It is just starting: the collection is already imported and two design tests are running on my computer. Next comes choosing one and publishing it."
+      "es": "Tengo 114 juegos de mesa y los llevaba en una base de Notion. Volkoteca es mi ludoteca en el celular: una biblioteca en 3D donde cada caja tiene su color y su tamaño y se puede agarrar y acomodar, un estante, una lista y un panel para contestar «¿qué jugamos?». La idea es que cada juego tenga además su ayudante o su anotador. El primer ayudante es el de BLEFF, para jugarlo con un teléfono cada uno: sala con código, escribir, leer en voz alta, votar y contar los puntos. Lo estrenamos en mi primer encuentro de juegos y lo ajusté después de esa partida. El primer anotador es el de FLIP 7. Más adelante va a llevar también la cuenta de los encuentros y los torneos. Hice todo: el diseño, la web y el servidor, en Google Apps Script con Google Sheets como base de datos. Es un prototipo: la interfaz todavía la quiero mejorar. En las imágenes, los nombres son inventados.",
+      "en": "I have 114 board games and used to keep them in a Notion database. Volkoteca is my collection on the phone: a 3D library where every box has its colour and its size and can be picked up and rearranged, a shelf, a list and a panel to answer “what shall we play?”. The idea is for each game to have its own helper or scorekeeper as well. The first helper is the one for BLEFF, to play it with a phone each: a room with a code, writing, reading aloud, voting and scoring. We first used it at my first game meetup, and I adjusted it after that game. The first scorekeeper is the one for FLIP 7. Later on it will also keep track of meetups and tournaments. I did all of it: the design, the web app and the backend, in Google Apps Script with Google Sheets as the database. It is a prototype: I still want to improve the interface. In the pictures, the names are made up."
     },
     "role": {
-      "es": "Creadora, diseñadora y desarrolladora Frontend",
-      "en": "Creator, Designer & Frontend Developer"
+      "es": "Creadora, diseñadora y desarrolladora Full Stack",
+      "en": "Creator, Designer & Full Stack Developer"
     },
     "stack": [
       "React 19",
       "TypeScript",
       "Vite",
       "Zustand",
-      "CSS Modules"
+      "Three.js",
+      "CSS Modules",
+      "Google Apps Script",
+      "Google Sheets",
+      "Vercel"
     ],
     "card": {
       "title": {
-        "es": "Volko's Ludoteca",
-        "en": "Volko's Ludoteca"
+        "es": "Volkoteca",
+        "en": "Volkoteca"
       },
       "description": {
-        "es": "Mis juegos de mesa, en el celular",
-        "en": "My board games, on the phone"
+        "es": "Mi ludoteca, y BLEFF desde el celular",
+        "en": "My board games, and BLEFF on our phones"
       },
       "stack": [
         "React",
         "TypeScript",
-        "Zustand"
+        "Three.js"
       ]
     },
     "media": {
@@ -5659,11 +5663,55 @@
         "width": 1557,
         "height": 1140,
         "alt": {
-          "es": "Dibujo de un plano en rojo con el rótulo «WIP», porque la app está en desarrollo: un estante con cajas de juegos de mesa, dados y muñequitos",
-          "en": "Drawing of a red blueprint labelled “WIP”, as the app is in progress: a shelf with board game boxes, dice and meeples"
+          "es": "Una notebook con la biblioteca en 3D de Volkoteca, con las cajas de los juegos en sus estantes, y adelante un celular con el estante de la colección",
+          "en": "A laptop with Volkoteca’s 3D library, the game boxes on their shelves, and in front a phone with the shelf of the collection"
         }
+      },
+      "gallery": [
+        {
+          "file": "images/projects/volkos-ludoteca.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Una notebook con la biblioteca en 3D de Volkoteca, con las cajas de los juegos en sus estantes, y adelante un celular con el estante de la colección",
+            "en": "A laptop with Volkoteca’s 3D library, the game boxes on their shelves, and in front a phone with the shelf of the collection"
+          }
+        },
+        {
+          "file": "images/projects/volkos-ludoteca-collection.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Tres celulares con la colección: la lista de juegos, el panel «¿Qué jugamos?» con filtros elegidos y la ficha de un juego",
+            "en": "Three phones with the collection: the list of games, the “What shall we play?” panel with filters chosen and the sheet of a game"
+          }
+        },
+        {
+          "file": "images/projects/volkos-ludoteca-scorer.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Dos celulares con el anotador de FLIP 7: la elección de las cartas de una ronda y la tabla con los puntos de cuatro jugadores. Los nombres son inventados",
+            "en": "Two phones with the FLIP 7 scorekeeper: picking the cards of a round and the table with the points of four players. The names are made up"
+          }
+        },
+        {
+          "file": "images/projects/volkos-ludoteca-bleff.jpg",
+          "width": 1557,
+          "height": 1140,
+          "alt": {
+            "es": "Cuatro celulares con una ronda de BLEFF: la sala con su código y cuatro jugadores, el papelito con una definición escrita, la votación y la pantalla que revela de quién era cada una. Los nombres son inventados",
+            "en": "Four phones with a round of BLEFF: the room with its code and four players, the paper slip with a written definition, the vote and the screen that reveals who wrote each one. The names are made up"
+          }
+        }
+      ]
+    },
+    "links": [
+      {
+        "kind": "site",
+        "url": "https://volkoteca.vercel.app/"
       }
-    }
+    ]
   },
   {
     "id": "veleta",
@@ -5869,7 +5917,7 @@
     "status": "published",
     "category": "beyond-code",
     "featured": false,
-    "order": 28,
+    "order": 29,
     "date": "2023-03",
     "aiAssisted": false,
     "title": {
@@ -5914,7 +5962,7 @@
     "status": "published",
     "category": "beyond-code",
     "featured": false,
-    "order": 26,
+    "order": 27,
     "date": "2026-02",
     "aiAssisted": false,
     "title": {
@@ -5966,7 +6014,7 @@
     "status": "published",
     "category": "beyond-code",
     "featured": false,
-    "order": 27,
+    "order": 28,
     "date": "2026-12",
     "aiAssisted": false,
     "workInProgress": true,
@@ -6105,12 +6153,57 @@
     }
   },
   {
+    "id": "board-game-meetups",
+    "slug": "monthly-board-game-meetups",
+    "status": "published",
+    "category": "beyond-code",
+    "featured": false,
+    "order": 26,
+    "date": "2026-12",
+    "aiAssisted": false,
+    "title": {
+      "es": "Encuentros mensuales de juegos de mesa",
+      "en": "Monthly Board Game Meetups"
+    },
+    "summary": {
+      "es": "Una vez por mes junto gente a jugar con puntaje. Elijo cinco juegos de mi colección, cada uno de un área distinta, de la estrategia larga a las palabras o la velocidad mental, y todos pesan lo mismo, duren lo que duren: gana quien juega mejor a todo. Armo el formato, elijo los juegos, explico las reglas y llevo la tabla. El primero fue en diciembre de 2026, y en la ronda de BLEFF estrenamos la app que hice para jugarlo con un teléfono cada uno.",
+      "en": "Once a month I bring people together to play for points. I pick five games from my collection, each from a different area, from long strategy to words or quick thinking, and they all weigh the same however long they last: the winner is whoever plays best at everything. I set the format, choose the games, teach the rules and keep the leaderboard. The first one was in December 2026, and in the BLEFF round we first used the app I made to play it with a phone each."
+    },
+    "role": {
+      "es": "Organizadora y anfitriona",
+      "en": "Organizer & Host"
+    },
+    "stack": ["Juegos de mesa", "Tournaments", "Organización", "Juego social"],
+    "card": {
+      "title": {
+        "es": "Encuentros de juegos de mesa",
+        "en": "Board Game Meetups"
+      },
+      "description": {
+        "es": "Cinco juegos, cinco áreas y una tabla",
+        "en": "Five games, five areas, one leaderboard"
+      },
+      "stack": ["Juegos de mesa", "Tournaments", "Organización", "Juego social"]
+    },
+    "media": {
+      "image": {
+        "file": "images/projects/encuentros-juegos-de-mesa.jpg",
+        "width": 1280,
+        "height": 720,
+        "alt": {
+          "es": "Tres fotos del primer encuentro sobre un mantel a cuadros: una partida de Wingspan con sus tableros y sus fichas, unas cartas y tres fichas de otro juego, y el tablero de BLEFF con los peones y los papelitos",
+          "en": "Three photos of the first meetup on a chequered tablecloth: a game of Wingspan with its boards and tokens, some cards and three tokens of another game, and the BLEFF board with the pawns and the paper slips"
+        }
+      }
+    }
+  },
+  {
     "id": "dungeons-and-dragons-monthly-group",
     "slug": "dungeons-and-dragons-monthly-group-dungeon-master",
     "status": "published",
     "category": "beyond-code",
     "featured": false,
-    "order": 29,
+    "order": 30,
     "date": "2023-03",
     "aiAssisted": false,
     "title": {

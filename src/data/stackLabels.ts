@@ -44,6 +44,7 @@ export const stackLabels: Record<string, LocalizedText> = {
     en: 'Film Editing',
   },
   Narrativa: { es: 'Narrativa', en: 'Storytelling' },
+  Organización: { es: 'Organización', en: 'Organizing' },
   Estrategia: { es: 'Estrategia', en: 'Strategy' },
   'Postproducción audiovisual': {
     es: 'Posproducción audiovisual',
