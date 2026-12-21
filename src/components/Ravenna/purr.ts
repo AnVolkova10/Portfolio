@@ -1,6 +1,9 @@
 /** How long a purr lasts, in seconds: a breath in and a breath out. */
 export const PURR_SECONDS = 1.9;
 
+/** How loud she is heard, out of 1. What reads her purr gets it whole. */
+const PURR_VOLUME = 0.2;
+
 let context: AudioContext | null = null;
 let rumble: AudioBuffer | null = null;
 // What listens to her purr without changing it: the looks that draw it.
@@ -40,6 +43,7 @@ export const shapePurr = (
   const pulse = audio.createOscillator();
   const depth = audio.createGain();
   const breath = audio.createGain();
+  const volume = audio.createGain();
   const half = PURR_SECONDS / 2;
 
   source.buffer = noise;
@@ -64,8 +68,11 @@ export const shapePurr = (
   breath.gain.linearRampToValueAtTime(1.3, at + half + 0.16);
   breath.gain.linearRampToValueAtTime(0, at + PURR_SECONDS);
 
+  volume.gain.value = PURR_VOLUME;
+
   pulse.connect(depth).connect(beat.gain);
-  source.connect(body).connect(beat).connect(breath).connect(audio.destination);
+  source.connect(body).connect(beat).connect(breath);
+  breath.connect(volume).connect(audio.destination);
 
   if (heard) {
     breath.connect(heard);
