@@ -3337,10 +3337,8 @@
       ]
     },
     "links": [
-      {
-        "kind": "site",
-        "url": "https://volkos-food.vercel.app/"
-      }
+      { "kind": "site", "url": "https://volkos-food.vercel.app/" },
+      { "kind": "repository", "url": "https://github.com/AnVolkova10/volkos-food" }
     ]
   },
   {
@@ -5707,10 +5705,8 @@
       ]
     },
     "links": [
-      {
-        "kind": "site",
-        "url": "https://volkoteca.vercel.app/"
-      }
+      { "kind": "site", "url": "https://volkoteca.vercel.app/" },
+      { "kind": "repository", "url": "https://github.com/AnVolkova10/volkos-ludoteca" }
     ]
   },
   {
