@@ -6110,31 +6110,31 @@
     "category": "beyond-code",
     "featured": true,
     "order": 2,
-    "date": "2026-09",
+    "date": "2026-12",
     "aiAssisted": false,
     "title": {
-      "es": "Colección de juegos de mesa",
-      "en": "Board Game Collection"
+      "es": "Juegos de mesa — Colección y encuentros",
+      "en": "Board Games — Collection & Meetups"
     },
     "summary": {
-      "es": "Una colección personal en constante crecimiento nacida de mi amor por los juegos de mesa. Disfruto descubrir mecánicas, aprender y explicar reglas, pensar estrategias y, sobre todo, juntar gente alrededor de una mesa para compartir partidas. Reúne juegos de estrategia, cooperación, narrativa, deducción y fiesta.",
-      "en": "An ever-growing personal collection born from my love of board games. I enjoy discovering mechanics, learning and teaching rules, thinking through strategies and, above all, bringing people together around a table. It spans strategy, cooperative, narrative, deduction, and party games."
+      "es": "Tengo 114 juegos de mesa y me encanta todo lo que viene con ellos: descubrir mecánicas, aprender y explicar reglas, pensar estrategias y, sobre todo, juntar gente alrededor de una mesa. Con esa colección armo encuentros con puntaje: elijo cinco juegos, cada uno de un área distinta, de la estrategia larga a las palabras o la velocidad mental, y todos pesan lo mismo, duren lo que duren. Gana quien juega mejor a todo. Armo el formato, elijo los juegos, explico las reglas y llevo la tabla. El primero fue en diciembre de 2026, y en la ronda de BLEFF estrenamos la app que hice para jugarlo con un teléfono cada uno.",
+      "en": "I have 114 board games and I love everything that comes with them: discovering mechanics, learning and teaching rules, thinking through strategies and, above all, bringing people together around a table. With that collection I run meetups played for points: I pick five games, each from a different area, from long strategy to words or quick thinking, and they all weigh the same however long they last. The winner is whoever plays best at everything. I set the format, choose the games, teach the rules and keep the leaderboard. The first one was in December 2026, and in the BLEFF round we first used the app I made to play it with a phone each."
     },
     "role": {
-      "es": "Coleccionista, jugadora y anfitriona de partidas",
-      "en": "Collector, Player & Game-Night Host"
+      "es": "Coleccionista, anfitriona y organizadora",
+      "en": "Collector, Host & Organizer"
     },
-    "stack": ["Juegos de mesa", "Estrategia", "Narrativa", "Juego social"],
+    "stack": ["Juegos de mesa", "Tournaments", "Estrategia", "Juego social"],
     "card": {
       "title": {
-        "es": "Colección de juegos de mesa",
-        "en": "Board Game Collection"
+        "es": "Juegos de mesa",
+        "en": "Board Games"
       },
       "description": {
-        "es": "Coleccionista, jugadora y anfitriona de partidas",
-        "en": "Collector, Player & Game-Night Host"
+        "es": "Colección y encuentros con puntaje",
+        "en": "A collection and scored meetups"
       },
-      "stack": ["Juegos de mesa", "Estrategia", "Narrativa", "Juego social"]
+      "stack": ["Juegos de mesa", "Tournaments", "Estrategia", "Juego social"]
     },
     "media": {
       "image": {
@@ -6145,52 +6145,27 @@
           "es": "Colección personal de juegos de mesa organizada en estantes",
           "en": "Personal board game collection arranged on shelves"
         }
-      }
-    }
-  },
-  {
-    "id": "board-game-meetups",
-    "slug": "monthly-board-game-meetups",
-    "status": "published",
-    "category": "beyond-code",
-    "featured": false,
-    "order": 27,
-    "date": "2026-12",
-    "aiAssisted": false,
-    "title": {
-      "es": "Encuentros mensuales de juegos de mesa",
-      "en": "Monthly Board Game Meetups"
-    },
-    "summary": {
-      "es": "Una vez por mes junto gente a jugar con puntaje. Elijo cinco juegos de mi colección, cada uno de un área distinta, de la estrategia larga a las palabras o la velocidad mental, y todos pesan lo mismo, duren lo que duren: gana quien juega mejor a todo. Armo el formato, elijo los juegos, explico las reglas y llevo la tabla. El primero fue en diciembre de 2026, y en la ronda de BLEFF estrenamos la app que hice para jugarlo con un teléfono cada uno.",
-      "en": "Once a month I bring people together to play for points. I pick five games from my collection, each from a different area, from long strategy to words or quick thinking, and they all weigh the same however long they last: the winner is whoever plays best at everything. I set the format, choose the games, teach the rules and keep the leaderboard. The first one was in December 2026, and in the BLEFF round we first used the app I made to play it with a phone each."
-    },
-    "role": {
-      "es": "Organizadora y anfitriona",
-      "en": "Organizer & Host"
-    },
-    "stack": ["Juegos de mesa", "Tournaments", "Organización", "Juego social"],
-    "card": {
-      "title": {
-        "es": "Encuentros de juegos de mesa",
-        "en": "Board Game Meetups"
       },
-      "description": {
-        "es": "Cinco juegos, cinco áreas y una tabla",
-        "en": "Five games, five areas, one leaderboard"
-      },
-      "stack": ["Juegos de mesa", "Tournaments", "Organización", "Juego social"]
-    },
-    "media": {
-      "image": {
-        "file": "images/projects/encuentros-juegos-de-mesa.jpg",
-        "width": 1280,
-        "height": 720,
-        "alt": {
-          "es": "Tres fotos del primer encuentro sobre un mantel a cuadros: una partida de Wingspan con sus tableros y sus fichas, unas cartas y tres fichas de otro juego, y el tablero de BLEFF con los peones y los papelitos",
-          "en": "Three photos of the first meetup on a chequered tablecloth: a game of Wingspan with its boards and tokens, some cards and three tokens of another game, and the BLEFF board with the pawns and the paper slips"
+      "gallery": [
+        {
+          "file": "images/projects/board-game-collection.jpeg",
+          "width": 1000,
+          "height": 720,
+          "alt": {
+            "es": "Colección personal de juegos de mesa organizada en estantes",
+            "en": "Personal board game collection arranged on shelves"
+          }
+        },
+        {
+          "file": "images/projects/encuentros-juegos-de-mesa.jpg",
+          "width": 1000,
+          "height": 720,
+          "alt": {
+            "es": "Tres fotos del primer encuentro sobre un mantel a cuadros: una partida de Wingspan con sus tableros y sus fichas, unas cartas y tres fichas de otro juego, y el tablero de BLEFF con los peones y los papelitos",
+            "en": "Three photos of the first meetup on a chequered tablecloth: a game of Wingspan with its boards and tokens, some cards and three tokens of another game, and the BLEFF board with the pawns and the paper slips"
+          }
         }
-      }
+      ]
     }
   },
   {
