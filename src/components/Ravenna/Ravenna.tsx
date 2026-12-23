@@ -207,14 +207,21 @@ export const Ravenna = ({
     [tell],
   );
 
+  // The looks whose hidden game was already reported in this visit.
+  const played = useRef(new Set<Look>());
   const play = useCallback(() => {
     playedAt.current = performance.now();
+
+    if (!played.current.has(shown.current)) {
+      played.current.add(shown.current);
+      track('cat_play', { content_type: 'look', content_id: shown.current });
+    }
   }, []);
 
   const pet = useCallback(() => {
     setPetted((times) => times + 1);
     playPurr();
-    track('cat_pet');
+    track('cat_pet', { content_type: 'look', content_id: shown.current });
 
     if (!prefersReducedMotion()) {
       // Each look moves its own way under the hand. Not every browser can

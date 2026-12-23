@@ -103,11 +103,13 @@ places with the same events:
   Google Apps Script web app: what was opened and for how long, the sections
   seen, how far the page was read, the filters used, the résumé downloaded.
   It holds no name and no address, only a random string kept in the browser.
+  The city comes from `api/where.ts`, which hands back what the host works
+  out from the request.
 
 The events: `section_view`, `scroll_depth`, `project_open`, `project_close`,
 `project_group`, `project_filter`, `project_order`, `project_show_all`,
 `side_switch`, `language_switch`, `resume_download`, `email_copy`,
-`contact_sent`, `link_out` and `cat_pet`.
+`contact_start`, `contact_sent`, `link_out`, `cat_pet` and `cat_play`.
 
 Opening the site once with `?analytics=off` keeps that browser out of both
 (`?analytics=on` brings it back). A link with `?ref=name` shows up as the

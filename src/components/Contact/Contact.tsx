@@ -28,6 +28,8 @@ export const Contact = () => {
   const [submission, setSubmission] = useState<Submission>('idle');
   const [copied, setCopied] = useState(false);
   const form = useRef<HTMLFormElement>(null);
+  // Whether a field of the form was reached in this visit.
+  const started = useRef(false);
 
   useEffect(() => {
     if (submission !== 'sent') {
@@ -143,7 +145,17 @@ export const Contact = () => {
             ))}
           </ul>
         </div>
-        <form className='contact__form' ref={form} onSubmit={handleSubmit}>
+        <form
+          className='contact__form'
+          ref={form}
+          onSubmit={handleSubmit}
+          onFocus={() => {
+            if (!started.current) {
+              started.current = true;
+              track('contact_start');
+            }
+          }}
+        >
           <p className='contact__form-title'>{contactCopy.formTitle[locale]}</p>
           <label className='contact__field'>
             <span>{fields.name[locale]}</span>

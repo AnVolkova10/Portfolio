@@ -32,7 +32,13 @@ export interface Visit {
   /** The size of the window, as `width×height`. */
   screen: string;
   language: string;
+  /** The language the page is being read in. */
+  siteLanguage: string;
   timeZone: string;
+  /** The city, region and country the host places the visit in. */
+  city: string;
+  region: string;
+  country: string;
   projects: string[];
   /** Seconds each project stayed open, added up over the visit. */
   projectSeconds: Record<string, number>;
@@ -49,8 +55,13 @@ export interface Visit {
   /** The language of the résumé that was downloaded, if any. */
   resume: string;
   contact: boolean;
+  /** A field of the form was reached, sent or not. */
+  contactStarted: boolean;
   emailCopied: boolean;
   catPets: number;
+  /** The looks of the cat that were petted, and those played with. */
+  catLooks: string[];
+  catGames: string[];
   /** Seconds with the page in view. */
   seconds: number;
   /** What happened, in order. */
@@ -103,8 +114,15 @@ const changeFor = (
       return { contact: true };
     case 'email_copy':
       return { emailCopied: true };
+    case 'contact_start':
+      return { contactStarted: true };
     case 'cat_pet':
-      return { catPets: visit.catPets + 1 };
+      return {
+        catPets: visit.catPets + 1,
+        catLooks: withItem(visit.catLooks, id),
+      };
+    case 'cat_play':
+      return { catGames: withItem(visit.catGames, id) };
     default:
       return null;
   }
@@ -219,7 +237,11 @@ const newVisit = (): Visit => {
     browser: describeBrowser(navigator.userAgent),
     screen: `${window.innerWidth}×${window.innerHeight}`,
     language: navigator.language,
+    siteLanguage: '',
     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    city: '',
+    region: '',
+    country: '',
     projects: [],
     projectSeconds: {},
     sections: [],
@@ -233,8 +255,11 @@ const newVisit = (): Visit => {
     scroll: 0,
     resume: '',
     contact: false,
+    contactStarted: false,
     emailCopied: false,
     catPets: 0,
+    catLooks: [],
+    catGames: [],
     seconds: 0,
     steps: [],
   };
@@ -262,7 +287,10 @@ export const startVisitLog = (endpoint: string): VisitLog => {
     unsent = false;
     sends += 1;
 
-    const body = JSON.stringify(visit);
+    const body = JSON.stringify({
+      ...visit,
+      siteLanguage: document.documentElement.lang,
+    });
 
     // A page on its way out can only count on a beacon to be delivered.
     if (leaving && navigator.sendBeacon?.(endpoint, body)) {
@@ -298,6 +326,22 @@ export const startVisitLog = (endpoint: string): VisitLog => {
   });
 
   sendSoon();
+
+  // The city comes from the host, a moment later; the visit does not wait.
+  fetch('/api/where')
+    .then((response) => (response.ok ? response.json() : null))
+    .then((place: Partial<Record<'city' | 'region' | 'country', string>>) => {
+      if (place?.country) {
+        visit = {
+          ...visit,
+          city: String(place.city ?? '').slice(0, 60),
+          region: String(place.region ?? '').slice(0, 10),
+          country: String(place.country).slice(0, 10),
+        };
+        sendSoon();
+      }
+    })
+    .catch(() => undefined);
 
   return {
     note: (name, id, value) => {

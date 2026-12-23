@@ -8,6 +8,10 @@ const visit: Visit = {
   source: 'direct',
   device: 'desktop',
   language: 'es-AR',
+  siteLanguage: 'es',
+  city: '',
+  region: '',
+  country: '',
   timeZone: 'America/Argentina/Buenos_Aires',
   browser: 'Chrome · Windows',
   screen: '1280×720',
@@ -24,8 +28,11 @@ const visit: Visit = {
   scroll: 0,
   resume: '',
   contact: false,
+  contactStarted: false,
   emailCopied: false,
   catPets: 0,
+  catLooks: [],
+  catGames: [],
   seconds: 0,
   steps: [],
 };
@@ -87,6 +94,19 @@ describe('noteEvent', () => {
   it('returns the same visit for an event it does not keep', () => {
     expect(noteEvent(visit, 'something_else', 'x')).toBe(visit);
     expect(noteEvent(visit, 'project_open', '')).toBe(visit);
+  });
+});
+
+describe('the cat', () => {
+  it('counts every pet and lists each look once', () => {
+    const fond = ['pixel', 'hologram', 'pixel'].reduce(
+      (current, look) => noteEvent(current, 'cat_pet', look),
+      visit,
+    );
+
+    expect(fond.catPets).toBe(3);
+    expect(fond.catLooks).toEqual(['pixel', 'hologram']);
+    expect(noteEvent(fond, 'cat_play', 'code').catGames).toEqual(['code']);
   });
 });
 
