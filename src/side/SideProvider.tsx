@@ -6,6 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { track } from '../utils/analytics';
 import { prefersReducedMotion } from '../utils/prefersReducedMotion';
 import { rootMilliseconds } from '../utils/rootToken';
 import { clampToPage, placeLine, restPosition } from './line';
@@ -61,6 +62,9 @@ export const SideProvider = ({ children }: { children: ReactNode }) => {
       cancelSway();
       draggingRef.current = false;
       setDragging(false);
+      if (sideRef.current !== target) {
+        track('side_switch', { content_type: 'side', content_id: target });
+      }
       sideRef.current = target;
       setSide(target);
       // The page learns that the drag is over before the line is sent to its

@@ -92,3 +92,23 @@ visual or end-to-end tests.
 
 The form sends through EmailJS. Copy `.env.example` to `.env.local` and fill
 in the three `VITE_EMAILJS_*` values.
+
+## Analytics
+
+`src/utils/analytics.ts` runs on the production build only. It feeds two
+places with the same events:
+
+- Google Analytics 4, for the totals.
+- A spreadsheet with one row per visit (`src/utils/visitLog.ts`), through a
+  Google Apps Script web app: what was opened and for how long, the sections
+  seen, how far the page was read, the filters used, the résumé downloaded.
+  It holds no name and no address, only a random string kept in the browser.
+
+The events: `section_view`, `scroll_depth`, `project_open`, `project_close`,
+`project_group`, `project_filter`, `project_order`, `project_show_all`,
+`side_switch`, `language_switch`, `resume_download`, `email_copy`,
+`contact_sent`, `link_out` and `cat_pet`.
+
+Opening the site once with `?analytics=off` keeps that browser out of both
+(`?analytics=on` brings it back). A link with `?ref=name` shows up as the
+source of the visit.

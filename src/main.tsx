@@ -5,6 +5,9 @@ import '@fontsource-variable/jetbrains-mono/wght.css';
 import './_index.scss';
 import App from './App';
 import { LanguageProvider } from './i18n/LanguageProvider';
+import { startAnalytics } from './utils/analytics';
+
+startAnalytics();
 
 const rootElement = document.getElementById('root');
 

@@ -7,6 +7,7 @@ import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useLanguage } from '../../i18n/useLanguage';
 import { useSide, type Side } from '../../side/sideContext';
 import type { Locale } from '../../types/project';
+import { track } from '../../utils/analytics';
 import { resolvePublicAsset } from '../../utils/resolvePublicAsset';
 import { Button } from '../Button/Button';
 import { Segmented } from '../Segmented/Segmented';
@@ -95,7 +96,13 @@ export const Nav = () => {
               <a
                 href={resolvePublicAsset(`cvs/${cvFile}`)}
                 download={cvDownloadName}
-                onClick={close}
+                onClick={() => {
+                  close();
+                  track('resume_download', {
+                    content_type: 'resume',
+                    content_id: locale,
+                  });
+                }}
               >
                 {navCopy.resume[locale]}
                 {/* An arrow into a tray: this link downloads a file. */}
@@ -118,7 +125,13 @@ export const Nav = () => {
                 lang: id,
               }))}
               value={locale}
-              onChange={setLocale}
+              onChange={(next) => {
+                setLocale(next);
+                track('language_switch', {
+                  content_type: 'language',
+                  content_id: next,
+                });
+              }}
             />
             <Button
               className='nav__contact'

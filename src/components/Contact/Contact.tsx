@@ -4,6 +4,7 @@ import emailjs from '@emailjs/browser';
 import { contactCopy } from '../../data/contact';
 import { email, socialLinks } from '../../data/site';
 import { useLanguage } from '../../i18n/useLanguage';
+import { track } from '../../utils/analytics';
 import { Button } from '../Button/Button';
 
 /** Where a submission is. `sent` goes back to `idle` after a moment. */
@@ -53,7 +54,10 @@ export const Contact = () => {
     // still there to be selected.
     navigator.clipboard
       ?.writeText(email)
-      .then(() => setCopied(true))
+      .then(() => {
+        setCopied(true);
+        track('email_copy');
+      })
       .catch(() => undefined);
   };
 
@@ -84,6 +88,7 @@ export const Contact = () => {
       .then(() => {
         setSubmission('sent');
         form.current?.reset();
+        track('contact_sent');
       })
       .catch(() => setSubmission('failed'));
   };

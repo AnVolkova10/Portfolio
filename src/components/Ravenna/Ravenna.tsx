@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react';
 import type { Locale } from '../../types/project';
+import { track } from '../../utils/analytics';
 import { prefersReducedMotion } from '../../utils/prefersReducedMotion';
 import {
   drawNext,
@@ -213,6 +214,7 @@ export const Ravenna = ({
   const pet = useCallback(() => {
     setPetted((times) => times + 1);
     playPurr();
+    track('cat_pet');
 
     if (!prefersReducedMotion()) {
       // Each look moves its own way under the hand. Not every browser can

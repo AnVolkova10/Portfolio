@@ -1,5 +1,5 @@
 import './ProjectsStyles.scss';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { projectsCopy } from '../../data/copy';
 import {
@@ -16,6 +16,7 @@ import {
 import { useLanguage } from '../../i18n/useLanguage';
 import type { Side } from '../../side/sideContext';
 import type { ProjectView, ProjectCategory } from '../../types/project';
+import { track } from '../../utils/analytics';
 import { Button } from '../Button/Button';
 import { Pair } from '../Pair/Pair';
 import { ProjectCard } from '../ProjectCard/ProjectCard';
@@ -104,6 +105,10 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
               onClick={() => {
                 reset();
                 setCategory(group.id);
+                track('project_group', {
+                  content_type: 'group',
+                  content_id: group.id,
+                });
               }}
             >
               {projectsCopy.categories[group.id][locale]}
@@ -125,7 +130,13 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
                 ]}
                 value={filter.work}
                 quiet='all'
-                onChange={(work) => narrow({ work })}
+                onChange={(work) => {
+                  narrow({ work });
+                  track('project_filter', {
+                    content_type: 'work',
+                    content_id: work,
+                  });
+                }}
               />
               <Select
                 label={projectsCopy.format[locale]}
@@ -138,7 +149,13 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
                 ]}
                 value={filter.format}
                 quiet='all'
-                onChange={(format) => narrow({ format })}
+                onChange={(format) => {
+                  narrow({ format });
+                  track('project_filter', {
+                    content_type: 'format',
+                    content_id: format,
+                  });
+                }}
               />
             </>
           )}
@@ -154,6 +171,10 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
             onChange={(next) => {
               reset();
               setAsked(next);
+              track('project_order', {
+                content_type: 'order',
+                content_id: next,
+              });
             }}
           />
         </div>
@@ -182,7 +203,19 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
         <div className='projects__more' ref={anchorRef}>
           <Button
             aria-expanded={expanded}
-            onClick={expanded ? showFewer : showAll}
+            onClick={() => {
+              if (expanded) {
+                showFewer();
+
+                return;
+              }
+
+              showAll();
+              track('project_show_all', {
+                content_type: 'group',
+                content_id: category,
+              });
+            }}
           >
             {expanded
               ? projectsCopy.showLess[locale]
@@ -196,15 +229,35 @@ const ProjectsPanel = ({ side, onOpen }: ProjectsPanelProps) => {
 
 export const Projects = () => {
   const [open, setOpen] = useState<ProjectView | null>(null);
+  const openedAt = useRef(0);
+  const openProject = (project: ProjectView) => {
+    setOpen(project);
+    openedAt.current = Date.now();
+    track('project_open', {
+      content_type: project.category,
+      content_id: project.id,
+    });
+  };
+  const closeProject = () => {
+    if (open) {
+      track('project_close', {
+        content_type: open.category,
+        content_id: open.id,
+        value: Math.round((Date.now() - openedAt.current) / 1000),
+      });
+    }
+
+    setOpen(null);
+  };
 
   return (
     <>
       <Pair
         id='projects'
-        code={<ProjectsPanel side='code' onOpen={setOpen} />}
-        beyond={<ProjectsPanel side='beyond' onOpen={setOpen} />}
+        code={<ProjectsPanel side='code' onOpen={openProject} />}
+        beyond={<ProjectsPanel side='beyond' onOpen={openProject} />}
       />
-      <ProjectDialog project={open} onClose={() => setOpen(null)} />
+      <ProjectDialog project={open} onClose={closeProject} />
     </>
   );
 };
