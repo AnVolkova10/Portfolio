@@ -112,8 +112,19 @@ const watchScroll = (): void => {
 };
 
 /** Reports each section of the page the first time it comes into view. */
-const watchSections = (): void => {
+const watchSections = (triesLeft = 40): void => {
   if (!('IntersectionObserver' in window)) {
+    return;
+  }
+
+  const sections = document.querySelectorAll('[data-section][id]');
+
+  // The page is drawn a moment after this starts: wait for it, not forever.
+  if (sections.length === 0) {
+    if (triesLeft > 0) {
+      window.setTimeout(() => watchSections(triesLeft - 1), 250);
+    }
+
     return;
   }
 
@@ -133,9 +144,7 @@ const watchSections = (): void => {
     { rootMargin: '-30% 0px -30% 0px' },
   );
 
-  document
-    .querySelectorAll('[data-section][id]')
-    .forEach((section) => observer.observe(section));
+  sections.forEach((section) => observer.observe(section));
 };
 
 /** Reports the links that leave the site, by where they go. */
@@ -189,6 +198,5 @@ export const startAnalytics = (): void => {
 
   watchScroll();
   watchLinksOut();
-  // The sections exist once the page has been drawn.
-  window.requestAnimationFrame(watchSections);
+  watchSections();
 };
