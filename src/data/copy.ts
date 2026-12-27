@@ -49,7 +49,7 @@ export const projectsCopy = {
   categories: {
     professional: t('Profesional', 'Professional'),
     own: t('Mis apps', 'My apps'),
-    lab: t('Lab', 'Lab'),
+    lab: t('Prototipos', 'Prototypes'),
     'beyond-code': t('Juego y comunidad', 'Play & community'),
     audiovisual: t('Cine', 'Film'),
   } satisfies Record<ProjectCategory, LocalizedText>,

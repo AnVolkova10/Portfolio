@@ -13,6 +13,8 @@ const VISITS_KEY = 'portfolio-visits';
 const SEND_DELAY = 3000;
 /** A visit that never stops changing still stops sending. */
 const MAX_SENDS = 60;
+/** Without a touch, a key or a scroll for this long, the clock stops. */
+const IDLE_AFTER = 60_000;
 /** The steps of a visit that are kept in order. */
 const MAX_STEPS = 80;
 
@@ -62,7 +64,7 @@ export interface Visit {
   /** The looks of the cat that were petted, and those played with. */
   catLooks: string[];
   catGames: string[];
-  /** Seconds with the page in view. */
+  /** Seconds with the page in view and someone using it. */
   seconds: number;
   /** What happened, in order. */
   steps: Step[];
@@ -311,8 +313,22 @@ export const startVisitLog = (endpoint: string): VisitLog => {
     pending ??= window.setTimeout(() => send(false), SEND_DELAY);
   };
 
+  // A page left open and untouched is not being read: only time in use counts.
+  let usedAt = Date.now();
+  const used = () => {
+    usedAt = Date.now();
+  };
+
+  ['scroll', 'pointerdown', 'pointermove', 'keydown', 'touchstart'].forEach(
+    (name) =>
+      window.addEventListener(name, used, { passive: true, capture: true }),
+  );
+
   window.setInterval(() => {
-    if (document.visibilityState === 'visible') {
+    if (
+      document.visibilityState === 'visible' &&
+      Date.now() - usedAt < IDLE_AFTER
+    ) {
       visit = { ...visit, seconds: visit.seconds + 1 };
     }
   }, 1000);
