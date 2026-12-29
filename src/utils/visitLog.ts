@@ -31,6 +31,8 @@ export interface Visit {
   browser: string;
   /** The size of the window, as `width×height`. */
   screen: string;
+  /** The browser says a program is driving it, not a person. */
+  automated: boolean;
   language: string;
   /** The language the page is being read in. */
   siteLanguage: string;
@@ -236,6 +238,7 @@ const newVisit = (): Visit => {
       : 'desktop',
     browser: describeBrowser(navigator.userAgent),
     screen: `${window.innerWidth}×${window.innerHeight}`,
+    automated: navigator.webdriver === true,
     language: navigator.language,
     siteLanguage: '',
     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,

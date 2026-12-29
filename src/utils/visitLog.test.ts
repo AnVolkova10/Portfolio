@@ -15,6 +15,7 @@ const visit: Visit = {
   timeZone: 'America/Argentina/Buenos_Aires',
   browser: 'Chrome · Windows',
   screen: '1280×720',
+  automated: false,
   projects: [],
   projectSeconds: {},
   sections: [],
