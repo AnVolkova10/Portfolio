@@ -1,7 +1,7 @@
 # Ángela Curzi · Portfolio
 
 Personal site of Ángela Curzi (Volkova), creative developer.
-Live at <https://portfolio-anvolkova10.vercel.app/>.
+Live at <https://www.angelacurzi.com/>.
 
 The page has two sides. **Code** holds the professional work; **Beyond code**
 holds football, tabletop games, role-playing, videogames and film. A line at
