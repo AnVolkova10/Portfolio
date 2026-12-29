@@ -41,6 +41,8 @@ export interface Visit {
   city: string;
   region: string;
   country: string;
+  /** The time zone of that place, to tell a clock set somewhere else. */
+  placeZone: string;
   projects: string[];
   /** Seconds each project stayed open, added up over the visit. */
   projectSeconds: Record<string, number>;
@@ -245,6 +247,7 @@ const newVisit = (): Visit => {
     city: '',
     region: '',
     country: '',
+    placeZone: '',
     projects: [],
     projectSeconds: {},
     sections: [],
@@ -335,17 +338,22 @@ export const startVisitLog = (endpoint: string): VisitLog => {
   // The city comes from the host, a moment later; the visit does not wait.
   fetch('/api/where')
     .then((response) => (response.ok ? response.json() : null))
-    .then((place: Partial<Record<'city' | 'region' | 'country', string>>) => {
-      if (place?.country) {
-        visit = {
-          ...visit,
-          city: String(place.city ?? '').slice(0, 60),
-          region: String(place.region ?? '').slice(0, 10),
-          country: String(place.country).slice(0, 10),
-        };
-        sendSoon();
-      }
-    })
+    .then(
+      (
+        place: Partial<Record<'city' | 'region' | 'country' | 'zone', string>>,
+      ) => {
+        if (place?.country) {
+          visit = {
+            ...visit,
+            city: String(place.city ?? '').slice(0, 60),
+            region: String(place.region ?? '').slice(0, 10),
+            country: String(place.country).slice(0, 10),
+            placeZone: String(place.zone ?? '').slice(0, 40),
+          };
+          sendSoon();
+        }
+      },
+    )
     .catch(() => undefined);
 
   return {

@@ -19,6 +19,7 @@ export function GET(request: Request): Response {
       city: read('x-vercel-ip-city'),
       region: read('x-vercel-ip-country-region'),
       country: read('x-vercel-ip-country'),
+      zone: read('x-vercel-ip-timezone'),
     },
     { headers: { 'cache-control': 'private, no-store' } },
   );

@@ -12,6 +12,7 @@ const visit: Visit = {
   city: '',
   region: '',
   country: '',
+  placeZone: '',
   timeZone: 'America/Argentina/Buenos_Aires',
   browser: 'Chrome · Windows',
   screen: '1280×720',
